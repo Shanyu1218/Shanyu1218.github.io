@@ -11,9 +11,8 @@ tags:
   - 德奥
   - 上海文广
 image: /images/posts/IMG_4110.JPG
-draft: true
+draft: false
 ---
-
 没想到真的快一年没看剧了...
 
 从来没想到有剧能把高中笔记本最后几页的物理学史排出来，看到爱因斯坦写下E=mc²、伴着“Eine Frage der Zeit ”的唱段还是会被震撼。感觉确实是一部把理论物理之美与音乐剧之美结合的好剧。

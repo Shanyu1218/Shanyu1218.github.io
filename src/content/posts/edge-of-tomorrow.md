@@ -3,7 +3,7 @@ title: 我们正站在明日的边缘
 published: 2026-09-30
 description: 这是变化的长风，这是不变的静水；关于 AI 时代的变革、理性与感性的撕裂、现实与希望，以及生活本身。
 tags: [AI, 高三求生指北, 思考, 生活]
-category: 随想杂谈
+category: 高三求生指北
 draft: false
 ---
 

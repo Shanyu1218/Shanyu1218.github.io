@@ -3,7 +3,7 @@ title: 高三作品：《白日梦蓝》、《短篇小说 STORIE BREVI》与诗
 published: 2026-05-08
 description: 收录高三期间创作的散文《白日梦蓝》、短篇《STORIE BREVI》以及小诗两首《双休》《我要》。
 tags: [高三, 随笔, 诗歌, 高三求生指北]
-category: 文学随笔
+category: 高三求生指北
 draft: false
 ---
 

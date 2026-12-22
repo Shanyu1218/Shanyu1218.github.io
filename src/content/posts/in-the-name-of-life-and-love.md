@@ -3,7 +3,7 @@ title: 以生命与爱的名义
 published: 2026-10-15
 description: 从《丧钟为谁而鸣》到《蛋》，在原子化与沉默的世界里，关于友善、在场与爱的思考。
 tags: [随笔, 思考, 哲学]
-category: 随想杂谈
+category: 高三求生指北
 draft: false
 ---
 

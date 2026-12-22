@@ -766,17 +766,24 @@ function initRandomQuote() {
 	const textEl = root.querySelector<HTMLElement>("[data-quote-text]");
 	const sourceEl = root.querySelector<HTMLElement>("[data-quote-source]");
 	const btn = root.querySelector<HTMLButtonElement>("[data-quote-next]");
-	let idx = Math.floor(Math.random() * quotes.length);
+
+	// Fisher-Yates shuffle order so every click reveals a fresh quote without repeats
+	const order = quotes.map((_, i) => i);
+	for (let i = order.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1));
+		[order[i], order[j]] = [order[j], order[i]];
+	}
+	let cursor = 0;
 
 	const render = () => {
-		const item = quotes[idx];
+		const item = quotes[order[cursor]];
 		if (textEl) textEl.textContent = item.text;
 		if (sourceEl) sourceEl.textContent = `—— ${item.source}`;
 	};
 	render();
 
 	btn?.addEventListener("click", () => {
-		idx = (idx + 1) % quotes.length;
+		cursor = (cursor + 1) % order.length;
 		render();
 	});
 }

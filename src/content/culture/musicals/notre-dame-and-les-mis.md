@@ -12,8 +12,8 @@ description: >-
   感谢科道书院赠上海文广680元档的票！谢谢谢谢谢谢！
 tags:
   - 音乐剧
-  - 法剧
-  - 百老汇
+  - 德奥
+  - 上海文广
 image: /images/posts/IMG_4110.JPG
 draft: true
 ---

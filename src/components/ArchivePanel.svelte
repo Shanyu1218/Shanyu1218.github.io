@@ -19,7 +19,7 @@ interface Post {
 	data: {
 		title: string;
 		tags: string[];
-		category?: string;
+		category?: string | string[] | null;
 		published: Date;
 	};
 }
@@ -41,6 +41,12 @@ function formatTag(tagList: string[]) {
 	return tagList.map((t) => `#${t}`).join(" ");
 }
 
+function getPostCategories(category?: string | string[] | null): string[] {
+	if (!category) return [];
+	const list = Array.isArray(category) ? category : [category];
+	return list.map((c) => String(c).trim()).filter((c) => c.length > 0);
+}
+
 onMount(async () => {
 	let filteredPosts: Post[] = sortedPosts;
 
@@ -53,13 +59,15 @@ onMount(async () => {
 	}
 
 	if (categories.length > 0) {
-		filteredPosts = filteredPosts.filter(
-			(post) => post.data.category && categories.includes(post.data.category),
+		filteredPosts = filteredPosts.filter((post) =>
+			getPostCategories(post.data.category).some((c) => categories.includes(c)),
 		);
 	}
 
 	if (uncategorized) {
-		filteredPosts = filteredPosts.filter((post) => !post.data.category);
+		filteredPosts = filteredPosts.filter(
+			(post) => getPostCategories(post.data.category).length === 0,
+		);
 	}
 
 	const grouped = filteredPosts.reduce(

@@ -31,10 +31,37 @@ const postsCollection = defineCollection({
 		nextSlug: z.string().default(""),
 	}),
 });
+const cultureCollection = defineCollection({
+	schema: z.object({
+		title: z.string(),
+		module: z.enum(["音乐剧", "书", "音乐", "游戏"]),
+		creator: optionalString(),
+		published: z.coerce.date(),
+		updated: z.preprocess(
+			(val) => (val === "" || val === null ? undefined : val),
+			z.coerce.date().optional(),
+		),
+		rating: z.preprocess(
+			(val) => (val === "" || val === null || val === undefined ? undefined : Number(val)),
+			z.number().min(1).max(5).optional(),
+		),
+		description: optionalString(),
+		image: optionalString(),
+		tags: z.preprocess(
+			(val) => (val === null ? [] : val),
+			z.array(z.string()).optional().default([]),
+		),
+		draft: z.preprocess(
+			(val) => (val === null ? false : val),
+			z.boolean().optional().default(false),
+		),
+	}),
+});
 const specCollection = defineCollection({
 	schema: z.object({}),
 });
 export const collections = {
 	posts: postsCollection,
+	culture: cultureCollection,
 	spec: specCollection,
 };

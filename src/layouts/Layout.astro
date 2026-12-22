@@ -781,39 +781,74 @@ function initRandomQuote() {
 	});
 }
 
-// 3. Music Corner widget
+// 3. Music Corner widget (powered by all 1333 favorite tracks in /data/playlist.json)
+let cachedPlaylist: { n: number; t: string; a: string }[] | null = null;
+let playlistPromise: Promise<{ n: number; t: string; a: string }[]> | null = null;
+
+function loadPlaylist(url: string) {
+	if (cachedPlaylist) return Promise.resolve(cachedPlaylist);
+	if (!playlistPromise) {
+		playlistPromise = fetch(url)
+			.then((res) => (res.ok ? res.json() : []))
+			.then((data) => {
+				cachedPlaylist = Array.isArray(data) ? data : [];
+				return cachedPlaylist;
+			})
+			.catch(() => []);
+	}
+	return playlistPromise;
+}
+
 function initMusicCorner() {
 	const root = document.querySelector<HTMLElement>("[data-music-corner]");
 	if (!root || root.dataset.bound === "true") return;
 	root.dataset.bound = "true";
 
-	let tracks: { title: string; artist: string; tag: string; note: string }[] = [];
-	try {
-		tracks = JSON.parse(root.dataset.tracks || "[]");
-	} catch {
-		return;
-	}
-	if (!tracks.length) return;
-
+	const playlistUrl = root.dataset.playlistUrl || "/data/playlist.json";
 	const titleEl = root.querySelector<HTMLElement>("[data-music-title]");
 	const artistEl = root.querySelector<HTMLElement>("[data-music-artist]");
-	const tagEl = root.querySelector<HTMLElement>("[data-music-tag]");
-	const noteEl = root.querySelector<HTMLElement>("[data-music-note]");
+	const indexEl = root.querySelector<HTMLElement>("[data-music-index]");
+	const playLink = root.querySelector<HTMLAnchorElement>("[data-music-play]");
 	const btn = root.querySelector<HTMLButtonElement>("[data-music-next]");
-	let idx = Math.floor(Math.random() * tracks.length);
 
-	const render = () => {
-		const item = tracks[idx];
-		if (titleEl) titleEl.textContent = item.title;
-		if (artistEl) artistEl.textContent = item.artist;
-		if (tagEl) tagEl.textContent = item.tag;
-		if (noteEl) noteEl.textContent = item.note;
+	let list: { n: number; t: string; a: string }[] = [];
+	let currentIdx = -1;
+
+	const renderTrack = (track: { n: number; t: string; a: string }) => {
+		if (titleEl) titleEl.textContent = track.t;
+		if (artistEl) artistEl.textContent = track.a || "未知艺术家";
+		if (indexEl) indexEl.textContent = `#${track.n} / ${list.length}`;
+		if (playLink) {
+			const query = track.a ? `${track.t} ${track.a}` : track.t;
+			playLink.href = `https://music.163.com/#/search/m/?s=${encodeURIComponent(query)}`;
+		}
 	};
-	render();
+
+	const pickRandom = () => {
+		if (!list.length) return;
+		let next = Math.floor(Math.random() * list.length);
+		if (list.length > 1 && next === currentIdx) {
+			next = (next + 1) % list.length;
+		}
+		currentIdx = next;
+		renderTrack(list[currentIdx]);
+	};
+
+	loadPlaylist(playlistUrl).then((tracks) => {
+		if (!tracks.length) return;
+		list = tracks;
+		pickRandom();
+	});
 
 	btn?.addEventListener("click", () => {
-		idx = (idx + 1) % tracks.length;
-		render();
+		if (list.length) {
+			pickRandom();
+		} else {
+			loadPlaylist(playlistUrl).then((tracks) => {
+				list = tracks;
+				pickRandom();
+			});
+		}
 	});
 }
 

@@ -1,88 +1,116 @@
 ---
+import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
-import { cultureCategories, cultureItems } from "@/data/culture";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { formatDateToYYYYMMDD } from "../utils/date-utils";
+import { url } from "../utils/url-utils";
 
-const categoryStyleMap: Record<string, string> = {
-	musical: "音乐剧",
-	book: "书架",
-	media: "影与乐",
-	game: "游戏与跑团",
+const allCultureEntries = await getCollection("culture", ({ data }) => {
+	return import.meta.env.PROD ? data.draft !== true : true;
+});
+
+const entries = allCultureEntries.sort(
+	(a, b) => new Date(b.data.published).getTime() - new Date(a.data.published).getTime(),
+);
+
+const modules = ["音乐剧", "书", "音乐", "游戏"] as const;
+const counts: Record<string, number> = {
+	all: entries.length,
+	音乐剧: entries.filter((e) => e.data.module === "音乐剧").length,
+	书: entries.filter((e) => e.data.module === "书").length,
+	音乐: entries.filter((e) => e.data.module === "音乐").length,
+	游戏: entries.filter((e) => e.data.module === "游戏").length,
 };
+
+function renderStars(rating?: number) {
+	if (!rating) return "";
+	const full = Math.round(Math.min(5, Math.max(1, rating)));
+	return "★".repeat(full) + "☆".repeat(5 - full);
+}
 ---
 
-<MainGridLayout title="书影音" description="云梦泽的音乐剧、书架、影乐与游戏记录墙。">
+<MainGridLayout title="书影音" description="云梦泽的观剧记录与书影音评论：音乐剧、书、音乐、游戏。">
     <div class="flex flex-col w-full gap-4 mb-4">
-        <!-- Intro + Filter Header -->
+        <!-- Intro + Module Filter Header -->
         <div class="card-base z-10 px-6 md:px-9 py-6 relative w-full onload-animation">
             <div class="flex items-center gap-2.5 mb-2">
                 <span class="w-1 h-6 rounded-md bg-[var(--primary)]"></span>
-                <h1 class="text-2xl md:text-3xl font-bold text-90">书影音 &amp; 剧目墙</h1>
+                <h1 class="text-2xl md:text-3xl font-bold text-90">书影音 · 观剧记录与评论</h1>
             </div>
             <p class="text-sm text-75 leading-relaxed mb-5">
-                在张江的理性大陆与西湖的感性海洋之间，这些剧目、书页、旋律与游戏构成了我精神世界的坐标。
+                记录看过的音乐剧、读过的书、循环的旋律与打过的游戏。点击下方模块可按类型筛选，点进卡片即可阅读完整评论与留言交流。
             </p>
 
             <div id="culture-filters" class="flex flex-wrap gap-2">
-                {cultureCategories.map((cat, idx) => (
+                <button
+                    type="button"
+                    data-filter="all"
+                    class="culture-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition active:scale-95 bg-[var(--primary)] text-white"
+                >
+                    全部 ({counts.all})
+                </button>
+                {modules.map((mod) => (
                     <button
                         type="button"
-                        data-filter={cat.key}
-                        class:list={[
-                            "culture-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition active:scale-95",
-                            idx === 0
-                                ? "bg-[var(--primary)] text-white"
-                                : "btn-regular",
-                        ]}
+                        data-filter={mod}
+                        class="culture-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition active:scale-95 btn-regular"
                     >
-                        {cat.label}
+                        {mod} ({counts[mod]})
                     </button>
                 ))}
             </div>
         </div>
 
-        <!-- Cards Grid -->
+        <!-- Article Cards Grid -->
         <div id="culture-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {cultureItems.map((item, i) => (
-                <article
-                    data-category={item.category}
-                    class="culture-card card-base p-5 flex flex-col justify-between gap-3 onload-animation"
-                    style={`animation-delay: ${Math.min(i * 40, 320)}ms`}
+            {entries.map((entry, i) => (
+                <a
+                    href={url(`/culture/${entry.slug}/`)}
+                    data-category={entry.data.module}
+                    class="culture-card group card-base p-5 flex flex-col justify-between gap-3 hover:border-[var(--primary)]/40 transition onload-animation"
+                    style={`animation-delay: ${Math.min(i * 45, 320)}ms`}
                 >
                     <div>
-                        <div class="flex items-start justify-between gap-3 mb-1.5">
-                            <div class="min-w-0">
-                                <h2 class="text-lg font-bold text-90 leading-snug">{item.title}</h2>
-                                {item.subtitle && (
-                                    <div class="text-xs text-50 mt-0.5 font-mono">{item.subtitle}</div>
-                                )}
-                            </div>
-                            <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-[var(--btn-regular-bg)] text-[var(--btn-content)]">
-                                {item.tag || categoryStyleMap[item.category]}
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-[var(--btn-regular-bg)] text-[var(--btn-content)]">
+                                {entry.data.module}
                             </span>
+                            <div class="flex items-center gap-2 text-xs text-50">
+                                {entry.data.rating && (
+                                    <span class="text-[#d7b56d] dark:text-[#e5c889] tracking-tight" aria-label={`评分 ${entry.data.rating} 星`}>
+                                        {renderStars(entry.data.rating)}
+                                    </span>
+                                )}
+                                <span class="font-mono">{formatDateToYYYYMMDD(entry.data.published)}</span>
+                            </div>
                         </div>
-                        <div class="text-xs text-50 mb-3">{item.creator}</div>
-                        <p class="text-sm text-75 leading-relaxed">{item.note}</p>
-                    </div>
-                </article>
-            ))}
-        </div>
 
-        <!-- Footer hint -->
-        <div class="card-base px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-sm text-75 onload-animation">
-            <div class="flex items-center gap-2">
-                <Icon name="material-symbols:music-note-rounded" class="text-[var(--primary)] text-lg shrink-0" />
-                <span>更多歌单与日常听歌记录，欢迎到网易云音乐查看「我喜欢的音乐」和「SLEEP」歌单。</span>
-            </div>
-            <a
-                href="https://music.163.com/#/user/home?id=3723631635"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-regular px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1"
-            >
-                前往网易云
-                <Icon name="material-symbols:open-in-new-rounded" class="text-sm" />
-            </a>
+                        <h2 class="text-lg font-bold text-90 group-hover:text-[var(--primary)] transition leading-snug mb-1">
+                            {entry.data.title}
+                        </h2>
+
+                        {entry.data.creator && (
+                            <div class="text-xs text-50 mb-2.5 truncate">{entry.data.creator}</div>
+                        )}
+
+                        {entry.data.description && (
+                            <p class="text-sm text-75 leading-relaxed line-clamp-3">{entry.data.description}</p>
+                        )}
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-black/5 dark:border-white/10">
+                        <div class="flex flex-wrap gap-1.5 min-w-0">
+                            {entry.data.tags.slice(0, 3).map((tag) => (
+                                <span class="text-xs text-50">#{tag}</span>
+                            ))}
+                        </div>
+                        <span class="text-xs font-semibold text-[var(--primary)] inline-flex items-center gap-0.5 shrink-0 group-hover:translate-x-0.5 transition">
+                            阅读评论
+                            <Icon name="material-symbols:chevron-right-rounded" class="text-base" />
+                        </span>
+                    </div>
+                </a>
+            ))}
         </div>
     </div>
 </MainGridLayout>

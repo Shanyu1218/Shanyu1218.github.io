@@ -56,6 +56,226 @@ content:
         label: 正文内容
         type: rich-text
 
+  - name: musicals
+    label: 书影音 · 音乐剧
+    type: collection
+    path: src/content/culture/musicals
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, published, rating, draft]
+      primary: title
+      sort: [published, title]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: title
+        label: 剧目 / 文章标题
+        type: string
+        required: true
+      - name: module
+        label: 所属模块
+        type: string
+        default: 音乐剧
+        required: true
+      - name: creator
+        label: 卡司 / 剧团 / 主创（可选）
+        type: string
+      - name: published
+        label: 观剧 / 记录日期
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: rating
+        label: 评分（1–5 星，可选）
+        type: number
+        options:
+          min: 1
+          max: 5
+      - name: description
+        label: 一句话短评
+        type: text
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: image
+        label: 剧照 / 封面图（可选）
+        type: image
+      - name: draft
+        label: 存为草稿
+        type: boolean
+        default: false
+      - name: body
+        label: 观剧记录与剧评正文
+        type: rich-text
+
+  - name: books
+    label: 书影音 · 书
+    type: collection
+    path: src/content/culture/books
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, published, rating, draft]
+      primary: title
+      sort: [published, title]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: title
+        label: 书名 / 书评标题
+        type: string
+        required: true
+      - name: module
+        label: 所属模块
+        type: string
+        default: 书
+        required: true
+      - name: creator
+        label: 作者（可选）
+        type: string
+      - name: published
+        label: 阅读 / 记录日期
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: rating
+        label: 评分（1–5 星，可选）
+        type: number
+        options:
+          min: 1
+          max: 5
+      - name: description
+        label: 一句话短评
+        type: text
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: image
+        label: 封面图（可选）
+        type: image
+      - name: draft
+        label: 存为草稿
+        type: boolean
+        default: false
+      - name: body
+        label: 读书笔记与书评正文
+        type: rich-text
+
+  - name: music
+    label: 书影音 · 音乐
+    type: collection
+    path: src/content/culture/music
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, published, rating, draft]
+      primary: title
+      sort: [published, title]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: title
+        label: 专辑 / 单曲 / 乐评标题
+        type: string
+        required: true
+      - name: module
+        label: 所属模块
+        type: string
+        default: 音乐
+        required: true
+      - name: creator
+        label: 音乐人 / 乐队（可选）
+        type: string
+      - name: published
+        label: 记录日期
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: rating
+        label: 评分（1–5 星，可选）
+        type: number
+        options:
+          min: 1
+          max: 5
+      - name: description
+        label: 一句话短评
+        type: text
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: image
+        label: 封面图（可选）
+        type: image
+      - name: draft
+        label: 存为草稿
+        type: boolean
+        default: false
+      - name: body
+        label: 听歌随感与乐评正文
+        type: rich-text
+
+  - name: games
+    label: 书影音 · 游戏
+    type: collection
+    path: src/content/culture/games
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, published, rating, draft]
+      primary: title
+      sort: [published, title]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: title
+        label: 游戏名 / 评论标题
+        type: string
+        required: true
+      - name: module
+        label: 所属模块
+        type: string
+        default: 游戏
+        required: true
+      - name: creator
+        label: 开发商 / 模组 / 跑团地点（可选）
+        type: string
+      - name: published
+        label: 游玩 / 记录日期
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: rating
+        label: 评分（1–5 星，可选）
+        type: number
+        options:
+          min: 1
+          max: 5
+      - name: description
+        label: 一句话短评
+        type: text
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: image
+        label: 封面图（可选）
+        type: image
+      - name: draft
+        label: 存为草稿
+        type: boolean
+        default: false
+      - name: body
+        label: 游玩体验与评论正文
+        type: rich-text
+
   - name: about
     label: 关于我页面
     type: file

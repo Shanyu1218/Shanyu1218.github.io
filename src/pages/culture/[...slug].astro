@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import ReadingTools from "@components/ReadingTools.astro";
 import path from "node:path";
 import Comments from "@components/misc/Comments.astro";
 import ImageWrapper from "@components/misc/ImageWrapper.astro";
@@ -32,11 +33,7 @@ export async function getStaticPaths() {
 const { entry, nextEntry, prevEntry } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await entry.render();
 
-function renderStars(rating?: number) {
-	if (!rating) return "";
-	const full = Math.round(Math.min(5, Math.max(1, rating)));
-	return "★".repeat(full) + "☆".repeat(5 - full);
-}
+
 ---
 
 <MainGridLayout
@@ -48,12 +45,12 @@ function renderStars(rating?: number) {
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
         <div id="post-container" class="card-base z-10 px-6 md:px-9 pt-6 pb-6 relative w-full">
             <!-- Breadcrumb + Word count + Reading time + Views -->
-            <div class="flex flex-row flex-wrap items-center text-black/40 dark:text-white/40 gap-4 mb-3 transition onload-animation">
+            <div class="flex flex-row flex-wrap items-center text-black/40 dark:text-white/60 gap-4 mb-3 transition onload-animation">
                 <a
                     href={url("/culture/")}
                     class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--btn-regular-bg)] text-[var(--btn-content)] hover:bg-[var(--btn-regular-bg-hover)] transition"
                 >
-                    <span>书影音 · {entry.data.module}</span>
+                    <span>回响 · {entry.data.module}</span>
                 </a>
 
                 <div class="flex flex-row items-center text-sm">
@@ -100,7 +97,7 @@ function renderStars(rating?: number) {
                 {entry.data.creator && <span>{entry.data.creator}</span>}
                 {entry.data.rating && (
                     <span class="text-[#d7b56d] dark:text-[#e5c889] font-medium">
-                        {renderStars(entry.data.rating)} ({entry.data.rating}/5)
+                        ★ {entry.data.rating} / 5
                     </span>
                 )}
                 {entry.data.tags.length > 0 && (
@@ -119,19 +116,21 @@ function renderStars(rating?: number) {
             {entry.data.image && (
                 <ImageWrapper
                     id="post-cover"
+                    alt={entry.data.title}
                     src={entry.data.image}
                     basePath={path.join("content/culture/", getDir(entry.id))}
                     class="mb-8 rounded-xl banner-container onload-animation"
                 />
             )}
 
+            <ReadingTools headings={headings} />
             <Markdown class="mb-4 markdown-content onload-animation">
                 <Content />
             </Markdown>
         </div>
     </div>
 
-    <!-- Prev / Next inside 书影音 -->
+    <!-- Prev / Next inside 回响 -->
     <div class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full">
         <a
             href={nextEntry ? url(`/culture/${nextEntry.slug}/`) : "#"}
@@ -162,5 +161,5 @@ function renderStars(rating?: number) {
         </a>
     </div>
 
-    <Comments class="mb-4" />
+    <Comments class="mb-4" term={entry.slug === "musicals/einstein" ? "culture/musicals/notre-dame-and-les-mis" : undefined} />
 </MainGridLayout>

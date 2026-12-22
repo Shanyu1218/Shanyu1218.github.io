@@ -19,10 +19,10 @@ draft: false
 
 感谢科道书院赠上海文广680元档的票！谢谢谢谢谢谢！
 
-![IMG_4117.JPG](/images/posts/IMG_4117.JPG)
+![《爱因斯坦 时间相对论》观剧记录 1](/images/posts/IMG_4117.JPG)
 
-![IMG_4110.JPG](/images/posts/IMG_4110.JPG)
+![《爱因斯坦 时间相对论》观剧记录 2](/images/posts/IMG_4110.JPG)
 
-![IMG_4104.JPG](/images/posts/IMG_4104.JPG)
+![《爱因斯坦 时间相对论》观剧记录 3](/images/posts/IMG_4104.JPG)
 
-![IMG_4096.JPG](/images/posts/IMG_4096.JPG)
+![《爱因斯坦 时间相对论》观剧记录 4](/images/posts/IMG_4096.JPG)

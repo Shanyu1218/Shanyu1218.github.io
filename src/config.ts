@@ -56,20 +56,17 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
-		LinkPreset.Archive,
 		LinkPreset.About,
+		LinkPreset.Archive,
+		{ name: "近况", url: "/now/" },
+		{ name: "涟漪", url: "/thoughts/" },
 		{
-			name: "书影音",
+			name: "回响",
 			url: "/culture/",
 		},
 		{
 			name: "留言板",
 			url: "/guestbook/",
-		},
-		{
-			name: "GitHub",
-			url: "https://github.com/Shanyu1218", // Internal links should not include the base path, as it is automatically added
-			external: true, // Show an external link icon and will open in a new tab
 		},
 	],
 };

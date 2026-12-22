@@ -602,12 +602,12 @@ function createPhotoSwipe() {
 
 	lightbox.addFilter("domItemData", (itemData, element) => {
 		if (element instanceof HTMLImageElement) {
-			itemData.src = element.src
+			itemData.src = element.dataset.full || element.src
 
-			itemData.w = Number(element.naturalWidth || window.innerWidth)
-			itemData.h = Number(element.naturalHeight || window.innerHeight)
+			itemData.w = Number(element.dataset.fullWidth || element.naturalWidth || window.innerWidth)
+			itemData.h = Number(element.dataset.fullHeight || element.naturalHeight || window.innerHeight)
 
-			itemData.msrc = element.src
+			itemData.msrc = element.currentSrc || element.src
 		}
 
 		return itemData
@@ -662,6 +662,7 @@ function mountGiscus() {
 		"category",
 		"category-id",
 		"mapping",
+		"term",
 		"strict",
 		"reactions-enabled",
 		"emit-metadata",
@@ -858,6 +859,7 @@ function initCultureFilters() {
 			const filter = btn.dataset.filter || "all";
 			buttons.forEach((b) => {
 				const active = b === btn;
+				b.setAttribute("aria-pressed", String(active));
 				b.classList.toggle("bg-[var(--primary)]", active);
 				b.classList.toggle("text-white", active);
 				b.classList.toggle("btn-regular", !active);

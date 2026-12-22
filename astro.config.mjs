@@ -1,3 +1,4 @@
+import { optimizePhotos } from "./scripts/photos.mjs";
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
 import tailwind from "@astrojs/tailwind";
@@ -32,7 +33,9 @@ export default defineConfig({
 	build: {
 		inlineStylesheets: "always",
 	},
+	redirects: { "/culture/musicals/notre-dame-and-les-mis/": "/culture/musicals/einstein/" },
 	integrations: [
+		{ name: "photos", hooks: { "astro:build:done": optimizePhotos } },
 		tailwind({
 			nesting: true,
 		}),

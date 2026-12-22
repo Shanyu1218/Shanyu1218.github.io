@@ -1,4 +1,4 @@
-# 关于我
+# 我
 
 > *Per aspera ad astra*
 >

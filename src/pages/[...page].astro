@@ -18,7 +18,7 @@ const { page } = Astro.props;
 const len = page.data.length;
 ---
 
-<MainGridLayout>
+<MainGridLayout description="云梦泽是陝毓 Shanyu 的个人博客，收录高三求生指北、大学生活随笔、哲学思考与音乐剧观演记录。">
     <RandomQuote />
     <PostPage page={page}></PostPage>
     <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>

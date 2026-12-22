@@ -1,0 +1,27 @@
+---
+import {getCollection,render} from "astro:content";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import Markdown from "@components/misc/Markdown.astro";
+import {journal} from "@utils/journal";
+const entries = (await getCollection("thoughts", e=>!e.data.draft)).sort((a,b)=>+b.data.published - +a.data.published);
+const items = await journal();
+---
+<MainGridLayout title="涟漪" description="随手记下的念头与旧文摘句">
+  <section class="card-base px-6 md:px-9 py-8 mb-4" data-pagefind-body>
+    <h1 class="text-3xl font-bold text-90">涟漪 <span class="text-sm text-[var(--primary)] tracking-widest">THOUGHTS</span></h1>
+    <p class="mt-3 mb-8 text-75">随想与旧文摘句</p>
+    {entries.map(async e => {
+      const {Content}=await render(e);
+      const original=items.find(item=>item.path===e.data.source);
+      return <article id={e.slug} class="relative border-l border-white/20 pl-6 pb-10 ml-1 scroll-mt-24">
+        <a href={"#"+e.slug} class="text-sm text-[var(--primary)] font-mono">{e.data.published.toISOString().slice(0,10)} · {e.data.title} #</a>
+        <Markdown class="mt-3"><Content /></Markdown>
+        {original && <a class="text-sm text-75 hover:text-[var(--primary)]" href={original.path}>摘自 {original.title} ↗</a>}
+      </article>
+    })}
+  </section>
+</MainGridLayout>
+<style>
+article::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border:1px solid var(--primary);background:#132027;border-radius:50%;box-shadow:0 0 0 5px #4ddbd819}
+article:target::before{background:var(--primary);box-shadow:0 0 0 6px #4ddbd833,0 0 0 12px #4ddbd811}
+</style>

@@ -1,9 +1,8 @@
 <script lang="ts">
 import { onMount } from "svelte";
 
-import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
-import { getPostUrlBySlug } from "../utils/url-utils";
+import type { journal } from "../utils/journal";
+import { url } from "../utils/url-utils";
 
 export let tags: string[] = [];
 export let categories: string[] = [];
@@ -14,15 +13,7 @@ tags = params.has("tag") ? params.getAll("tag") : [];
 categories = params.has("category") ? params.getAll("category") : [];
 const uncategorized = params.get("uncategorized");
 
-interface Post {
-	slug: string;
-	data: {
-		title: string;
-		tags: string[];
-		category?: string | string[] | null;
-		published: Date;
-	};
-}
+type Post = Awaited<ReturnType<typeof journal>>[number];
 
 interface Group {
 	year: number;
@@ -30,12 +21,6 @@ interface Group {
 }
 
 let groups: Group[] = [];
-
-function formatDate(date: Date) {
-	const month = (date.getMonth() + 1).toString().padStart(2, "0");
-	const day = date.getDate().toString().padStart(2, "0");
-	return `${month}-${day}`;
-}
 
 function formatTag(tagList: string[]) {
 	return tagList.map((t) => `#${t}`).join(" ");
@@ -48,31 +33,33 @@ function getPostCategories(category?: string | string[] | null): string[] {
 }
 
 onMount(async () => {
-	let filteredPosts: Post[] = sortedPosts;
+	let filteredPosts = tags.length || categories.length || uncategorized
+		? sortedPosts.filter((post) => post.collection === "posts")
+		: sortedPosts;
 
 	if (tags.length > 0) {
 		filteredPosts = filteredPosts.filter(
 			(post) =>
-				Array.isArray(post.data.tags) &&
-				post.data.tags.some((tag) => tags.includes(tag)),
+				Array.isArray(post.tags) &&
+				post.tags.some((tag) => tags.includes(tag)),
 		);
 	}
 
 	if (categories.length > 0) {
 		filteredPosts = filteredPosts.filter((post) =>
-			getPostCategories(post.data.category).some((c) => categories.includes(c)),
+			getPostCategories(post.category).some((c) => categories.includes(c)),
 		);
 	}
 
 	if (uncategorized) {
 		filteredPosts = filteredPosts.filter(
-			(post) => getPostCategories(post.data.category).length === 0,
+			(post) => getPostCategories(post.category).length === 0,
 		);
 	}
 
 	const grouped = filteredPosts.reduce(
 		(acc, post) => {
-			const year = post.data.published.getFullYear();
+			const year = Number(post.date.slice(0, 4));
 			if (!acc[year]) {
 				acc[year] = [];
 			}
@@ -93,7 +80,8 @@ onMount(async () => {
 });
 </script>
 
-<div class="card-base px-8 py-6">
+<div class="card-base px-4 md:px-8 py-6">
+    <h1 class="text-3xl font-bold text-90 mb-3">归档 <span class="text-sm tracking-widest text-[var(--primary)]">TIMELINE</span></h1>
     {#each groups as group}
         <div>
             <div class="flex flex-row w-full items-center h-[3.75rem]">
@@ -107,20 +95,20 @@ onMount(async () => {
                     ></div>
                 </div>
                 <div class="w-[70%] md:w-[80%] transition text-left text-50">
-                    {group.posts.length} {i18n(group.posts.length === 1 ? I18nKey.postCount : I18nKey.postsCount)}
+                    {group.posts.length} 条记录
                 </div>
             </div>
 
             {#each group.posts as post}
                 <a
-                        href={getPostUrlBySlug(post.slug)}
-                        aria-label={post.data.title}
+                        href={url(post.path)}
+                        aria-label={post.title}
                         class="group btn-plain !block h-10 w-full rounded-lg hover:text-[initial]"
                 >
                     <div class="flex flex-row justify-start items-center h-full">
                         <!-- date -->
                         <div class="w-[15%] md:w-[10%] transition text-sm text-right text-50">
-                            {formatDate(post.data.published)}
+                            {post.date.slice(5)}
                         </div>
 
                         <!-- dot and line -->
@@ -139,9 +127,9 @@ onMount(async () => {
                         <div
                                 class="w-[70%] md:max-w-[65%] md:w-[65%] text-left font-bold
                      group-hover:translate-x-1 transition-all group-hover:text-[var(--primary)]
-                     text-75 pr-8 whitespace-nowrap overflow-ellipsis overflow-hidden"
+                     text-75 pr-2 whitespace-nowrap overflow-ellipsis overflow-hidden"
                         >
-                            {post.data.title}
+                            <span class="text-xs font-normal text-[var(--primary)] mr-2">{post.type}</span>{post.title}
                         </div>
 
                         <!-- tag list -->
@@ -149,7 +137,7 @@ onMount(async () => {
                                 class="hidden md:block md:w-[15%] text-left text-sm transition
                      whitespace-nowrap overflow-ellipsis overflow-hidden text-30"
                         >
-                            {formatTag(post.data.tags)}
+                            {formatTag(post.tags)}
                         </div>
                     </div>
                 </a>

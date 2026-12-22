@@ -61,6 +61,10 @@ const specCollection = defineCollection({
 	schema: z.object({}),
 });
 export const collections = {
+	thoughts: defineCollection({schema: z.object({
+		title: z.string(), published: z.coerce.date(), draft: z.boolean().nullish(),
+		source: optionalString(), tags: z.array(z.string()).nullish(),
+	})}),
 	posts: postsCollection,
 	culture: cultureCollection,
 	spec: specCollection,

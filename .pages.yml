@@ -4,6 +4,24 @@ media:
   extensions: [png, jpg, jpeg, webp, gif, svg]
 
 content:
+  - name: now
+    label: 近况 · Now
+    type: file
+    path: src/content/spec/now.md
+    format: raw
+  - name: thoughts
+    label: 涟漪 · 随想
+    type: collection
+    path: src/content/thoughts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - { name: title, label: 标题, type: string, required: true }
+      - { name: published, label: 日期, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: source, label: 原文站内路径（摘句可填）, type: string }
+      - { name: tags, label: 标签, type: string, list: true }
+      - { name: draft, label: 存为草稿, type: boolean, default: false }
+      - { name: body, label: 正文, type: rich-text, required: true }
+
   - name: posts
     label: 博客文章
     type: collection
@@ -57,7 +75,7 @@ content:
         type: rich-text
 
   - name: musicals
-    label: 书影音 · 音乐剧
+    label: 回响 · 音乐剧
     type: collection
     path: src/content/culture/musicals
     filename: "{year}-{month}-{day}-{primary}.md"
@@ -112,7 +130,7 @@ content:
         type: rich-text
 
   - name: books
-    label: 书影音 · 书
+    label: 回响 · 书
     type: collection
     path: src/content/culture/books
     filename: "{year}-{month}-{day}-{primary}.md"
@@ -167,7 +185,7 @@ content:
         type: rich-text
 
   - name: music
-    label: 书影音 · 音乐
+    label: 回响 · 音乐
     type: collection
     path: src/content/culture/music
     filename: "{year}-{month}-{day}-{primary}.md"
@@ -222,7 +240,7 @@ content:
         type: rich-text
 
   - name: games
-    label: 书影音 · 游戏
+    label: 回响 · 游戏
     type: collection
     path: src/content/culture/games
     filename: "{year}-{month}-{day}-{primary}.md"

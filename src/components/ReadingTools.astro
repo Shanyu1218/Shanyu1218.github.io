@@ -1,0 +1,32 @@
+---
+import type { MarkdownHeading } from "astro";
+interface Props {headings: MarkdownHeading[]}
+const sections = Astro.props.headings.filter(h => h.depth <= 3);
+---
+<div class="flex gap-5 mb-4 text-sm text-75">
+  <label class="flex gap-2 items-center cursor-pointer"><input type="checkbox" id="focus-reading" />专注阅读</label>
+  <label class="flex gap-2 items-center cursor-pointer"><input type="checkbox" id="large-reading" />大字号</label>
+</div>
+{sections.length > 1 && (
+  <details class="mb-6 rounded-xl bg-white/5 px-4 py-3 reading-index 2xl:hidden">
+    <summary class="cursor-pointer font-bold text-[var(--primary)]">文章目录 · {sections.length} 节</summary>
+    <nav aria-label="文章目录" class="pt-2">
+      {sections.map(h => <a class:list={["block py-2 text-90 hover:text-[var(--primary)]", {"pl-5":h.depth===3}]} href={"#"+h.slug}>{h.text.replace(/#$/, "")}</a>)}
+    </nav>
+  </details>
+)}
+<style is:global>
+  #post-container:has(#large-reading:checked) .custom-md {font-size:1.22rem;line-height:2}
+  body:has(#focus-reading:checked) :is(#sidebar,#toc-wrapper) {display:none}
+  #main-grid:has(#focus-reading:checked) main {grid-column:1/-1;width:100%;max-width:52rem;margin-inline:auto}
+  #post-container:has(#focus-reading:checked) {background:#101c20}
+  #post-container:has(#focus-reading:checked) .reading-index {display:block}
+  #post-container .custom-md :is(h1,h2,h3) {scroll-margin-top: 6rem}
+  @supports (animation-timeline: scroll()) {
+    body:has(#post-container) #navbar-wrapper::after {
+      content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;
+      background:var(--primary);transform-origin:left;animation:reading-progress linear both;animation-timeline:scroll(root);
+    }
+    @keyframes reading-progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+</style>

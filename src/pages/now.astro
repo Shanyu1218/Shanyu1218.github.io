@@ -1,0 +1,24 @@
+---
+import {getEntry, render} from "astro:content";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import Markdown from "@components/misc/Markdown.astro";
+import {journal} from "@utils/journal";
+const page = await getEntry("spec","now");
+if (!page) throw new Error("Missing now.md");
+const {Content} = await render(page);
+const latest = (await journal()).slice(0,4);
+---
+<MainGridLayout title="近况" description="Shanyu 的近况与最近更新">
+  <article class="card-base p-6 md:p-9 mb-4" data-pagefind-body>
+    <h1 class="text-3xl font-bold text-90 mb-5">近况 <span class="text-sm text-[var(--primary)] tracking-widest">NOW</span></h1>
+    <Markdown class="mt-2"><Content /></Markdown>
+  </article>
+  <section class="card-base p-6 md:p-9 mb-4">
+    <h2 class="text-xl font-bold text-90 mb-4">最近记录</h2>
+    {latest.map(item => <a href={item.path} class="flex flex-wrap items-baseline gap-x-4 py-3 border-t border-white/10 text-90 hover:text-[var(--primary)]">
+      <time class="text-sm font-mono text-75">{item.date}</time>
+      <span class="text-sm text-[var(--primary)]">{item.type}</span>
+      <span>{item.title}</span>
+    </a>)}
+  </section>
+</MainGridLayout>

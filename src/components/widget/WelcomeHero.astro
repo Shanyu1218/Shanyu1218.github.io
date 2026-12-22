@@ -1,0 +1,49 @@
+---
+import { url } from "@utils/url-utils";
+import { Icon } from "astro-icon/components";
+
+const quickLinks = [
+	{ label: "关于我", href: "/about/" },
+	{ label: "近况", href: "/now/" },
+	{ label: "涟漪", href: "/thoughts/" },
+	{ label: "回响", href: "/culture/" },
+	{ label: "留言板", href: "/guestbook/" },
+];
+---
+
+<section
+    class="welcome-hero card-base relative overflow-hidden px-6 md:px-8 py-6 mb-4 onload-animation"
+>
+    <!-- Subtle cyan-gold ambient glow -->
+    <div
+        class="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full blur-3xl opacity-25"
+        style="background: radial-gradient(circle, var(--primary) 0%, rgba(229, 200, 137, 0.35) 55%, transparent 75%);"
+        aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-xs font-mono tracking-wider text-[#e5c889]/90 uppercase">
+            <Icon name="material-symbols:auto-awesome-rounded" class="text-sm" />
+            <span>Per aspera ad astra · 云梦泽</span>
+        </div>
+
+        <h1 class="text-xl md:text-2xl font-bold text-90 leading-snug">
+            你好，欢迎来到 <span class="text-[var(--primary)]">云梦泽</span>！
+        </h1>
+
+        <p class="text-sm md:text-[0.95rem] text-75 leading-relaxed">
+            这里是 <strong class="text-90 font-semibold">Shanyu1218</strong>（陝毓Shanyu）的个人主页与博客。游走于张江的风与西湖的水之间，安放长文随笔、此刻「近况」、片刻「涟漪」，以及剧场与书影音的「回响」。
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+            {quickLinks.map((item) => (
+                <a
+                    href={url(item.href)}
+                    class="btn-regular px-3 py-1 rounded-lg text-xs font-medium active:scale-95"
+                >
+                    {item.label}
+                </a>
+            ))}
+        </div>
+    </div>
+</section>

@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import Pagination from "../components/control/Pagination.astro";
 import PostPage from "../components/PostPage.astro";
 import RandomQuote from "../components/widget/RandomQuote.astro";
+import WelcomeHero from "../components/widget/WelcomeHero.astro";
 import { PAGE_SIZE } from "../constants/constants";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 import { getSortedPosts } from "../utils/content-utils";
@@ -19,6 +20,7 @@ const len = page.data.length;
 ---
 
 <MainGridLayout description="云梦泽是陝毓 Shanyu 的个人博客，收录高三求生指北、大学生活随笔、哲学思考与音乐剧观演记录。">
+    {page.currentPage === 1 && <WelcomeHero />}
     <RandomQuote />
     <PostPage page={page}></PostPage>
     <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>

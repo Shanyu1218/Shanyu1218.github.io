@@ -29,6 +29,9 @@ export default defineConfig({
 	site: "https://shanyu1218.github.io/",
 	base: "/",
 	trailingSlash: "always",
+	build: {
+		inlineStylesheets: "always",
+	},
 	integrations: [
 		tailwind({
 			nesting: true,

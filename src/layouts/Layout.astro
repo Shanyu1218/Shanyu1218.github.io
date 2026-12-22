@@ -649,6 +649,7 @@ const setupGiscus = () => {
 	window.swup?.hooks?.on("page:view", mountGiscus);
 };
 
+document.addEventListener("astro:page-load", mountGiscus);
 if (window.swup) {
 	setupGiscus();
 } else {

@@ -1,9 +1,41 @@
-# About
-This is the demo site for [Fuwari](https://github.com/saicaca/fuwari).
+# 关于我
 
-::github{repo="saicaca/fuwari"}
+> *Per aspera ad astra*
+>
+> 循此苦旅，以达星辰
 
-> ### Sources of images used in this site
-> - [Unsplash](https://unsplash.com/)
-> - [星と少女](https://www.pixiv.net/artworks/108916539) by [Stella](https://www.pixiv.net/users/93273965)
-> - [Rabbit - v1.4 Showcase](https://civitai.com/posts/586908) by [Rabbit_YourMajesty](https://civitai.com/user/Rabbit_YourMajesty)
+你好，欢迎来到 **云梦泽**！这里是 **Shanyu1218**（陝毓Shanyu）的个人主页与博客。
+
+## 个人简介 & 教育背景
+
+- **上海科技大学（ShanghaiTech University）**｜信息科学与技术学院（SIST），计算机科学与技术专业本科生（2026 – 2030）
+- **校内社团**：GeekPie 社团成员、GeekPie_HPC 成员
+- **过往足迹**：前 BHOI 的一名蒟蒻 OIer，Solomark AU 成员，高中竞赛的疯狂参与者
+
+## 项目经历
+
+### 新能源充电站选址与分阶段建设规划（2024）
+*第五届上海交通大学“荣昶杯”数学建模竞赛 · 编程实现与论文撰写*｜`Python` `PuLP` `C++`
+
+- 将固定候选点选址建模为集合覆盖问题，使用 Python 与 PuLP 从 50 个候选站点中求解出 13 个最优建站点。
+- 基于 C++ 深度优先搜索（DFS）设计分阶段建设方案，从首批 4 座站点出发规划后续 10 座站点的建设顺序。
+- 针对无固定候选点的开放场景，结合仿真与近似方法确定 9 个站址布局。
+
+### 多智能体电梯调度系统（2024）
+*中国国际大学生创新大赛 · 原型开发与方案撰写*
+
+- 参与双梯调度原型设计与代码实现，根据乘客目标楼层与双梯实时位置动态分配轿厢。
+- 负责项目报告与商业化方案撰写，结合高峰期客流数据设计调度优化思路。
+
+## 竞赛与荣誉
+
+- **2025** · 全国高中数学联赛（陕西赛区）三等奖
+- **2024** · 中国国际大学生创新大赛（萌芽赛道）全国入围 · 陕西省赛创新潜力奖
+- **2024** · 第五届上海交通大学“荣昶杯”数学建模竞赛 二等奖
+- **2023** · 全国青少年信息学奥林匹克联赛（NOIP，陕西赛区）三等奖
+
+## 在这里找到我
+
+- **GitHub**：[Shanyu1218](https://github.com/Shanyu1218)
+- **Bilibili**：[陝毓Shanyu](https://space.bilibili.com/475552396)
+- **Steam**：[Steam 个人资料](https://steamcommunity.com/profiles/76561199216743142/)

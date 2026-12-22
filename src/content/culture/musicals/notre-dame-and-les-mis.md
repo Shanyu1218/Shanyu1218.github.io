@@ -24,3 +24,5 @@ draft: false
 ![IMG_4110.JPG](/images/posts/IMG_4110.JPG)
 
 ![IMG_4104.JPG](/images/posts/IMG_4104.JPG)
+
+![IMG_4096.JPG](/images/posts/IMG_4096.JPG)

@@ -1,7 +1,6 @@
 ---
 title: 《爱因斯坦 时间相对论》
 module: 音乐剧
-creator: Notre-Dame de Paris / Les Misérables
 published: 2026-12-19
 rating: 4
 description: >-

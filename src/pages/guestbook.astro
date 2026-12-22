@@ -1,0 +1,23 @@
+---
+import Comments from "@components/misc/Comments.astro";
+import Markdown from "@components/misc/Markdown.astro";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout title="留言板" description="欢迎来到云梦泽留言板，使用 GitHub 登录即可留下你的足迹与想法。">
+    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32 mb-4">
+        <div class="card-base z-10 px-6 md:px-9 py-6 relative w-full">
+            <Markdown class="mt-2">
+                <h1>留言板</h1>
+                <blockquote>
+                    <p><em>北冰洋与尼罗河会在湿云中交融，我们终能在世界之中再度重相逢。</em></p>
+                </blockquote>
+                <p>
+                    欢迎来到 <strong>云梦泽</strong> 的留言板！无论你是路过的访客、同好、学弟学妹，还是想聊两句、提建议或交换友链，都可以通过下方的 GitHub 账号直接留言。
+                </p>
+            </Markdown>
+        </div>
+    </div>
+
+    <Comments class="mb-4" />
+</MainGridLayout>

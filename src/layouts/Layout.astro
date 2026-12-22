@@ -586,3 +586,73 @@ if (window.swup) {
 	document.addEventListener("swup:enable", setup)
 }
 </script>
+
+<script>
+function getGiscusTheme() {
+	return document.documentElement.classList.contains("dark")
+		? "transparent_dark"
+		: "noborder_light";
+}
+
+function mountGiscus() {
+	const container = document.getElementById("giscus-container");
+	if (!container || container.dataset.mounted === "true") return;
+	container.dataset.mounted = "true";
+	container.innerHTML = "";
+
+	const script = document.createElement("script");
+	script.src = "https://giscus.app/client.js";
+	script.async = true;
+	script.crossOrigin = "anonymous";
+
+	const attrs = [
+		"repo",
+		"repo-id",
+		"category",
+		"category-id",
+		"mapping",
+		"strict",
+		"reactions-enabled",
+		"emit-metadata",
+		"input-position",
+		"lang",
+	];
+	for (const attr of attrs) {
+		const val = container.getAttribute(`data-${attr}`);
+		if (val !== null) {
+			script.setAttribute(`data-${attr}`, val);
+		}
+	}
+	script.setAttribute("data-theme", getGiscusTheme());
+	container.appendChild(script);
+}
+
+function syncGiscusTheme() {
+	const iframe = document.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
+	if (!iframe || !iframe.contentWindow) return;
+	iframe.contentWindow.postMessage(
+		{ giscus: { setConfig: { theme: getGiscusTheme() } } },
+		"https://giscus.app",
+	);
+}
+
+const giscusThemeObserver = new MutationObserver(() => {
+	syncGiscusTheme();
+});
+giscusThemeObserver.observe(document.documentElement, {
+	attributes: true,
+	attributeFilter: ["class"],
+});
+
+const setupGiscus = () => {
+	mountGiscus();
+	window.swup?.hooks?.on("page:view", mountGiscus);
+};
+
+if (window.swup) {
+	setupGiscus();
+} else {
+	mountGiscus();
+	document.addEventListener("swup:enable", setupGiscus);
+}
+</script>

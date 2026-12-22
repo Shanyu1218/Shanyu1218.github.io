@@ -86,6 +86,11 @@ export const profileConfig: ProfileConfig = {
 			icon: "fa6-brands:steam",
 			url: "https://steamcommunity.com/profiles/76561199216743142/",
 		},
+		{
+			name: "网易云音乐",
+			icon: "fa6-solid:music",
+			url: "https://music.163.com/#/user/home?id=3723631635",
+		},
 	],
 };
 

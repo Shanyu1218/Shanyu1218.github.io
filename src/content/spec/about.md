@@ -39,3 +39,4 @@
 - **GitHub**：[Shanyu1218](https://github.com/Shanyu1218)
 - **Bilibili**：[陝毓Shanyu](https://space.bilibili.com/475552396)
 - **Steam**：[Steam 个人资料](https://steamcommunity.com/profiles/76561199216743142/)
+- **网易云音乐**：[陝毓Shanyu](https://music.163.com/#/user/home?id=3723631635)

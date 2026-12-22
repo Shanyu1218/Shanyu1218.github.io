@@ -1,14 +1,22 @@
 ---
-title: 《巴黎圣母院》与《悲惨世界》：唱段里的撕裂与破晓
+title: 《爱因斯坦 时间相对论》
 module: 音乐剧
 creator: Notre-Dame de Paris / Les Misérables
-published: 2026-10-01
-rating: 5
-description: 从《Déchiré》到《One Day More!》，两部伴随我从初二一路走到上海的音乐剧。
-tags: [音乐剧, 法剧, 百老汇]
-draft: false
----
+published: 2026-12-19
+rating: 4
+description: >-
+  从来没想到有剧能把高中笔记本最后几页的物理学史排出来，看到爱因斯坦写下E=mc²、伴着“Eine Frage der Zeit
+  ”的唱段还是会被震撼。感觉确实是一部把理论物理之美与音乐剧之美结合的好剧.。
 
+
+  感谢科道书院赠上海文广680元档的票！谢谢谢谢谢谢！
+tags:
+  - 音乐剧
+  - 法剧
+  - 百老汇
+image: /images/posts/IMG_4110.JPG
+draft: true
+---
 从初二接触音乐剧以来，这些旋律几乎一直伴随着我的成长——甚至在报考上海科技大学的面试里，被问到为什么选择上海时，我的回答也是因为喜欢音乐剧，而上海的剧目演出最多。
 
 ## 《巴黎圣母院》· *Déchiré*

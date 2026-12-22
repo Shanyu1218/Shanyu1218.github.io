@@ -1,0 +1,88 @@
+---
+import { Icon } from "astro-icon/components";
+import { cultureCategories, cultureItems } from "@/data/culture";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const categoryStyleMap: Record<string, string> = {
+	musical: "音乐剧",
+	book: "书架",
+	media: "影与乐",
+	game: "游戏与跑团",
+};
+---
+
+<MainGridLayout title="书影音" description="云梦泽的音乐剧、书架、影乐与游戏记录墙。">
+    <div class="flex flex-col w-full gap-4 mb-4">
+        <!-- Intro + Filter Header -->
+        <div class="card-base z-10 px-6 md:px-9 py-6 relative w-full onload-animation">
+            <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-1 h-6 rounded-md bg-[var(--primary)]"></span>
+                <h1 class="text-2xl md:text-3xl font-bold text-90">书影音 &amp; 剧目墙</h1>
+            </div>
+            <p class="text-sm text-75 leading-relaxed mb-5">
+                在张江的理性大陆与西湖的感性海洋之间，这些剧目、书页、旋律与游戏构成了我精神世界的坐标。
+            </p>
+
+            <div id="culture-filters" class="flex flex-wrap gap-2">
+                {cultureCategories.map((cat, idx) => (
+                    <button
+                        type="button"
+                        data-filter={cat.key}
+                        class:list={[
+                            "culture-filter-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition active:scale-95",
+                            idx === 0
+                                ? "bg-[var(--primary)] text-white"
+                                : "btn-regular",
+                        ]}
+                    >
+                        {cat.label}
+                    </button>
+                ))}
+            </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="culture-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {cultureItems.map((item, i) => (
+                <article
+                    data-category={item.category}
+                    class="culture-card card-base p-5 flex flex-col justify-between gap-3 onload-animation"
+                    style={`animation-delay: ${Math.min(i * 40, 320)}ms`}
+                >
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-1.5">
+                            <div class="min-w-0">
+                                <h2 class="text-lg font-bold text-90 leading-snug">{item.title}</h2>
+                                {item.subtitle && (
+                                    <div class="text-xs text-50 mt-0.5 font-mono">{item.subtitle}</div>
+                                )}
+                            </div>
+                            <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-[var(--btn-regular-bg)] text-[var(--btn-content)]">
+                                {item.tag || categoryStyleMap[item.category]}
+                            </span>
+                        </div>
+                        <div class="text-xs text-50 mb-3">{item.creator}</div>
+                        <p class="text-sm text-75 leading-relaxed">{item.note}</p>
+                    </div>
+                </article>
+            ))}
+        </div>
+
+        <!-- Footer hint -->
+        <div class="card-base px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-sm text-75 onload-animation">
+            <div class="flex items-center gap-2">
+                <Icon name="material-symbols:music-note-rounded" class="text-[var(--primary)] text-lg shrink-0" />
+                <span>更多歌单与日常听歌记录，欢迎到网易云音乐查看「我喜欢的音乐」和「SLEEP」歌单。</span>
+            </div>
+            <a
+                href="https://music.163.com/#/user/home?id=3723631635"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-regular px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1"
+            >
+                前往网易云
+                <Icon name="material-symbols:open-in-new-rounded" class="text-sm" />
+            </a>
+        </div>
+    </div>
+</MainGridLayout>

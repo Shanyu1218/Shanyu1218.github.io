@@ -59,6 +59,10 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{
+			name: "书影音",
+			url: "/culture/",
+		},
+		{
 			name: "留言板",
 			url: "/guestbook/",
 		},

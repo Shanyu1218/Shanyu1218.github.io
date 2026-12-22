@@ -151,7 +151,25 @@ const bannerOffset =
 	<body class=" min-h-screen transition relative z-0 " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
 		  data-overlayscrollbars-initialize
 	>
-		<div id="site-bg" aria-hidden="true"></div>
+		<div id="reading-progress" aria-hidden="true"></div>
+		<div id="site-bg" aria-hidden="true">
+			<div class="bg-stars">
+				<span class="star s1"></span>
+				<span class="star s2"></span>
+				<span class="star s3"></span>
+				<span class="star s4"></span>
+				<span class="star s5"></span>
+				<span class="star s6"></span>
+				<span class="star s7"></span>
+				<span class="star s8"></span>
+				<span class="star s9"></span>
+				<span class="star s10"></span>
+				<span class="star s11"></span>
+				<span class="star s12"></span>
+			</div>
+		</div>
+		<span id="vercount_value_site_pv" class="hidden" aria-hidden="true"></span>
+		<span id="vercount_value_site_uv" class="hidden" aria-hidden="true"></span>
 		<ConfigCarrier></ConfigCarrier>
 		<slot />
 
@@ -192,6 +210,18 @@ const bannerOffset =
 	.navbar-hidden {
 		@apply opacity-0 -translate-y-16
 	}
+	#reading-progress {
+		position: fixed;
+		top: 0;
+		left: 0;
+		height: 2px;
+		width: 0%;
+		z-index: 100;
+		pointer-events: none;
+		background: linear-gradient(90deg, var(--primary), #e5c889);
+		box-shadow: 0 0 8px rgba(109, 213, 232, 0.55);
+		transition: width 80ms linear;
+	}
 	#site-bg {
 		position: fixed;
 		inset: 0;
@@ -211,6 +241,46 @@ const bannerOffset =
 	}
 	:root.dark #site-bg::after {
 		background: rgba(8, 17, 23, 0.14);
+	}
+	.bg-stars {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		overflow: hidden;
+		pointer-events: none;
+	}
+	.bg-stars .star {
+		position: absolute;
+		width: 4px;
+		height: 4px;
+		border-radius: 9999px;
+		background: #b58d4a;
+		box-shadow: 0 0 8px 1px rgba(181, 141, 74, 0.45);
+		opacity: 0.25;
+		animation: star-breathe 5.5s ease-in-out infinite;
+	}
+	:root.dark .bg-stars .star {
+		background: #f0d79c;
+		box-shadow: 0 0 10px 2px rgba(230, 200, 137, 0.65);
+	}
+	.bg-stars .s1  { top: 14%; left: 11%; animation-delay: 0s;   animation-duration: 5.2s; }
+	.bg-stars .s2  { top: 34%; left: 7%;  animation-delay: 1.4s; animation-duration: 6.4s; width: 3px; height: 3px; }
+	.bg-stars .s3  { top: 43%; left: 12%; animation-delay: 2.6s; animation-duration: 4.8s; width: 5px; height: 5px; }
+	.bg-stars .s4  { top: 68%; left: 9%;  animation-delay: 0.8s; animation-duration: 5.8s; }
+	.bg-stars .s5  { top: 82%; left: 17%; animation-delay: 3.1s; animation-duration: 6.2s; width: 3px; height: 3px; }
+	.bg-stars .s6  { top: 22%; left: 21%; animation-delay: 2.0s; animation-duration: 5.5s; width: 3px; height: 3px; }
+	.bg-stars .s7  { top: 16%; left: 89%; animation-delay: 0.5s; animation-duration: 5.0s; width: 5px; height: 5px; }
+	.bg-stars .s8  { top: 31%; left: 83%; animation-delay: 2.2s; animation-duration: 6.1s; }
+	.bg-stars .s9  { top: 48%; left: 91%; animation-delay: 1.1s; animation-duration: 5.4s; width: 3px; height: 3px; }
+	.bg-stars .s10 { top: 64%; left: 86%; animation-delay: 3.4s; animation-duration: 6.6s; }
+	.bg-stars .s11 { top: 79%; left: 92%; animation-delay: 1.8s; animation-duration: 5.3s; width: 3px; height: 3px; }
+	.bg-stars .s12 { top: 25%; left: 78%; animation-delay: 2.9s; animation-duration: 5.9s; width: 3px; height: 3px; }
+	@keyframes star-breathe {
+		0%, 100% { opacity: 0.16; transform: scale(0.82); }
+		50%      { opacity: 0.88; transform: scale(1.22); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.bg-stars .star { animation: none; opacity: 0.35; }
 	}
 }
 </style>
@@ -655,5 +725,181 @@ if (window.swup) {
 } else {
 	mountGiscus();
 	document.addEventListener("swup:enable", setupGiscus);
+}
+</script>
+
+<script>
+// 1. Reading progress bar (2px top stream)
+let progressRaf = 0;
+function updateReadingProgress() {
+	progressRaf = 0;
+	const bar = document.getElementById("reading-progress");
+	if (!bar) return;
+	const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+	const docHeight =
+		document.documentElement.scrollHeight - window.innerHeight;
+	const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+	bar.style.width = `${pct.toFixed(2)}%`;
+}
+function onScrollProgress() {
+	if (!progressRaf) {
+		progressRaf = window.requestAnimationFrame(updateReadingProgress);
+	}
+}
+window.addEventListener("scroll", onScrollProgress, { passive: true });
+window.addEventListener("resize", onScrollProgress, { passive: true });
+
+// 2. Random Quote widget
+function initRandomQuote() {
+	const root = document.querySelector<HTMLElement>("[data-random-quote]");
+	if (!root || root.dataset.bound === "true") return;
+	root.dataset.bound = "true";
+
+	let quotes: { text: string; source: string }[] = [];
+	try {
+		quotes = JSON.parse(root.dataset.quotes || "[]");
+	} catch {
+		return;
+	}
+	if (!quotes.length) return;
+
+	const textEl = root.querySelector<HTMLElement>("[data-quote-text]");
+	const sourceEl = root.querySelector<HTMLElement>("[data-quote-source]");
+	const btn = root.querySelector<HTMLButtonElement>("[data-quote-next]");
+	let idx = Math.floor(Math.random() * quotes.length);
+
+	const render = () => {
+		const item = quotes[idx];
+		if (textEl) textEl.textContent = item.text;
+		if (sourceEl) sourceEl.textContent = `—— ${item.source}`;
+	};
+	render();
+
+	btn?.addEventListener("click", () => {
+		idx = (idx + 1) % quotes.length;
+		render();
+	});
+}
+
+// 3. Music Corner widget
+function initMusicCorner() {
+	const root = document.querySelector<HTMLElement>("[data-music-corner]");
+	if (!root || root.dataset.bound === "true") return;
+	root.dataset.bound = "true";
+
+	let tracks: { title: string; artist: string; tag: string; note: string }[] = [];
+	try {
+		tracks = JSON.parse(root.dataset.tracks || "[]");
+	} catch {
+		return;
+	}
+	if (!tracks.length) return;
+
+	const titleEl = root.querySelector<HTMLElement>("[data-music-title]");
+	const artistEl = root.querySelector<HTMLElement>("[data-music-artist]");
+	const tagEl = root.querySelector<HTMLElement>("[data-music-tag]");
+	const noteEl = root.querySelector<HTMLElement>("[data-music-note]");
+	const btn = root.querySelector<HTMLButtonElement>("[data-music-next]");
+	let idx = Math.floor(Math.random() * tracks.length);
+
+	const render = () => {
+		const item = tracks[idx];
+		if (titleEl) titleEl.textContent = item.title;
+		if (artistEl) artistEl.textContent = item.artist;
+		if (tagEl) tagEl.textContent = item.tag;
+		if (noteEl) noteEl.textContent = item.note;
+	};
+	render();
+
+	btn?.addEventListener("click", () => {
+		idx = (idx + 1) % tracks.length;
+		render();
+	});
+}
+
+// 4. Culture Wall filter tabs
+function initCultureFilters() {
+	const bar = document.getElementById("culture-filters");
+	if (!bar || bar.dataset.bound === "true") return;
+	bar.dataset.bound = "true";
+
+	const buttons = Array.from(
+		bar.querySelectorAll<HTMLButtonElement>(".culture-filter-btn"),
+	);
+	const cards = Array.from(
+		document.querySelectorAll<HTMLElement>("#culture-grid .culture-card"),
+	);
+
+	buttons.forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const filter = btn.dataset.filter || "all";
+			buttons.forEach((b) => {
+				const active = b === btn;
+				b.classList.toggle("bg-[var(--primary)]", active);
+				b.classList.toggle("text-white", active);
+				b.classList.toggle("btn-regular", !active);
+			});
+			cards.forEach((card) => {
+				const match = filter === "all" || card.dataset.category === filter;
+				card.classList.toggle("hidden", !match);
+			});
+		});
+	});
+}
+
+// 5. Privacy-friendly Vercount view counter (Swup-safe + desktop/mobile footer sync)
+function syncVercountFooters() {
+	const pvVal = document.getElementById("vercount_value_site_pv")?.textContent?.trim();
+	const uvVal = document.getElementById("vercount_value_site_uv")?.textContent?.trim();
+	if (pvVal) {
+		document.querySelectorAll<HTMLElement>('[data-vercount="site_pv"]').forEach((el) => {
+			el.textContent = pvVal;
+		});
+	}
+	if (uvVal) {
+		document.querySelectorAll<HTMLElement>('[data-vercount="site_uv"]').forEach((el) => {
+			el.textContent = uvVal;
+		});
+	}
+}
+
+const vercountObserver = new MutationObserver(syncVercountFooters);
+const pvCanonical = document.getElementById("vercount_value_site_pv");
+const uvCanonical = document.getElementById("vercount_value_site_uv");
+if (pvCanonical) vercountObserver.observe(pvCanonical, { childList: true, characterData: true, subtree: true });
+if (uvCanonical) vercountObserver.observe(uvCanonical, { childList: true, characterData: true, subtree: true });
+
+let lastCountedPath = "";
+function runVercount() {
+	const currentPath = window.location.pathname;
+	syncVercountFooters();
+	if (lastCountedPath === currentPath) return;
+	lastCountedPath = currentPath;
+
+	document.querySelectorAll('script[data-vercount-script="true"]').forEach((s) => s.remove());
+	const script = document.createElement("script");
+	script.src = "https://vercount.one/js";
+	script.defer = true;
+	script.dataset.vercountScript = "true";
+	document.head.appendChild(script);
+}
+
+function initSiteEnhancements() {
+	updateReadingProgress();
+	initRandomQuote();
+	initMusicCorner();
+	initCultureFilters();
+	runVercount();
+}
+
+document.addEventListener("astro:page-load", initSiteEnhancements);
+if (window.swup) {
+	initSiteEnhancements();
+	window.swup.hooks.on("page:view", initSiteEnhancements);
+} else {
+	initSiteEnhancements();
+	document.addEventListener("swup:enable", () => {
+		window.swup?.hooks?.on("page:view", initSiteEnhancements);
+	});
 }
 </script>

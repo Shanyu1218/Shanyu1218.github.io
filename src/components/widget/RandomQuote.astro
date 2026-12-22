@@ -1,0 +1,36 @@
+---
+import { Icon } from "astro-icon/components";
+import { siteQuotes } from "@/data/quotes";
+
+const initial = siteQuotes[0];
+---
+
+<div
+    data-random-quote
+    data-quotes={JSON.stringify(siteQuotes)}
+    class="card-base px-5 py-3.5 mb-4 flex items-center justify-between gap-3 onload-animation"
+>
+    <div class="flex items-start gap-2.5 min-w-0">
+        <Icon
+            name="material-symbols:auto-awesome-rounded"
+            class="text-base shrink-0 mt-0.5 text-[#d7b56d] dark:text-[#e5c889]"
+        />
+        <div class="min-w-0">
+            <p data-quote-text class="text-sm text-90 leading-relaxed font-medium">
+                {initial.text}
+            </p>
+            <div data-quote-source class="text-xs text-50 mt-0.5">
+                —— {initial.source}
+            </div>
+        </div>
+    </div>
+    <button
+        type="button"
+        data-quote-next
+        aria-label="换一句题记"
+        title="换一句"
+        class="btn-plain rounded-lg h-8 w-8 shrink-0 text-50 hover:text-[var(--primary)] active:scale-90"
+    >
+        <Icon name="material-symbols:refresh-rounded" class="text-lg" />
+    </button>
+</div>

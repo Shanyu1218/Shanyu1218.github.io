@@ -4,10 +4,13 @@ published: 2026-12-27
 updated: 2026-12-27
 description: |
   SI100B课程，miniCPU项目，我的个人纪实。
+category:
+  - 技术笔记
+  - mini CPU
+  - SI100B
 image: /images/posts/minicpu-01-astra.png
 draft: false
 ---
-
 *Shanyu · 2026.12.02 — 12.28*
 
 那么，从哪里说起呢？  

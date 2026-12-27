@@ -13,6 +13,10 @@ draft: false
 ---
 *Shanyu · 2026.12.02 — 12.28*
 
+*Coauthored by GPT 6.3 Astra*
+
+* Special thanks to my team members, @duolewonline & @zhouzhoublue*
+
 那么，从哪里说起呢？  
 
 2026 年 12 月 2 日，中午刚睡醒，微信上突然弹出 @duolewonline 的消息。于是我就加入了这个唯一给我发 offer 的组。

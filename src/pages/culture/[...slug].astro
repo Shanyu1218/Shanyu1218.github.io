@@ -109,6 +109,13 @@ const { Content, headings, remarkPluginFrontmatter } = await entry.render();
         </div>
     </div>
 
+    <Comments
+        class="mb-4"
+        eyebrow="COMMENTS · 观演与阅读回响"
+        title="评论与交流"
+        term={entry.slug === "musicals/einstein" ? "culture/musicals/notre-dame-and-les-mis" : undefined}
+    />
+
     <!-- Prev / Next inside 回响 -->
     <div class="grid grid-cols-1 md:grid-cols-2 mb-4 gap-3 w-full">
         <div>
@@ -142,6 +149,4 @@ const { Content, headings, remarkPluginFrontmatter } = await entry.render();
             )}
         </div>
     </div>
-
-    <Comments class="mb-4" term={entry.slug === "musicals/einstein" ? "culture/musicals/notre-dame-and-les-mis" : undefined} />
 </MainGridLayout>

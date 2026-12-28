@@ -572,17 +572,65 @@ if (window.swup) {
 </script>
 
 <script>
+const mountedGiscusContainers = new WeakSet<HTMLElement>();
+let giscusFallbackTimer = 0;
+
 function getGiscusTheme() {
 	return document.documentElement.classList.contains("dark")
 		? "noborder_dark"
 		: "noborder_light";
 }
 
-function mountGiscus() {
+function markGiscusReady() {
+	if (giscusFallbackTimer) {
+		window.clearTimeout(giscusFallbackTimer);
+		giscusFallbackTimer = 0;
+	}
+	const statusBox = document.querySelector<HTMLElement>("[data-giscus-status]");
+	if (statusBox) {
+		statusBox.classList.add("hidden");
+	}
+}
+
+function mountGiscus(force = false) {
 	const container = document.getElementById("giscus-container");
-	if (!container || container.dataset.mounted === "true") return;
-	container.dataset.mounted = "true";
-	container.innerHTML = "";
+	if (!container) return;
+	if (!force && mountedGiscusContainers.has(container) && container.querySelector("iframe.giscus-frame")) {
+		return;
+	}
+	mountedGiscusContainers.add(container);
+
+	const statusBox = document.querySelector<HTMLElement>("[data-giscus-status]");
+	const statusText = document.querySelector<HTMLElement>("[data-giscus-status-text]");
+	const fallbackBox = document.querySelector<HTMLElement>("[data-giscus-fallback]");
+	const retryBtn = document.querySelector<HTMLButtonElement>("[data-giscus-retry]");
+
+	if (statusBox) statusBox.classList.remove("hidden");
+	if (statusText) statusText.textContent = "正在连接 GitHub Discussions 评论区…";
+	if (fallbackBox) fallbackBox.classList.add("hidden");
+
+	if (retryBtn && retryBtn.dataset.bound !== "true") {
+		retryBtn.dataset.bound = "true";
+		retryBtn.addEventListener("click", () => mountGiscus(true));
+	}
+
+	if (giscusFallbackTimer) {
+		window.clearTimeout(giscusFallbackTimer);
+	}
+	giscusFallbackTimer = window.setTimeout(() => {
+		const iframe = container.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
+		if (!iframe || iframe.clientHeight < 20) {
+			if (statusText) {
+				statusText.textContent = "评论区连接较慢（需访问 GitHub Discussions 服务）。";
+			}
+			if (fallbackBox) {
+				fallbackBox.classList.remove("hidden");
+			}
+		}
+	}, 7000);
+
+	// Ensure a clean .giscus mount target inside #giscus-container
+	container.innerHTML = '<div class="giscus"></div>';
 
 	const script = document.createElement("script");
 	script.src = "https://giscus.app/client.js";
@@ -609,8 +657,23 @@ function mountGiscus() {
 		}
 	}
 	script.setAttribute("data-theme", getGiscusTheme());
+	script.addEventListener("error", () => {
+		if (statusText) {
+			statusText.textContent = "无法加载 Giscus 评论脚本，请检查网络能否访问 giscus.app / GitHub。";
+		}
+		if (fallbackBox) {
+			fallbackBox.classList.remove("hidden");
+		}
+	});
 	container.appendChild(script);
 }
+
+window.addEventListener("message", (event) => {
+	if (event.origin !== "https://giscus.app") return;
+	if (typeof event.data === "object" && event.data && "giscus" in event.data) {
+		markGiscusReady();
+	}
+});
 
 function syncGiscusTheme() {
 	const iframe = document.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
@@ -631,10 +694,11 @@ giscusThemeObserver.observe(document.documentElement, {
 
 const setupGiscus = () => {
 	mountGiscus();
-	window.swup?.hooks?.on("page:view", mountGiscus);
+	window.swup?.hooks?.on("content:replace", () => mountGiscus());
+	window.swup?.hooks?.on("page:view", () => mountGiscus());
 };
 
-document.addEventListener("astro:page-load", mountGiscus);
+document.addEventListener("astro:page-load", () => mountGiscus());
 if (window.swup) {
 	setupGiscus();
 } else {

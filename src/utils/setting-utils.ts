@@ -1,4 +1,4 @@
-import { DARK_MODE } from "@constants/constants.ts";
+import { LIGHT_MODE } from "@constants/constants.ts";
 import { expressiveCodeConfig } from "@/config";
 import type { LIGHT_DARK_MODE } from "@/types/config";
 
@@ -23,7 +23,7 @@ export function setHue(hue: number): void {
 }
 
 export function applyThemeToDocument(_theme: LIGHT_DARK_MODE) {
-	document.documentElement.classList.add("dark");
+	document.documentElement.classList.remove("dark");
 
 	// Set the theme for Expressive Code
 	document.documentElement.setAttribute(
@@ -33,10 +33,10 @@ export function applyThemeToDocument(_theme: LIGHT_DARK_MODE) {
 }
 
 export function setTheme(_theme: LIGHT_DARK_MODE): void {
-	localStorage.setItem("theme", DARK_MODE);
-	applyThemeToDocument(DARK_MODE);
+	localStorage.setItem("theme", LIGHT_MODE);
+	applyThemeToDocument(LIGHT_MODE);
 }
 
 export function getStoredTheme(): LIGHT_DARK_MODE {
-	return DARK_MODE;
+	return LIGHT_MODE;
 }

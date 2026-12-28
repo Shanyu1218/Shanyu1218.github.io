@@ -5,7 +5,6 @@ import { LinkPresets } from "../constants/link-presets";
 import { LinkPreset, type NavBarLink } from "../types/config";
 import { url } from "../utils/url-utils";
 import Search from "./Search.svelte";
-import DisplaySettings from "./widget/DisplaySettings.svelte";
 import NavMenuPanel from "./widget/NavMenuPanel.astro";
 
 const className = Astro.props.class;
@@ -19,58 +18,45 @@ let links: NavBarLink[] = navBarConfig.links.map(
 	},
 );
 ---
-<div id="navbar" class="z-50 onload-animation">
-    <div class="absolute h-8 left-0 right-0 -top-8 bg-[var(--card-bg)] transition"></div> <!-- used for onload animation -->
+<header id="navbar" class="z-50 w-full bg-[var(--card-bg)]/95 border-b border-[var(--line-divider)]">
     <div class:list={[
         className,
-        "card-base !overflow-visible max-w-[var(--page-width)] h-[4.5rem] !rounded-t-none mx-auto flex items-center justify-between px-4"]}>
-        <a href={url('/')} class="btn-plain scale-animation rounded-lg h-[3.25rem] px-5 font-bold active:scale-95">
-            <div class="flex flex-row text-[var(--primary)] items-center text-md">
-                <Icon name="material-symbols:home-outline-rounded" class="text-[1.75rem] mb-1 mr-2" />
+        "max-w-[var(--page-width)] h-[3.75rem] mx-auto flex items-center justify-between px-4 md:px-5 relative"]}>
+        <a href={url('/')} class="group flex items-baseline gap-2 py-1">
+            <span class="font-serif-editorial font-bold text-lg tracking-tight text-neutral-900 group-hover:text-[var(--primary)] transition">
                 {siteConfig.title}
-            </div>
+            </span>
+            <span class="text-xs font-serif-editorial tracking-widest text-[var(--primary)] hidden sm:inline">
+                · {siteConfig.subtitle}
+            </span>
         </a>
-        <div class="hidden lg:flex">
-            {links.map((l) => {
-                return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
-                          class="btn-plain scale-animation rounded-lg h-11 font-bold px-3 whitespace-nowrap active:scale-95"
+        <nav class="hidden md:flex items-center gap-1" aria-label="主导航">
+            {links.map((l) => (
+                <a
+                    aria-label={l.name}
+                    href={l.external ? l.url : url(l.url)}
+                    target={l.external ? "_blank" : null}
+                    class="px-3 py-1.5 text-sm font-medium text-neutral-600 hover:text-[var(--primary)] transition rounded"
                 >
-                    <div class="flex items-center">
+                    <span class="inline-flex items-center">
                         {l.name}
-                        {l.external && <Icon name="fa6-solid:arrow-up-right-from-square" class="text-[0.875rem] transition -translate-y-[1px] ml-1 text-black/[0.2] dark:text-white/[0.2]"></Icon>}
-                    </div>
-                </a>;
-            })}
-        </div>
-        <div class="flex">
-            <!--<SearchPanel client:load>-->
+                        {l.external && <Icon name="fa6-solid:arrow-up-right-from-square" class="text-[0.7rem] ml-1 opacity-40" />}
+                    </span>
+                </a>
+            ))}
+        </nav>
+        <div class="flex items-center gap-1">
             <Search client:only="svelte"></Search>
-            {!siteConfig.themeColor.fixed && (
-                    <button aria-label="Display Settings" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="display-settings-switch">
-                        <Icon name="material-symbols:palette-outline" class="text-[1.25rem]"></Icon>
-                    </button>
-            )}
-            <button aria-label="Menu" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 lg:!hidden" id="nav-menu-switch">
+            <button aria-label="Menu" name="Nav Menu" class="btn-plain rounded h-9 w-9 md:!hidden" id="nav-menu-switch">
                 <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>
             </button>
         </div>
         <NavMenuPanel links={links}></NavMenuPanel>
-        <DisplaySettings client:only="svelte"></DisplaySettings>
     </div>
-</div>
+</header>
 
 <script>
 function loadButtonScript() {
-    let settingBtn = document.getElementById("display-settings-switch");
-    if (settingBtn) {
-        settingBtn.onclick = function () {
-            let settingPanel = document.getElementById("display-setting");
-            if (settingPanel) {
-                settingPanel.classList.toggle("float-panel-closed");
-            }
-        };
-    }
-
     let menuBtn = document.getElementById("nav-menu-switch");
     if (menuBtn) {
         menuBtn.onclick = function () {
@@ -102,7 +88,6 @@ async function loadPagefind() {
         window.pagefind = pagefind;
 
         document.dispatchEvent(new CustomEvent('pagefindready'));
-        console.log('Pagefind loaded and initialized successfully, event dispatched.');
     } catch (error) {
         console.error('Failed to load Pagefind:', error);
         window.pagefind = {
@@ -110,7 +95,6 @@ async function loadPagefind() {
             options: () => Promise.resolve(),
         };
         document.dispatchEvent(new CustomEvent('pagefindloaderror'));
-        console.log('Pagefind load error, event dispatched.');
     }
 }
 

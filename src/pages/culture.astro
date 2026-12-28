@@ -1,58 +1,94 @@
 ---
 import { getCollection } from "astro:content";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
-import {formatDateToYYYYMMDD} from "@utils/date-utils";
-const entries=(await getCollection("culture",e=>!e.data.draft)).sort((a,b)=>+b.data.published-+a.data.published);
-const cards = entries.map(entry => ({
-  ...entry,
-  cover: entry.data.image || entry.body.match(/!\[[^\]]*\]\((\/images\/posts\/[^)]+)\)/)?.[1],
+import { formatDateToYYYYMMDD } from "@utils/date-utils";
+
+const entries = (await getCollection("culture", (e) => !e.data.draft)).sort(
+	(a, b) => +b.data.published - +a.data.published,
+);
+const cards = entries.map((entry) => ({
+	...entry,
+	cover:
+		entry.data.image ||
+		entry.body.match(/!\[[^\]]*\]\((\/images\/posts\/[^)]+)\)/)?.[1],
 }));
-const kinds=["音乐剧","书","音乐","游戏"].filter(k=>entries.some(e=>e.data.module===k));
-const labels={"音乐剧":"剧场票根","书":"书架","音乐":"唱片架","游戏":"游戏库"};
+const kinds = ["音乐剧", "书", "音乐", "游戏"].filter((k) =>
+	entries.some((e) => e.data.module === k),
+);
+const labels: Record<string, string> = {
+	音乐剧: "剧场票根",
+	书: "书架",
+	音乐: "唱片架",
+	游戏: "游戏库",
+};
 ---
 <MainGridLayout title="回响" description="看过的剧、读过的书、听过的音乐和玩过的游戏。">
-  <header class="card-base p-6 md:p-8 mb-4">
-    <h1 class="font-bold text-3xl text-90">回响 <small class="text-sm tracking-widest text-[var(--primary)]">COLLECTION</small></h1>
-    <div class="mt-4 flex gap-3 flex-wrap text-75">
-      {kinds.map(k=><span>{k} · {entries.filter(e=>e.data.module===k).length}</span>)}
+  <header class="card-base border-t-2 border-t-[var(--primary)] px-6 md:px-9 py-6 mb-5">
+    <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] mb-1.5">
+      COLLECTION · 观演与书影音档案
     </div>
-    {kinds.length>1 && <div id="culture-filters" class="flex gap-2 mt-4 flex-wrap">
-      {["all",...kinds].map(k=><button type="button" class:list={["culture-filter-btn rounded-lg px-3 py-2 text-sm",k==="all"?"bg-[var(--primary)] text-white":"btn-regular"]} aria-pressed={k==="all"} data-filter={k}>{k==="all"?"全部":k}</button>)}
-    </div>}
+    <h1 class="font-serif-editorial font-bold text-2xl md:text-3xl text-neutral-900">回响</h1>
+    <div class="mt-3 flex gap-4 flex-wrap text-xs font-mono text-neutral-500">
+      {kinds.map((k) => <span>{k} · {entries.filter((e) => e.data.module === k).length}</span>)}
+    </div>
+    {kinds.length > 1 && (
+      <div id="culture-filters" class="flex gap-2 mt-4 flex-wrap">
+        {["all", ...kinds].map((k) => (
+          <button
+            type="button"
+            class:list={[
+              "culture-filter-btn rounded px-3 py-1.5 text-xs font-medium transition border",
+              k === "all"
+                ? "bg-[var(--primary)] text-white border-[var(--primary)]"
+                : "btn-regular border-[var(--line-divider)]",
+            ]}
+            aria-pressed={k === "all"}
+            data-filter={k}
+          >
+            {k === "all" ? "全部" : k}
+          </button>
+        ))}
+      </div>
+    )}
   </header>
   <div id="culture-grid" class="grid md:grid-cols-2 gap-5 mb-5">
-    {cards.map(({data:d,slug,cover},i)=>
-      <a href={"/culture/"+slug+"/"} class="culture-card card-base text-90" data-category={d.module}>
+    {cards.map(({ data: d, slug, cover }, i) => (
+      <a href={"/culture/" + slug + "/"} class="culture-card card-base text-neutral-900 group" data-category={d.module}>
         <div class="art">
-          {cover ? <img data-shelf="true" data-lead={i===0?"true":undefined} src={cover} alt={d.title} /> : <span>{d.title}</span>}
+          {cover ? (
+            <img data-shelf="true" data-lead={i === 0 ? "true" : undefined} src={cover} alt={d.title} />
+          ) : (
+            <span class="font-serif-editorial text-neutral-500">{d.title}</span>
+          )}
           <small>{labels[d.module]}</small>
         </div>
         <div class="p-5 grow">
-          <div class="flex items-center justify-between font-mono text-sm mb-3">
-            <time class="text-75">{formatDateToYYYYMMDD(d.published)}</time>
-            {d.rating && <span class="text-[#ebcc87]">★ {d.rating} / 5</span>}
+          <div class="flex items-center justify-between font-mono text-xs mb-2.5">
+            <time class="text-neutral-500">{formatDateToYYYYMMDD(d.published)}</time>
+            {d.rating && <span class="text-[#a0782c] font-semibold">★ {d.rating} / 5</span>}
           </div>
-          <h2 class="text-xl font-bold">{d.title}</h2>
-          {d.creator && <p class="text-sm text-[var(--primary)] mt-2">{d.creator}</p>}
-          <p class="mt-3 leading-relaxed text-75">{d.description}</p>
+          <h2 class="font-serif-editorial text-xl font-bold text-neutral-900 group-hover:text-[var(--primary)] transition">{d.title}</h2>
+          {d.creator && <p class="text-xs text-[var(--primary)] mt-1.5">{d.creator}</p>}
+          <p class="mt-2.5 text-sm leading-relaxed text-neutral-600">{d.description}</p>
         </div>
-        <footer class="px-5 py-4 flex justify-between gap-3 items-center">
+        <footer class="px-5 py-3.5 flex justify-between gap-3 items-center">
           <span class="code" aria-hidden="true"></span>
-          <span class="text-sm text-[var(--primary)]">阅读{d.module==="音乐剧"?"剧评":"记录"} ↗</span>
+          <span class="text-xs font-medium text-[var(--primary)]">阅读{d.module === "音乐剧" ? "剧评" : "记录"} ↗</span>
         </footer>
-      </a>)}
+      </a>
+    ))}
   </div>
 </MainGridLayout>
 <style>
 .culture-card:not(.hidden){display:flex;flex-direction:column}
-.culture-card{overflow:hidden;border:1px solid #ffffff19;background:#102125ed}
+.culture-card{overflow:hidden;border:1px solid var(--line-divider);background:#ffffff}
 .culture-card:hover,.culture-card:focus-visible{border-color:var(--primary)}
-.art{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(130deg,#24535c,#172133);overflow:hidden}
+.art{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,#eef4f5,#e2ecee);overflow:hidden}
 .art img{position:absolute;width:100%;height:100%;object-fit:cover}
-.art small{position:absolute;left:1rem;top:1rem;font-size:.8rem;letter-spacing:.15em;background:#08141de6;padding:.35rem .7rem;border-radius:.35rem}
-[data-category="音乐剧"]{mask:radial-gradient(circle at 0 calc(100% - 3.5rem),transparent 8px,black 9px) intersect,radial-gradient(circle at 100% calc(100% - 3.5rem),transparent 8px,black 9px)}
-footer{height:3.5rem;border-top:1px dashed #ffffff40}
-.code{height:1.25rem;width:5rem;background:repeating-linear-gradient(90deg,#acd1ce88 0 2px,transparent 2px 5px,#acd1ce88 5px 6px,transparent 6px 8px,#acd1ce88 8px 12px,transparent 12px 15px)}
+.art small{position:absolute;left:.85rem;top:.85rem;font-size:.72rem;letter-spacing:.14em;color:#1b3840;background:rgba(255,255,255,.92);border:1px solid rgba(31,98,112,.18);padding:.25rem .6rem;border-radius:.2rem}
+[data-category="音乐剧"]{mask:radial-gradient(circle at 0 calc(100% - 3.25rem),transparent 8px,black 9px) intersect,radial-gradient(circle at 100% calc(100% - 3.25rem),transparent 8px,black 9px)}
+footer{height:3.25rem;border-top:1px dashed rgba(22,36,40,.18);background:#fbfbfa}
+.code{height:1.15rem;width:4.8rem;background:repeating-linear-gradient(90deg,rgba(31,98,112,.45) 0 2px,transparent 2px 5px,rgba(31,98,112,.45) 5px 6px,transparent 6px 8px,rgba(31,98,112,.45) 8px 12px,transparent 12px 15px)}
 [data-category="书"] img,[data-category="音乐"] img{object-fit:contain;padding:1rem}
 [data-category="音乐"] img{width:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
 [data-category="游戏"] .art{aspect-ratio:2/1}

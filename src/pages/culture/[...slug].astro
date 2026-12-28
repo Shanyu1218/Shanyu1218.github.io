@@ -43,67 +43,47 @@ const { Content, headings, remarkPluginFrontmatter } = await entry.render();
     headings={headings}
 >
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
-        <div id="post-container" class="card-base z-10 px-6 md:px-9 pt-6 pb-6 relative w-full">
+        <div id="post-container" class="card-base border-t-2 border-t-[var(--primary)] z-10 px-6 md:px-9 pt-7 pb-6 relative w-full">
             <!-- Breadcrumb + Word count + Reading time + Views -->
-            <div class="flex flex-row flex-wrap items-center text-black/40 dark:text-white/60 gap-4 mb-3 transition onload-animation">
-                <a
-                    href={url("/culture/")}
-                    class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--btn-regular-bg)] text-[var(--btn-content)] hover:bg-[var(--btn-regular-bg-hover)] transition"
-                >
-                    <span>回响 · {entry.data.module}</span>
+            <div class="flex flex-wrap items-center text-xs font-mono text-neutral-500 gap-x-2.5 gap-y-1 mb-2.5 onload-animation">
+                <a href={url("/culture/")} class="text-[var(--primary)] font-semibold hover:underline">
+                    回响 · {entry.data.module}
                 </a>
-
-                <div class="flex flex-row items-center text-sm">
-                    <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-1.5">
-                        <Icon name="material-symbols:notes-rounded" />
-                    </div>
-                    <span>{remarkPluginFrontmatter.words} {i18n(I18nKey.wordsCount)}</span>
-                </div>
-
-                <div class="flex flex-row items-center text-sm">
-                    <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-1.5">
-                        <Icon name="material-symbols:schedule-outline-rounded" />
-                    </div>
-                    <span>{remarkPluginFrontmatter.minutes} {i18n(remarkPluginFrontmatter.minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}</span>
-                </div>
-
-                <div class="flex flex-row items-center text-sm">
-                    <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-1.5">
-                        <Icon name="material-symbols:visibility-outline-rounded" />
-                    </div>
-                    <span><span id="vercount_value_page_pv">--</span> 次阅读</span>
-                </div>
+                <span class="text-neutral-300">·</span>
+                <span>{remarkPluginFrontmatter.words} {i18n(I18nKey.wordsCount)}</span>
+                <span class="text-neutral-300">·</span>
+                <span>{remarkPluginFrontmatter.minutes} {i18n(remarkPluginFrontmatter.minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}</span>
+                <span class="text-neutral-300">·</span>
+                <span><span id="vercount_value_page_pv">--</span> 次阅读</span>
             </div>
 
             <!-- Title -->
             <div class="relative onload-animation">
-                <div
+                <h1
                     data-pagefind-body
                     data-pagefind-weight="10"
                     data-pagefind-meta="title"
-                    class="transition w-full block font-bold mb-3
+                    class="font-serif-editorial w-full block font-bold mb-3
                     text-2xl md:text-[2.1rem]/[2.6rem]
-                    text-black/90 dark:text-white/90
-                    md:before:w-1 before:h-5 before:rounded-md before:bg-[var(--primary)]
-                    before:absolute before:top-[0.65rem] before:left-[-1.125rem]"
+                    text-neutral-900"
                 >
                     {entry.data.title}
-                </div>
+                </h1>
             </div>
 
             <!-- Metadata row: date, creator, rating, tags -->
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-50 mb-5 onload-animation">
-                <span>{formatDateToYYYYMMDD(entry.data.published)}</span>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs md:text-sm text-neutral-500 mb-5 onload-animation">
+                <time class="font-mono">{formatDateToYYYYMMDD(entry.data.published)}</time>
                 {entry.data.creator && <span>{entry.data.creator}</span>}
                 {entry.data.rating && (
-                    <span class="text-[#d7b56d] dark:text-[#e5c889] font-medium">
+                    <span class="text-[#a0782c] font-semibold">
                         ★ {entry.data.rating} / 5
                     </span>
                 )}
                 {entry.data.tags.length > 0 && (
                     <div class="flex flex-wrap gap-2">
                         {entry.data.tags.map((t) => (
-                            <span class="text-xs px-2 py-0.5 rounded bg-[var(--btn-regular-bg)] text-[var(--btn-content)]">#{t}</span>
+                            <span class="text-xs text-neutral-500">#{t}</span>
                         ))}
                     </div>
                 )}

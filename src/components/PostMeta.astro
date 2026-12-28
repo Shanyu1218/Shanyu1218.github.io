@@ -1,5 +1,4 @@
 ---
-import { Icon } from "astro-icon/components";
 import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
 import { formatDateToYYYYMMDD } from "../utils/date-utils";
@@ -30,71 +29,48 @@ const categoryList = (
 	.filter((c) => c.length > 0);
 ---
 
-<div class:list={["flex flex-wrap text-neutral-500 dark:text-neutral-400 items-center gap-4 gap-x-4 gap-y-2", className]}>
+<div class:list={["flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs md:text-sm text-neutral-500", className]}>
     <!-- publish date -->
-    <div class="flex items-center">
-        <div class="meta-icon"
-        >
-            <Icon name="material-symbols:calendar-today-outline-rounded" class="text-xl"></Icon>
-        </div>
-        <span class="text-50 text-sm font-medium">{formatDateToYYYYMMDD(published)}</span>
-    </div>
+    <time class="font-mono tabular-nums">{formatDateToYYYYMMDD(published)}</time>
 
     <!-- update date -->
     {!hideUpdateDate && updated && updated.getTime() !== published.getTime() && (
-        <div class="flex items-center">
-            <div class="meta-icon"
-            >
-                <Icon name="material-symbols:edit-calendar-outline-rounded" class="text-xl"></Icon>
-            </div>
-            <span class="text-50 text-sm font-medium">{formatDateToYYYYMMDD(updated)}</span>
-        </div>
+        <>
+            <span class="text-neutral-300">·</span>
+            <span class="font-mono tabular-nums">更新 {formatDateToYYYYMMDD(updated)}</span>
+        </>
     )}
 
     <!-- categories -->
-    <div class="flex items-center">
-        <div class="meta-icon"
-        >
-            <Icon name="material-symbols:book-2-outline-rounded" class="text-xl"></Icon>
-        </div>
-        <div class="flex flex-row flex-wrap items-center">
-            {categoryList.length > 0 ? (
-                categoryList.map((cat, i) => (
-                    <>
-                        <div class:list={[{"hidden": i == 0}, "mx-1.5 text-[var(--meta-divider)] text-sm"]}>/</div>
-                        <a href={getCategoryUrl(cat)} aria-label={`View all posts in the ${cat} category`}
-                           class="link-lg transition text-50 text-sm font-medium
-                                        hover:text-[var(--primary)] dark:hover:text-[var(--primary)] whitespace-nowrap">
-                            {cat}
-                        </a>
-                    </>
-                ))
-            ) : (
-                <a href={getCategoryUrl(null)} aria-label={`View all posts in the ${i18n(I18nKey.uncategorized)} category`}
-                   class="link-lg transition text-50 text-sm font-medium
-                                hover:text-[var(--primary)] dark:hover:text-[var(--primary)] whitespace-nowrap">
-                    {i18n(I18nKey.uncategorized)}
-                </a>
-            )}
-        </div>
-    </div>
+    <span class="text-neutral-300">·</span>
+    <span class="inline-flex flex-wrap items-center gap-1.5">
+        {categoryList.length > 0 ? (
+            categoryList.map((cat, i) => (
+                <>
+                    {i > 0 && <span class="text-neutral-300">/</span>}
+                    <a href={getCategoryUrl(cat)} aria-label={`View all posts in the ${cat} category`}
+                       class="text-[var(--primary)] hover:underline font-medium">
+                        {cat}
+                    </a>
+                </>
+            ))
+        ) : (
+            <a href={getCategoryUrl(null)} class="text-neutral-500 hover:text-[var(--primary)]">
+                {i18n(I18nKey.uncategorized)}
+            </a>
+        )}
+    </span>
 
     <!-- tags -->
-    {(!hideTagsForMobile || tags.length>0) && <div class:list={["items-center", {"flex": !hideTagsForMobile, "hidden md:flex": hideTagsForMobile}]}>
-        <div class="meta-icon"
-        >
-            <Icon name="material-symbols:tag-rounded" class="text-xl"></Icon>
-        </div>
-        <div class="flex flex-row flex-wrap items-center">
-            {(tags && tags.length > 0) && tags.map((tag, i) => (
-                <div class:list={[{"hidden": i == 0}, "mx-1.5 text-[var(--meta-divider)] text-sm"]}>/</div>
+    {(tags && tags.length > 0) && (
+        <span class:list={["items-center gap-1.5", {"inline-flex": !hideTagsForMobile, "hidden md:inline-flex": hideTagsForMobile}]}>
+            <span class="text-neutral-300">·</span>
+            {tags.map((tag) => (
                 <a href={getTagUrl(tag)} aria-label={`View all posts with the ${tag.trim()} tag`}
-                   class="link-lg transition text-50 text-sm font-medium
-                                hover:text-[var(--primary)] dark:hover:text-[var(--primary)] whitespace-nowrap">
-                    {tag.trim()}
+                   class="text-neutral-500 hover:text-[var(--primary)] transition">
+                    #{tag.trim()}
                 </a>
             ))}
-            {!(tags && tags.length > 0) && <div class="transition text-50 text-sm font-medium">{i18n(I18nKey.noTags)}</div>}
-        </div>
-    </div>}
+        </span>
+    )}
 </div>

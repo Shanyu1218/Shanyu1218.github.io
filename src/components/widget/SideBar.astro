@@ -3,7 +3,6 @@ import type { MarkdownHeading } from "astro";
 import Categories from "./Categories.astro";
 import MusicCorner from "./MusicCorner.astro";
 import Profile from "./Profile.astro";
-import Tag from "./Tags.astro";
 
 interface Props {
 	class?: string;
@@ -12,13 +11,14 @@ interface Props {
 
 const className = Astro.props.class;
 ---
-<div id="sidebar" class:list={[className, "w-full"]}>
-    <div class="flex flex-col w-full gap-4 mb-4">
-        <Profile></Profile>
+<aside id="sidebar" class:list={[className, "w-full"]}>
+    <div id="sidebar-sticky" class="lg:sticky lg:top-20 flex flex-col gap-5">
+        <Profile />
+        <div class="border-t border-[var(--line-divider)] pt-5">
+            <Categories />
+        </div>
+        <div class="border-t border-[var(--line-divider)] pt-5">
+            <MusicCorner />
+        </div>
     </div>
-    <div id="sidebar-sticky" class="transition-all duration-700 flex flex-col w-full gap-4 top-4 sticky top-4">
-        <Categories class="onload-animation" style="animation-delay: 150ms"></Categories>
-        <Tag class="onload-animation" style="animation-delay: 200ms"></Tag>
-        <MusicCorner class="onload-animation" style="animation-delay: 250ms"></MusicCorner>
-    </div>
-</div>
+</aside>

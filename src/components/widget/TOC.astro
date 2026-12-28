@@ -16,7 +16,10 @@ for (const heading of headings) {
 }
 
 const className = Astro.props.class;
-const isPostsRoute = Astro.url.pathname.startsWith(url("/posts/"));
+const pathname = Astro.url.pathname;
+const isArticleRoute =
+	pathname.startsWith(url("/posts/")) ||
+	(pathname.startsWith(url("/culture/")) && pathname !== url("/culture/"));
 
 const removeTailingHash = (text: string) => {
 	let lastIndexOfHash = text.lastIndexOf("#");
@@ -30,34 +33,46 @@ const removeTailingHash = (text: string) => {
 let heading1Count = 1;
 
 const maxLevel = siteConfig.toc.depth;
+const filteredHeadings = headings.filter((heading) => heading.depth < minDepth + maxLevel);
 ---
-{isPostsRoute &&
-<table-of-contents class:list={[className, "group"]}>
-    {headings.filter((heading) => heading.depth < minDepth + maxLevel).map((heading) =>
-            <a href={`#${heading.slug}`} class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl
-        hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2
-    ">
-                <div class:list={["transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold",
+{isArticleRoute && filteredHeadings.length > 0 &&
+<table-of-contents class:list={[className, "group block relative pl-2"]}>
+    <div class="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-400 px-2.5 mb-2">
+        CONTENTS · 目录
+    </div>
+    <div class="relative border-l border-[var(--line-divider)]">
+        {filteredHeadings.map((heading) =>
+            <a href={`#${heading.slug}`} class="toc-link px-2.5 flex items-baseline gap-2 relative transition w-full rounded-r
+                hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-1.5
+            ">
+                <span class:list={["transition shrink-0 font-mono text-[11px]",
                     {
-                        "bg-[var(--toc-badge-bg)] text-[var(--btn-content)]": heading.depth == minDepth,
-                        "ml-4": heading.depth == minDepth + 1,
-                        "ml-8": heading.depth == minDepth + 2,
+                        "text-[var(--primary)] font-semibold": heading.depth == minDepth,
+                        "ml-3 text-neutral-400": heading.depth == minDepth + 1,
+                        "ml-6 text-neutral-300": heading.depth == minDepth + 2,
                     }
-                ]}
-                >
-                    {heading.depth == minDepth && heading1Count++}
-                    {heading.depth == minDepth + 1 && <div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div>}
-                    {heading.depth == minDepth + 2 && <div class="transition w-1.5 h-1.5 rounded-sm bg-black/5 dark:bg-white/10"></div>}
-                </div>
-                <div class:list={["transition text-sm", {
-                    "text-50": heading.depth == minDepth || heading.depth == minDepth + 1,
-                    "text-30": heading.depth == minDepth + 2,
-                }]}>{removeTailingHash(heading.text)}</div>
+                ]}>
+                    {heading.depth == minDepth && String(heading1Count++).padStart(2, "0")}
+                    {heading.depth == minDepth + 1 && "·"}
+                    {heading.depth == minDepth + 2 && "-"}
+                </span>
+                <span class:list={["transition leading-snug line-clamp-2", {
+                    "text-[0.82rem] text-neutral-700 font-medium": heading.depth == minDepth,
+                    "text-xs text-neutral-500": heading.depth == minDepth + 1,
+                    "text-xs text-neutral-400": heading.depth == minDepth + 2,
+                }]}>{removeTailingHash(heading.text)}</span>
             </a>
-    )}
-    <div id="active-indicator" style="opacity: 0" class:list={[{'hidden': headings.length == 0}, "-z-10 absolute bg-[var(--toc-btn-hover)] left-0 right-0 rounded-xl transition-all " +
-        "group-hover:bg-transparent border-2 border-[var(--toc-btn-hover)] group-hover:border-[var(--toc-btn-active)] border-dashed"]}></div>
+        )}
+        <div id="active-indicator" style="opacity: 0" class:list={[{'hidden': filteredHeadings.length == 0}, "-z-10 absolute bg-[var(--btn-regular-bg)]/75 -left-[1px] right-0 rounded-r transition-all border-l-2 border-l-[var(--primary)]"]}></div>
+    </div>
 </table-of-contents>}
+
+<style is:global>
+    #toc .toc-link.visible span:last-child {
+        color: var(--primary);
+        font-weight: 600;
+    }
+</style>
 
 <script>
 class TableOfContents extends HTMLElement {
@@ -115,11 +130,11 @@ class TableOfContents extends HTMLElement {
         if (min > max) {
             this.activeIndicator?.setAttribute("style", `opacity: 0`);
         } else {
-            let parentOffset = this.tocEl?.getBoundingClientRect().top || 0;
-            let scrollOffset = this.tocEl?.scrollTop || 0;
-            let top = this.tocEntries[min].getBoundingClientRect().top - parentOffset + scrollOffset;
-            let bottom = this.tocEntries[max].getBoundingClientRect().bottom - parentOffset + scrollOffset;
-            this.activeIndicator?.setAttribute("style", `top: ${top}px; height: ${bottom - top}px`);
+            const container = this.activeIndicator?.parentElement;
+            const parentOffset = container?.getBoundingClientRect().top || 0;
+            const top = this.tocEntries[min].getBoundingClientRect().top - parentOffset;
+            const bottom = this.tocEntries[max].getBoundingClientRect().bottom - parentOffset;
+            this.activeIndicator?.setAttribute("style", `top: ${top}px; height: ${bottom - top}px; opacity: 1`);
         }
     };
 

@@ -1,32 +1,186 @@
 ---
 import type { MarkdownHeading } from "astro";
-interface Props {headings: MarkdownHeading[]}
-const sections = Astro.props.headings.filter(h => h.depth <= 3);
+interface Props {
+	headings: MarkdownHeading[];
+}
+const sections = Astro.props.headings.filter((h) => h.depth <= 3);
+let minDepth = 10;
+for (const h of sections) {
+	minDepth = Math.min(minDepth, h.depth);
+}
 ---
-<div class="flex gap-5 mb-4 text-xs text-neutral-500">
-  <label class="flex gap-1.5 items-center cursor-pointer hover:text-[var(--primary)] transition"><input type="checkbox" id="focus-reading" class="accent-[var(--primary)]" />专注阅读</label>
-  <label class="flex gap-1.5 items-center cursor-pointer hover:text-[var(--primary)] transition"><input type="checkbox" id="large-reading" class="accent-[var(--primary)]" />大字号</label>
+<div class="reading-toolbar flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-5 border-b border-[var(--line-divider)] text-xs text-neutral-500">
+    <span class="font-mono uppercase tracking-[0.14em] text-[11px] text-neutral-400">READING OPTIONS</span>
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="阅读偏好设置">
+        <button
+            type="button"
+            data-reading-toggle="focus"
+            aria-pressed="false"
+            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition"
+        >
+            专注阅读
+        </button>
+        <button
+            type="button"
+            data-reading-toggle="large"
+            aria-pressed="false"
+            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition"
+        >
+            大字号
+        </button>
+        <button
+            type="button"
+            data-reading-toggle="serif"
+            aria-pressed="false"
+            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition font-serif-editorial"
+        >
+            宋体正文
+        </button>
+    </div>
 </div>
+
 {sections.length > 1 && (
-  <details class="mb-6 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] px-4 py-3 reading-index 2xl:hidden">
-    <summary class="cursor-pointer text-sm font-semibold text-[var(--primary)]">文章目录 · {sections.length} 节</summary>
-    <nav aria-label="文章目录" class="pt-2 text-sm">
-      {sections.map(h => <a class:list={["block py-1.5 text-neutral-700 hover:text-[var(--primary)]", {"pl-5":h.depth===3}]} href={"#"+h.slug}>{h.text.replace(/#$/, "")}</a>)}
-    </nav>
-  </details>
+    <details class="mb-6 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] px-4 py-3 reading-index 2xl:hidden">
+        <summary class="cursor-pointer text-xs font-mono tracking-wider uppercase font-semibold text-[var(--primary)] select-none">
+            目录 · {sections.length} 节
+        </summary>
+        <nav aria-label="文章目录" class="pt-2.5 mt-2 border-t border-[var(--line-divider)] text-sm space-y-0.5">
+            {sections.map((h) => (
+                <a
+                    class:list={[
+                        "block py-1 text-neutral-700 hover:text-[var(--primary)] transition leading-snug",
+                        {
+                            "font-medium": h.depth === minDepth,
+                            "pl-4 text-[0.84rem] text-neutral-500": h.depth === minDepth + 1,
+                            "pl-8 text-xs text-neutral-400": h.depth >= minDepth + 2,
+                        },
+                    ]}
+                    href={"#" + h.slug}
+                >
+                    {h.text.replace(/#$/, "")}
+                </a>
+            ))}
+        </nav>
+    </details>
 )}
+
 <style is:global>
-  #post-container:has(#large-reading:checked) .custom-md {font-size:1.22rem;line-height:2}
-  body:has(#focus-reading:checked) :is(#sidebar,#toc-wrapper) {display:none}
-  #main-grid:has(#focus-reading:checked) main {grid-column:1/-1;width:100%;max-width:52rem;margin-inline:auto}
-  #post-container:has(#focus-reading:checked) {background:#ffffff}
-  #post-container:has(#focus-reading:checked) .reading-index {display:block}
-  #post-container .custom-md :is(h1,h2,h3) {scroll-margin-top: 6rem}
-  @supports (animation-timeline: scroll()) {
-    body:has(#post-container) #navbar-wrapper::after {
-      content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;
-      background:var(--primary);transform-origin:left;animation:reading-progress linear both;animation-timeline:scroll(root);
+    .reading-opt-btn[aria-pressed="true"] {
+        background: var(--btn-regular-bg);
+        border-color: oklch(0.45 0.085 var(--hue) / 0.45);
+        color: var(--primary);
+        font-weight: 600;
     }
-    @keyframes reading-progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  }
+
+    html[data-reading-large="true"] #post-container .custom-md {
+        font-size: 1.16rem;
+        line-height: 2.02;
+    }
+
+    html[data-reading-serif="true"] #post-container .custom-md {
+        font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+    }
+
+    html[data-reading-focus="true"] body:has(#post-container) :is(#sidebar, #toc-wrapper) {
+        display: none;
+    }
+    html[data-reading-focus="true"] #main-grid:has(#post-container) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-reading-focus="true"] #main-grid:has(#post-container) main {
+        grid-column: 1 / -1;
+        width: 100%;
+        max-width: 48rem;
+        margin-inline: auto;
+    }
+    html[data-reading-focus="true"] #post-container {
+        padding-inline: clamp(1.5rem, 5vw, 3.25rem);
+    }
+    html[data-reading-focus="true"] #post-container .reading-index {
+        display: block;
+    }
+
+    #post-container .custom-md :is(h1, h2, h3, h4) {
+        scroll-margin-top: 5.5rem;
+    }
 </style>
+
+<script>
+const STORAGE_KEY = "shanyu-reading-prefs";
+
+type ReadingPrefs = {
+    focus: boolean;
+    large: boolean;
+    serif: boolean;
+};
+
+function readPrefs(): ReadingPrefs {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { focus: false, large: false, serif: false };
+        const parsed = JSON.parse(raw);
+        return {
+            focus: Boolean(parsed.focus),
+            large: Boolean(parsed.large),
+            serif: Boolean(parsed.serif),
+        };
+    } catch {
+        return { focus: false, large: false, serif: false };
+    }
+}
+
+function writePrefs(prefs: ReadingPrefs) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    } catch {
+        // ignore storage quota errors
+    }
+}
+
+function applyReadingPrefs(prefs: ReadingPrefs) {
+    const root = document.documentElement;
+    root.toggleAttribute("data-reading-focus", prefs.focus);
+    if (prefs.focus) root.setAttribute("data-reading-focus", "true");
+    else root.removeAttribute("data-reading-focus");
+
+    if (prefs.large) root.setAttribute("data-reading-large", "true");
+    else root.removeAttribute("data-reading-large");
+
+    if (prefs.serif) root.setAttribute("data-reading-serif", "true");
+    else root.removeAttribute("data-reading-serif");
+
+    document.querySelectorAll<HTMLButtonElement>("[data-reading-toggle]").forEach((btn) => {
+        const key = btn.dataset.readingToggle as keyof ReadingPrefs;
+        if (key in prefs) {
+            btn.setAttribute("aria-pressed", String(prefs[key]));
+        }
+    });
+}
+
+function initReadingToolbar() {
+    const prefs = readPrefs();
+    applyReadingPrefs(prefs);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-reading-toggle]").forEach((btn) => {
+        if (btn.dataset.bound === "true") return;
+        btn.dataset.bound = "true";
+        btn.addEventListener("click", () => {
+            const key = btn.dataset.readingToggle as keyof ReadingPrefs;
+            const current = readPrefs();
+            current[key] = !current[key];
+            writePrefs(current);
+            applyReadingPrefs(current);
+        });
+    });
+}
+
+initReadingToolbar();
+document.addEventListener("astro:page-load", initReadingToolbar);
+if (window.swup?.hooks) {
+    window.swup.hooks.on("page:view", initReadingToolbar);
+} else {
+    document.addEventListener("swup:enable", () => {
+        window.swup?.hooks?.on("page:view", initReadingToolbar);
+    });
+}
+</script>

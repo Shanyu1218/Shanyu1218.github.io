@@ -62,7 +62,14 @@ export default defineConfig({
 			},
 		}),
 		expressiveCode({
+			emitExternalStylesheet: false,
 			themes: [expressiveCodeConfig.theme, expressiveCodeConfig.theme],
+			shiki: {
+				langAlias: {
+					systemverilog: "system-verilog",
+					sv: "system-verilog",
+				},
+			},
 			plugins: [
 				pluginCollapsibleSections(),
 				pluginLineNumbers(),
@@ -79,26 +86,28 @@ export default defineConfig({
 			},
 			styleOverrides: {
 				codeBackground: "var(--codeblock-bg)",
-				borderRadius: "0.75rem",
-				borderColor: "none",
-				codeFontSize: "0.875rem",
+				borderRadius: "0.25rem",
+				borderColor: "var(--line-divider)",
+				borderWidth: "1px",
+				codeFontSize: "0.86rem",
 				codeFontFamily: "'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-				codeLineHeight: "1.5rem",
+				codeLineHeight: "1.55rem",
 				frames: {
 					editorBackground: "var(--codeblock-bg)",
 					terminalBackground: "var(--codeblock-bg)",
 					terminalTitlebarBackground: "var(--codeblock-topbar-bg)",
 					editorTabBarBackground: "var(--codeblock-topbar-bg)",
-					editorActiveTabBackground: "none",
+					editorActiveTabBackground: "var(--codeblock-bg)",
 					editorActiveTabIndicatorBottomColor: "var(--primary)",
 					editorActiveTabIndicatorTopColor: "none",
-					editorTabBarBorderBottomColor: "var(--codeblock-topbar-bg)",
-					terminalTitlebarBorderBottomColor: "none"
+					editorTabBarBorderBottomColor: "var(--line-divider)",
+					terminalTitlebarBorderBottomColor: "var(--line-divider)",
+					frameBoxShadowCssValue: "none",
 				},
 				textMarkers: {
 					delHue: 0,
 					insHue: 180,
-					markHue: 250
+					markHue: 195
 				}
 			},
 			frames: {
@@ -109,6 +118,12 @@ export default defineConfig({
 		sitemap(),
 	],
 	markdown: {
+		shikiConfig: {
+			langAlias: {
+				systemverilog: "system-verilog",
+				sv: "system-verilog",
+			},
+		},
 		remarkPlugins: [
 			remarkMath,
 			remarkReadingTime,

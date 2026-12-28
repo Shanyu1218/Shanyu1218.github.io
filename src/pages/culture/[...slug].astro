@@ -10,7 +10,6 @@ import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { formatDateToYYYYMMDD } from "@utils/date-utils";
 import { getDir, url } from "@utils/url-utils";
-import { Icon } from "astro-icon/components";
 
 export async function getStaticPaths() {
 	const entries = await getCollection("culture", ({ data }) => {
@@ -99,7 +98,7 @@ const { Content, headings, remarkPluginFrontmatter } = await entry.render();
                     alt={entry.data.title}
                     src={entry.data.image}
                     basePath={path.join("content/culture/", getDir(entry.id))}
-                    class="mb-8 rounded-xl banner-container onload-animation"
+                    class="mb-7 rounded border border-[var(--line-divider)] banner-container onload-animation"
                 />
             )}
 
@@ -111,34 +110,37 @@ const { Content, headings, remarkPluginFrontmatter } = await entry.render();
     </div>
 
     <!-- Prev / Next inside 回响 -->
-    <div class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full">
-        <a
-            href={nextEntry ? url(`/culture/${nextEntry.slug}/`) : "#"}
-            class:list={["w-full font-bold overflow-hidden active:scale-95", { "pointer-events-none": !nextEntry }]}
-        >
+    <div class="grid grid-cols-1 md:grid-cols-2 mb-4 gap-3 w-full">
+        <div>
             {nextEntry && (
-                <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-start gap-4">
-                    <Icon name="material-symbols:chevron-left-rounded" class="text-[2rem] text-[var(--primary)]" />
-                    <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
+                <a
+                    href={url(`/culture/${nextEntry.slug}/`)}
+                    class="group block card-base px-5 py-3.5 hover:border-[var(--primary)]/50 transition h-full"
+                >
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 group-hover:text-[var(--primary)] transition mb-1">
+                        ← 上一篇回响
+                    </div>
+                    <div class="font-serif-editorial font-bold text-sm text-neutral-800 group-hover:text-[var(--primary)] transition line-clamp-1">
                         {nextEntry.data.title}
                     </div>
-                </div>
+                </a>
             )}
-        </a>
-
-        <a
-            href={prevEntry ? url(`/culture/${prevEntry.slug}/`) : "#"}
-            class:list={["w-full font-bold overflow-hidden active:scale-95", { "pointer-events-none": !prevEntry }]}
-        >
+        </div>
+        <div>
             {prevEntry && (
-                <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-end gap-4">
-                    <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
+                <a
+                    href={url(`/culture/${prevEntry.slug}/`)}
+                    class="group block card-base px-5 py-3.5 hover:border-[var(--primary)]/50 transition text-left md:text-right h-full"
+                >
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 group-hover:text-[var(--primary)] transition mb-1">
+                        下一篇回响 →
+                    </div>
+                    <div class="font-serif-editorial font-bold text-sm text-neutral-800 group-hover:text-[var(--primary)] transition line-clamp-1">
                         {prevEntry.data.title}
                     </div>
-                    <Icon name="material-symbols:chevron-right-rounded" class="text-[2rem] text-[var(--primary)]" />
-                </div>
+                </a>
             )}
-        </a>
+        </div>
     </div>
 
     <Comments class="mb-4" term={entry.slug === "musicals/einstein" ? "culture/musicals/notre-dame-and-les-mis" : undefined} />

@@ -9,7 +9,6 @@ import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { getSortedPosts } from "@utils/content-utils";
 import { getDir, getPostUrlBySlug } from "@utils/url-utils";
-import { Icon } from "astro-icon/components";
 import { licenseConfig } from "src/config";
 import ImageWrapper from "../../components/misc/ImageWrapper.astro";
 import PostMetadata from "../../components/PostMeta.astro";
@@ -87,40 +86,45 @@ const jsonLd = {
             <!-- always show cover as long as it has one -->
 
             {entry.data.image &&
-                <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
+                <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-7 rounded border border-[var(--line-divider)] banner-container onload-animation"/>
             }
 
 
             <ReadingTools headings={headings} />
-            <Markdown class="mb-6 markdown-content onload-animation">
+            <Markdown class="mb-7 markdown-content onload-animation">
                 <Content />
             </Markdown>
 
-            {licenseConfig.enable && <License title={entry.data.title} slug={entry.slug} pubDate={entry.data.published} class="mb-6 rounded-xl license-container onload-animation"></License>}
+            {licenseConfig.enable && <License title={entry.data.title} slug={entry.slug} pubDate={entry.data.published} class="mb-2 license-container onload-animation"></License>}
 
         </div>
     </div>
 
-    <div class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full">
-        <a href={entry.data.nextSlug ? getPostUrlBySlug(entry.data.nextSlug) : "#"}
-           class:list={["w-full font-bold overflow-hidden active:scale-95", {"pointer-events-none": !entry.data.nextSlug}]}>
-            {entry.data.nextSlug && <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-start gap-4" >
-                <Icon name="material-symbols:chevron-left-rounded" class="text-[2rem] text-[var(--primary)]" />
-                <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
-                    {entry.data.nextTitle}
-                </div>
-            </div>}
-        </a>
-
-        <a href={entry.data.prevSlug ? getPostUrlBySlug(entry.data.prevSlug) : "#"}
-           class:list={["w-full font-bold overflow-hidden active:scale-95", {"pointer-events-none": !entry.data.prevSlug}]}>
-            {entry.data.prevSlug && <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-end gap-4">
-                <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
-                    {entry.data.prevTitle}
-                </div>
-                <Icon name="material-symbols:chevron-right-rounded" class="text-[2rem] text-[var(--primary)]" />
-            </div>}
-        </a>
+    <div class="grid grid-cols-1 md:grid-cols-2 mb-4 gap-3 w-full">
+        <div>
+            {entry.data.nextSlug && (
+                <a href={getPostUrlBySlug(entry.data.nextSlug)} class="group block card-base px-5 py-3.5 hover:border-[var(--primary)]/50 transition h-full">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 group-hover:text-[var(--primary)] transition mb-1">
+                        ← 上一篇
+                    </div>
+                    <div class="font-serif-editorial font-bold text-sm text-neutral-800 group-hover:text-[var(--primary)] transition line-clamp-1">
+                        {entry.data.nextTitle}
+                    </div>
+                </a>
+            )}
+        </div>
+        <div>
+            {entry.data.prevSlug && (
+                <a href={getPostUrlBySlug(entry.data.prevSlug)} class="group block card-base px-5 py-3.5 hover:border-[var(--primary)]/50 transition text-left md:text-right h-full">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 group-hover:text-[var(--primary)] transition mb-1">
+                        下一篇 →
+                    </div>
+                    <div class="font-serif-editorial font-bold text-sm text-neutral-800 group-hover:text-[var(--primary)] transition line-clamp-1">
+                        {entry.data.prevTitle}
+                    </div>
+                </a>
+            )}
+        </div>
     </div>
 
     <Comments class="mb-4" />

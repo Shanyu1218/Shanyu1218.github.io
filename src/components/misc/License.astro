@@ -18,7 +18,7 @@ const licenseConf = licenseConfig;
 const postUrl = decodeURIComponent(Astro.url.toString());
 ---
 <div class={`relative transition overflow-hidden rounded border border-[var(--line-divider)] bg-[var(--license-block-bg)] py-4 px-5 ${className}`}>
-    <div class="font-serif-editorial font-bold text-sm text-neutral-800 mb-0.5">
+    <div class="font-serif-editorial font-bold text-sm text-neutral-800 dark:text-neutral-200 mb-0.5">
         {title}
     </div>
     <a href={postUrl} class="text-xs font-mono text-[var(--primary)] hover:underline break-all">
@@ -26,15 +26,15 @@ const postUrl = decodeURIComponent(Astro.url.toString());
     </a>
     <div class="flex flex-wrap gap-x-8 gap-y-2 mt-3 pt-2.5 border-t border-[var(--line-divider)] text-xs">
         <div>
-            <div class="text-neutral-400">{i18n(I18nKey.author)}</div>
-            <div class="text-neutral-700 font-medium mt-0.5">{profileConf.name}</div>
+            <div class="text-neutral-400 dark:text-neutral-500">{i18n(I18nKey.author)}</div>
+            <div class="text-neutral-700 dark:text-neutral-300 font-medium mt-0.5">{profileConf.name}</div>
         </div>
         <div>
-            <div class="text-neutral-400">{i18n(I18nKey.publishedAt)}</div>
-            <div class="text-neutral-700 font-mono mt-0.5">{formatDateToYYYYMMDD(pubDate)}</div>
+            <div class="text-neutral-400 dark:text-neutral-500">{i18n(I18nKey.publishedAt)}</div>
+            <div class="text-neutral-700 dark:text-neutral-300 font-mono mt-0.5">{formatDateToYYYYMMDD(pubDate)}</div>
         </div>
         <div>
-            <div class="text-neutral-400">{i18n(I18nKey.license)}</div>
+            <div class="text-neutral-400 dark:text-neutral-500">{i18n(I18nKey.license)}</div>
             <a href={licenseConf.url} target="_blank" class="text-[var(--primary)] font-medium hover:underline block mt-0.5">{licenseConf.name}</a>
         </div>
     </div>

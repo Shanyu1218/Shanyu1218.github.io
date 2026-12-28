@@ -142,22 +142,22 @@ $: if (initialized && keywordMobile) {
 <div id="search-bar" class="hidden lg:flex transition-all items-center h-9 mr-1 rounded border border-[var(--line-divider)]
       bg-[var(--page-bg)]/80 hover:border-[var(--primary)]/40 focus-within:border-[var(--primary)]
 ">
-    <Icon icon="material-symbols:search" class="absolute text-[1.1rem] pointer-events-none ml-2.5 transition my-auto text-neutral-400"></Icon>
+    <Icon icon="material-symbols:search" class="absolute text-[1.1rem] pointer-events-none ml-2.5 transition my-auto text-neutral-400 dark:text-neutral-500"></Icon>
     <input placeholder="{i18n(I18nKey.search)}" bind:value={keywordDesktop} on:focus={() => search(keywordDesktop, true)}
            class="transition-all pl-8 pr-2 text-xs bg-transparent outline-0
-         h-full w-32 focus:w-48 text-neutral-700"
+         h-full w-28 focus:w-44 text-neutral-700 dark:text-neutral-200 placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
     >
 </div>
 
 <!-- toggle btn for phone/tablet view -->
 <button on:click={togglePanel} aria-label="Search Panel" id="search-switch"
-        class="btn-plain scale-animation lg:!hidden rounded-lg w-11 h-11 active:scale-90">
-    <Icon icon="material-symbols:search" class="text-[1.25rem]"></Icon>
+        class="btn-plain lg:!hidden rounded w-9 h-9 text-neutral-600 dark:text-neutral-300">
+    <Icon icon="material-symbols:search" class="text-[1.2rem]"></Icon>
 </button>
 
 <!-- search panel -->
 <div id="search-panel" class="float-panel float-panel-closed search-panel absolute md:w-[30rem]
-top-20 left-4 md:left-[unset] right-4 shadow-2xl rounded-2xl p-2">
+top-16 left-4 md:left-[unset] right-4 shadow-xl rounded p-2">
 
     <!-- search bar inside panel for phone/tablet -->
     <div id="search-bar-inside" class="flex relative lg:hidden transition-all items-center h-11 rounded-xl

@@ -27,6 +27,11 @@ export function pluginLanguageBadge() {
         transition: opacity 0.25s;
         opacity: 0;
       }
+      :root.dark [data-language]::before {
+        color: oklch(0.76 0.065 var(--hue));
+        background: rgba(26, 31, 33, 0.90);
+        border-color: rgba(232, 230, 223, 0.12);
+      }
       .frame:not(.has-title):not(.is-terminal) {
         @media (hover: none) {
           & [data-language]::before {

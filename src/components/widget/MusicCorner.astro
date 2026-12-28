@@ -32,12 +32,12 @@ const { class: className = "", style = "" } = Astro.props;
     </div>
 
     <div class="border-l-2 border-[var(--primary)]/35 pl-3 py-0.5">
-        <div data-music-title class="text-sm font-medium text-neutral-800 leading-snug line-clamp-2">
+        <div data-music-title class="text-sm font-medium text-neutral-800 dark:text-neutral-200 leading-snug line-clamp-2">
             Stay Alive (From "The Secret Life of Walter Mitty" Soundtrack)
         </div>
         <div class="flex items-center justify-between gap-2 mt-1">
-            <span data-music-artist class="text-xs text-neutral-500 truncate">José González</span>
-            <span data-music-index class="text-[11px] font-mono text-neutral-400 shrink-0">#147 / 1333</span>
+            <span data-music-artist class="text-xs text-neutral-500 dark:text-neutral-400 truncate">José González</span>
+            <span data-music-index class="text-[11px] font-mono text-neutral-400 dark:text-neutral-500 shrink-0">#147 / 1333</span>
         </div>
         <div class="flex items-center gap-3 mt-2 text-xs">
             <a
@@ -53,7 +53,7 @@ const { class: className = "", style = "" } = Astro.props;
                 href="https://music.163.com/#/user/home?id=3723631635"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-neutral-500 hover:text-[var(--primary)] transition"
+                class="text-neutral-500 dark:text-neutral-400 hover:text-[var(--primary)] transition"
             >
                 网易云歌单
             </a>

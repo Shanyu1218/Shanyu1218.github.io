@@ -27,8 +27,8 @@ const labels: Record<string, string> = {
     <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] mb-1.5">
       COLLECTION · 观演与书影音档案
     </div>
-    <h1 class="font-serif-editorial font-bold text-2xl md:text-3xl text-neutral-900">回响</h1>
-    <div class="mt-3 flex gap-4 flex-wrap text-xs font-mono text-neutral-500">
+    <h1 class="font-serif-editorial font-bold text-2xl md:text-3xl text-neutral-900 dark:text-neutral-100">回响</h1>
+    <div class="mt-3 flex gap-4 flex-wrap text-xs font-mono text-neutral-500 dark:text-neutral-400">
       {kinds.map((k) => <span>{k} · {entries.filter((e) => e.data.module === k).length}</span>)}
     </div>
     {kinds.length > 1 && (
@@ -39,7 +39,7 @@ const labels: Record<string, string> = {
             class:list={[
               "culture-filter-btn rounded px-3 py-1.5 text-xs font-medium transition border",
               k === "all"
-                ? "bg-[var(--primary)] text-white border-[var(--primary)]"
+                ? "bg-[var(--primary)] text-white dark:text-[#111618] border-[var(--primary)]"
                 : "btn-regular border-[var(--line-divider)]",
             ]}
             aria-pressed={k === "all"}
@@ -53,23 +53,23 @@ const labels: Record<string, string> = {
   </header>
   <div id="culture-grid" class="grid md:grid-cols-2 gap-5 mb-5">
     {cards.map(({ data: d, slug, cover }, i) => (
-      <a href={"/culture/" + slug + "/"} class="culture-card card-base text-neutral-900 group" data-category={d.module}>
+      <a href={"/culture/" + slug + "/"} class="culture-card card-base text-neutral-900 dark:text-neutral-100 group" data-category={d.module}>
         <div class="art">
           {cover ? (
             <img data-shelf="true" data-lead={i === 0 ? "true" : undefined} src={cover} alt={d.title} />
           ) : (
-            <span class="font-serif-editorial text-neutral-500">{d.title}</span>
+            <span class="font-serif-editorial text-neutral-500 dark:text-neutral-400">{d.title}</span>
           )}
           <small>{labels[d.module]}</small>
         </div>
         <div class="p-5 grow">
           <div class="flex items-center justify-between font-mono text-xs mb-2.5">
-            <time class="text-neutral-500">{formatDateToYYYYMMDD(d.published)}</time>
-            {d.rating && <span class="text-[#a0782c] font-semibold">★ {d.rating} / 5</span>}
+            <time class="text-neutral-500 dark:text-neutral-400">{formatDateToYYYYMMDD(d.published)}</time>
+            {d.rating && <span class="text-[#a0782c] dark:text-[#d4ab5c] font-semibold">★ {d.rating} / 5</span>}
           </div>
-          <h2 class="font-serif-editorial text-xl font-bold text-neutral-900 group-hover:text-[var(--primary)] transition">{d.title}</h2>
+          <h2 class="font-serif-editorial text-xl font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[var(--primary)] transition">{d.title}</h2>
           {d.creator && <p class="text-xs text-[var(--primary)] mt-1.5">{d.creator}</p>}
-          <p class="mt-2.5 text-sm leading-relaxed text-neutral-600">{d.description}</p>
+          <p class="mt-2.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{d.description}</p>
         </div>
         <footer class="px-5 py-3.5 flex justify-between gap-3 items-center">
           <span class="code" aria-hidden="true"></span>
@@ -81,14 +81,17 @@ const labels: Record<string, string> = {
 </MainGridLayout>
 <style>
 .culture-card:not(.hidden){display:flex;flex-direction:column}
-.culture-card{overflow:hidden;border:1px solid var(--line-divider);background:#ffffff}
+.culture-card{overflow:hidden;border:1px solid var(--line-divider);background:var(--card-bg)}
 .culture-card:hover,.culture-card:focus-visible{border-color:var(--primary)}
 .art{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,#eef4f5,#e2ecee);overflow:hidden}
+:global(:root.dark) .art{background:linear-gradient(135deg,#1f282b,#171e21)}
 .art img{position:absolute;width:100%;height:100%;object-fit:cover}
 .art small{position:absolute;left:.85rem;top:.85rem;font-size:.72rem;letter-spacing:.14em;color:#1b3840;background:rgba(255,255,255,.92);border:1px solid rgba(31,98,112,.18);padding:.25rem .6rem;border-radius:.2rem}
+:global(:root.dark) .art small{color:#d5e6e8;background:rgba(22,28,30,.90);border-color:rgba(138,194,204,.24)}
 [data-category="音乐剧"]{mask:radial-gradient(circle at 0 calc(100% - 3.25rem),transparent 8px,black 9px) intersect,radial-gradient(circle at 100% calc(100% - 3.25rem),transparent 8px,black 9px)}
-footer{height:3.25rem;border-top:1px dashed rgba(22,36,40,.18);background:#fbfbfa}
+footer{height:3.25rem;border-top:1px dashed var(--line-color);background:var(--page-bg)}
 .code{height:1.15rem;width:4.8rem;background:repeating-linear-gradient(90deg,rgba(31,98,112,.45) 0 2px,transparent 2px 5px,rgba(31,98,112,.45) 5px 6px,transparent 6px 8px,rgba(31,98,112,.45) 8px 12px,transparent 12px 15px)}
+:global(:root.dark) .code{background:repeating-linear-gradient(90deg,rgba(138,194,204,.45) 0 2px,transparent 2px 5px,rgba(138,194,204,.45) 5px 6px,transparent 6px 8px,rgba(138,194,204,.45) 8px 12px,transparent 12px 15px)}
 [data-category="书"] img,[data-category="音乐"] img{object-fit:contain;padding:1rem}
 [data-category="音乐"] img{width:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
 [data-category="游戏"] .art{aspect-ratio:2/1}

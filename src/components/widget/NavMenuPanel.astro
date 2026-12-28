@@ -41,7 +41,7 @@ function isNavLinkActive(linkUrl: string, pathNow: string): boolean {
                 ]}
                 target={link.external ? "_blank" : null}
             >
-                <div class="nav-panel-label transition text-neutral-700 text-sm font-medium group-hover:text-[var(--primary)] group-active:text-[var(--primary)]">
+                <div class="nav-panel-label transition text-neutral-700 dark:text-neutral-200 text-sm font-medium group-hover:text-[var(--primary)] group-active:text-[var(--primary)]">
                     {link.name}
                 </div>
                 {!link.external && <Icon name="material-symbols:chevron-right-rounded"

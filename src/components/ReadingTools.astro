@@ -16,7 +16,7 @@ for (const h of sections) {
             type="button"
             data-reading-toggle="focus"
             aria-pressed="false"
-            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition"
+            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 dark:text-neutral-300 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition"
         >
             专注阅读
         </button>
@@ -24,7 +24,7 @@ for (const h of sections) {
             type="button"
             data-reading-toggle="large"
             aria-pressed="false"
-            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition"
+            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 dark:text-neutral-300 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition"
         >
             大字号
         </button>
@@ -32,7 +32,7 @@ for (const h of sections) {
             type="button"
             data-reading-toggle="serif"
             aria-pressed="false"
-            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition font-serif-editorial"
+            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 dark:text-neutral-300 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition font-serif-editorial"
         >
             宋体正文
         </button>
@@ -48,11 +48,11 @@ for (const h of sections) {
             {sections.map((h) => (
                 <a
                     class:list={[
-                        "block py-1 text-neutral-700 hover:text-[var(--primary)] transition leading-snug",
+                        "block py-1 text-neutral-700 dark:text-neutral-200 hover:text-[var(--primary)] transition leading-snug",
                         {
                             "font-medium": h.depth === minDepth,
-                            "pl-4 text-[0.84rem] text-neutral-500": h.depth === minDepth + 1,
-                            "pl-8 text-xs text-neutral-400": h.depth >= minDepth + 2,
+                            "pl-4 text-[0.84rem] text-neutral-500 dark:text-neutral-400": h.depth === minDepth + 1,
+                            "pl-8 text-xs text-neutral-400 dark:text-neutral-500": h.depth >= minDepth + 2,
                         },
                     ]}
                     href={"#" + h.slug}

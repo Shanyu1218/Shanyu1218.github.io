@@ -82,7 +82,7 @@ onMount(async () => {
 
 <div class="card-base border-t-2 border-t-[var(--primary)] px-5 md:px-9 py-7">
     <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] mb-1.5">TIMELINE · 全站归档</div>
-    <h1 class="font-serif-editorial text-2xl md:text-3xl font-bold text-neutral-900 mb-4">归档</h1>
+    <h1 class="font-serif-editorial text-2xl md:text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-4">归档</h1>
     {#each groups as group}
         <div>
             <div class="flex flex-row w-full items-center h-[3.75rem]">

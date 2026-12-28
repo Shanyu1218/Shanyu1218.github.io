@@ -29,25 +29,25 @@ const categoryList = (
 	.filter((c) => c.length > 0);
 ---
 
-<div class:list={["flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs md:text-sm text-neutral-500", className]}>
+<div class:list={["flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs md:text-sm text-neutral-500 dark:text-neutral-400", className]}>
     <!-- publish date -->
     <time class="font-mono tabular-nums">{formatDateToYYYYMMDD(published)}</time>
 
     <!-- update date -->
     {!hideUpdateDate && updated && updated.getTime() !== published.getTime() && (
         <>
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-300 dark:text-neutral-600">·</span>
             <span class="font-mono tabular-nums">更新 {formatDateToYYYYMMDD(updated)}</span>
         </>
     )}
 
     <!-- categories -->
-    <span class="text-neutral-300">·</span>
+    <span class="text-neutral-300 dark:text-neutral-600">·</span>
     <span class="inline-flex flex-wrap items-center gap-1.5">
         {categoryList.length > 0 ? (
             categoryList.map((cat, i) => (
                 <>
-                    {i > 0 && <span class="text-neutral-300">/</span>}
+                    {i > 0 && <span class="text-neutral-300 dark:text-neutral-600">/</span>}
                     <a href={getCategoryUrl(cat)} aria-label={`View all posts in the ${cat} category`}
                        class="text-[var(--primary)] hover:underline font-medium">
                         {cat}
@@ -55,7 +55,7 @@ const categoryList = (
                 </>
             ))
         ) : (
-            <a href={getCategoryUrl(null)} class="text-neutral-500 hover:text-[var(--primary)]">
+            <a href={getCategoryUrl(null)} class="text-neutral-500 dark:text-neutral-400 hover:text-[var(--primary)]">
                 {i18n(I18nKey.uncategorized)}
             </a>
         )}
@@ -64,10 +64,10 @@ const categoryList = (
     <!-- tags -->
     {(tags && tags.length > 0) && (
         <span class:list={["items-center gap-1.5", {"inline-flex": !hideTagsForMobile, "hidden md:inline-flex": hideTagsForMobile}]}>
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-300 dark:text-neutral-600">·</span>
             {tags.map((tag) => (
                 <a href={getTagUrl(tag)} aria-label={`View all posts with the ${tag.trim()} tag`}
-                   class="text-neutral-500 hover:text-[var(--primary)] transition">
+                   class="text-neutral-500 dark:text-neutral-400 hover:text-[var(--primary)] transition">
                     #{tag.trim()}
                 </a>
             ))}

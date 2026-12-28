@@ -6,9 +6,12 @@ import "@fontsource/roboto/700.css";
 import ConfigCarrier from "@components/ConfigCarrier.astro";
 import { profileConfig, siteConfig } from "@/config";
 import {
+	AUTO_MODE,
 	BANNER_HEIGHT,
 	BANNER_HEIGHT_EXTEND,
 	BANNER_HEIGHT_HOME,
+	DARK_MODE,
+	DEFAULT_THEME,
 	LIGHT_MODE,
 	PAGE_WIDTH,
 } from "../constants/constants";
@@ -106,10 +109,17 @@ const bannerOffset =
 			/>
 		))}
 
-		<!-- Enforce light archival paper journal theme and fixed ink-teal hue -->
-		<script is:inline define:vars={{LIGHT_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue}}>
-			document.documentElement.classList.remove('dark');
-			localStorage.setItem('theme', LIGHT_MODE);
+		<!-- Apply stored light/dark journal theme synchronously before first paint -->
+		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue}}>
+			const storedTheme = localStorage.getItem('theme') || DEFAULT_THEME;
+			let useDark = false;
+			if (storedTheme === DARK_MODE) {
+				useDark = true;
+			} else if (storedTheme === AUTO_MODE) {
+				useDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+			}
+			document.documentElement.classList.toggle('dark', useDark);
+			document.documentElement.setAttribute('data-theme', useDark ? 'github-dark' : 'github-light');
 
 			document.documentElement.style.setProperty('--hue', configHue);
 
@@ -563,7 +573,9 @@ if (window.swup) {
 
 <script>
 function getGiscusTheme() {
-	return "noborder_light";
+	return document.documentElement.classList.contains("dark")
+		? "noborder_dark"
+		: "noborder_light";
 }
 
 function mountGiscus() {
@@ -783,6 +795,8 @@ function initCultureFilters() {
 				b.setAttribute("aria-pressed", String(active));
 				b.classList.toggle("bg-[var(--primary)]", active);
 				b.classList.toggle("text-white", active);
+				b.classList.toggle("dark:text-[#111618]", active);
+				b.classList.toggle("border-[var(--primary)]", active);
 				b.classList.toggle("btn-regular", !active);
 			});
 			cards.forEach((card) => {

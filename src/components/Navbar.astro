@@ -41,7 +41,7 @@ const currentPath = Astro.url.pathname;
         className,
         "max-w-[var(--page-width)] h-[3.75rem] mx-auto flex items-center justify-between px-4 md:px-5 relative"]}>
         <a href={url('/')} class="group flex items-baseline gap-2 py-1">
-            <span class="font-serif-editorial font-bold text-lg tracking-tight text-neutral-900 group-hover:text-[var(--primary)] transition">
+            <span class="font-serif-editorial font-bold text-lg tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:text-[var(--primary)] transition">
                 {siteConfig.title}
             </span>
             <span class="text-xs font-serif-editorial tracking-widest text-[var(--primary)] hidden sm:inline">
@@ -74,6 +74,16 @@ const currentPath = Astro.url.pathname;
         </nav>
         <div class="flex items-center gap-1">
             <Search client:only="svelte"></Search>
+            <button
+                type="button"
+                id="theme-switch"
+                aria-label="切换亮暗界面"
+                title="切换亮暗界面"
+                class="btn-plain rounded h-9 w-9 text-neutral-600 dark:text-neutral-300"
+            >
+                <Icon name="material-symbols:dark-mode-outline-rounded" class="text-[1.15rem] block dark:hidden"></Icon>
+                <Icon name="material-symbols:wb-sunny-outline-rounded" class="text-[1.15rem] hidden dark:block"></Icon>
+            </button>
             <button aria-label="Menu" name="Nav Menu" class="btn-plain rounded h-9 w-9 md:!hidden" id="nav-menu-switch">
                 <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>
             </button>
@@ -86,6 +96,9 @@ const currentPath = Astro.url.pathname;
 .nav-tab-link {
     color: #525252;
     font-weight: 500;
+}
+:root.dark .nav-tab-link {
+    color: #b5bab8;
 }
 .nav-tab-link:hover {
     color: var(--primary);
@@ -112,6 +125,9 @@ const currentPath = Astro.url.pathname;
 </style>
 
 <script>
+import { DARK_MODE, LIGHT_MODE } from "../constants/constants";
+import { setTheme } from "../utils/setting-utils";
+
 function normalizePath(p: string): string {
     if (!p) return "/";
     try {
@@ -149,6 +165,14 @@ function updateActiveNavLinks(pathname = window.location.pathname) {
 }
 
 function loadButtonScript() {
+    let themeBtn = document.getElementById("theme-switch");
+    if (themeBtn) {
+        themeBtn.onclick = function () {
+            const isDark = document.documentElement.classList.contains("dark");
+            setTheme(isDark ? LIGHT_MODE : DARK_MODE);
+        };
+    }
+
     let menuBtn = document.getElementById("nav-menu-switch");
     if (menuBtn) {
         menuBtn.onclick = function () {

@@ -45,15 +45,15 @@ const { remarkPluginFrontmatter } = await entry.render();
 <article class:list={["py-6 flex flex-col md:flex-row md:items-start justify-between gap-5", className]} style={style}>
     <div class="min-w-0 flex-1">
         <!-- Editorial metadata line -->
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-neutral-500 mb-2">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400 mb-2">
             <time class="font-mono tabular-nums">{formatDateToYYYYMMDD(published)}</time>
             {categoryList.length > 0 && (
                 <>
-                    <span class="text-neutral-300">·</span>
+                    <span class="text-neutral-300 dark:text-neutral-600">·</span>
                     <span class="inline-flex flex-wrap items-center gap-1.5">
                         {categoryList.map((cat, idx) => (
                             <>
-                                {idx > 0 && <span class="text-neutral-300">/</span>}
+                                {idx > 0 && <span class="text-neutral-300 dark:text-neutral-600">/</span>}
                                 <a href={getCategoryUrl(cat)} class="text-[var(--primary)] hover:underline font-medium">
                                     {cat}
                                 </a>
@@ -62,22 +62,22 @@ const { remarkPluginFrontmatter } = await entry.render();
                     </span>
                 </>
             )}
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-300 dark:text-neutral-600">·</span>
             <span>{remarkPluginFrontmatter.words} {i18n(remarkPluginFrontmatter.words === 1 ? I18nKey.wordCount : I18nKey.wordsCount)}</span>
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-300 dark:text-neutral-600">·</span>
             <span>{remarkPluginFrontmatter.minutes} {i18n(remarkPluginFrontmatter.minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}</span>
         </div>
 
         <!-- Title -->
         <h2 class="mb-2">
             <a href={url}
-               class="font-serif-editorial text-xl md:text-[1.42rem] font-bold text-neutral-900 hover:text-[var(--primary)] transition leading-snug block">
+               class="font-serif-editorial text-xl md:text-[1.42rem] font-bold text-neutral-900 dark:text-neutral-100 hover:text-[var(--primary)] transition leading-snug block">
                 {title}
             </a>
         </h2>
 
         <!-- Excerpt -->
-        <p class="text-sm text-neutral-600 leading-relaxed line-clamp-2">
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
             {description || remarkPluginFrontmatter.excerpt}
         </p>
     </div>

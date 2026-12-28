@@ -57,9 +57,9 @@ const filteredHeadings = headings.filter((heading) => heading.depth < minDepth +
                     {heading.depth == minDepth + 2 && "-"}
                 </span>
                 <span class:list={["transition leading-snug line-clamp-2", {
-                    "text-[0.82rem] text-neutral-700 font-medium": heading.depth == minDepth,
-                    "text-xs text-neutral-500": heading.depth == minDepth + 1,
-                    "text-xs text-neutral-400": heading.depth == minDepth + 2,
+                    "text-[0.82rem] text-neutral-700 dark:text-neutral-300 font-medium": heading.depth == minDepth,
+                    "text-xs text-neutral-500 dark:text-neutral-400": heading.depth == minDepth + 1,
+                    "text-xs text-neutral-400 dark:text-neutral-500": heading.depth == minDepth + 2,
                 }]}>{removeTailingHash(heading.text)}</span>
             </a>
         )}

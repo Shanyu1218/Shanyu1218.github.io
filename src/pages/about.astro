@@ -33,9 +33,9 @@ const { Content } = await render(aboutPost);
                     <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] font-semibold">
                         AFFILIATIONS &amp; LINKS
                     </div>
-                    <h2 class="font-serif-editorial text-xl font-bold text-neutral-900 mt-0.5">社团与友链</h2>
+                    <h2 class="font-serif-editorial text-xl font-bold text-neutral-900 dark:text-neutral-100 mt-0.5">社团与友链</h2>
                 </div>
-                <span class="text-xs text-neutral-400">同行者与所在的角落</span>
+                <span class="text-xs text-neutral-400 dark:text-neutral-500">同行者与所在的角落</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -44,7 +44,7 @@ const { Content } = await render(aboutPost);
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="group rounded p-4 bg-[var(--page-bg)]/70 hover:bg-white border border-[var(--line-divider)] hover:border-[var(--primary)]/50 transition flex flex-col justify-between gap-3"
+                        class="group rounded p-4 bg-[var(--page-bg)]/70 hover:bg-white dark:hover:bg-[#21282b] border border-[var(--line-divider)] hover:border-[var(--primary)]/50 transition flex flex-col justify-between gap-3"
                     >
                         <div class="flex items-center justify-between gap-3">
                             <div
@@ -73,13 +73,13 @@ const { Content } = await render(aboutPost);
                         </div>
 
                         <div>
-                            <div class="font-serif-editorial text-base font-bold text-neutral-900 group-hover:text-[var(--primary)] transition">
+                            <div class="font-serif-editorial text-base font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[var(--primary)] transition">
                                 {item.name}
                             </div>
-                            <div class="text-xs font-mono text-neutral-400 mt-0.5 mb-2">
+                            <div class="text-xs font-mono text-neutral-400 dark:text-neutral-500 mt-0.5 mb-2">
                                 {item.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                             </div>
-                            <p class="text-xs md:text-sm text-neutral-600 leading-relaxed">
+                            <p class="text-xs md:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                                 {item.description}
                             </p>
                         </div>

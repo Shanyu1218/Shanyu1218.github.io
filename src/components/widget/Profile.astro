@@ -8,11 +8,11 @@ const config = profileConfig;
 ---
 <div class="flex flex-col">
     <a aria-label="关于我" href={url('/about/')}
-       class="block mx-auto lg:mx-0 mb-3.5 w-32 h-32 lg:w-36 lg:h-36 overflow-hidden rounded border border-[var(--line-divider)]">
-        <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="w-full h-full"></ImageWrapper>
+       class="group block mx-auto lg:mx-0 mb-4 w-44 h-44 lg:w-full lg:h-60 overflow-hidden rounded border border-[var(--line-divider)]">
+        <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="w-full h-full transition-transform duration-500 group-hover:scale-[1.02]"></ImageWrapper>
     </a>
     <div class="text-center lg:text-left">
-        <a href={url('/about/')} class="font-serif-editorial font-bold text-lg text-neutral-900 hover:text-[var(--primary)] transition">
+        <a href={url('/about/')} class="font-serif-editorial font-bold text-xl text-neutral-900 hover:text-[var(--primary)] transition">
             {config.name}
         </a>
         <div class="h-[2px] w-6 bg-[var(--primary)] mx-auto lg:mx-0 my-2 opacity-75"></div>

@@ -20,7 +20,13 @@ content:
       - { name: source, label: 原文站内路径（摘句可填）, type: string }
       - { name: tags, label: 标签, type: string, list: true }
       - { name: draft, label: 存为草稿, type: boolean, default: false }
-      - { name: body, label: 正文, type: rich-text, required: true }
+      - name: body
+        label: 正文（Markdown 源码）
+        type: code
+        required: true
+        description: 支持 Markdown 与 LaTeX 公式（$...$、$$...$$ 或 \(...\)、\[...\]）。后台仅显示源码，发布后线上自动渲染；如需实时预览公式可打开 https://shanyu1218.github.io/preview/
+        options:
+          format: markdown
 
   - name: posts
     label: 博客文章
@@ -71,8 +77,11 @@ content:
         type: boolean
         default: false
       - name: body
-        label: 正文内容
-        type: rich-text
+        label: 正文内容（Markdown 源码）
+        type: code
+        description: 支持 Markdown 与 LaTeX 公式（$...$、$$...$$ 或 \(...\)、\[...\]）。Pages CMS 编辑框仅显示源码，保存发布后线上自动渲染；如需边写边看公式效果，可打开 https://shanyu1218.github.io/preview/
+        options:
+          format: markdown
 
   - name: musicals
     label: 回响 · 音乐剧
@@ -126,8 +135,10 @@ content:
         type: boolean
         default: false
       - name: body
-        label: 观剧记录与剧评正文
-        type: rich-text
+        label: 观剧记录与剧评正文（Markdown 源码）
+        type: code
+        options:
+          format: markdown
 
   - name: books
     label: 回响 · 书
@@ -181,8 +192,10 @@ content:
         type: boolean
         default: false
       - name: body
-        label: 读书笔记与书评正文
-        type: rich-text
+        label: 读书笔记与书评正文（Markdown 源码）
+        type: code
+        options:
+          format: markdown
 
   - name: music
     label: 回响 · 音乐
@@ -236,8 +249,10 @@ content:
         type: boolean
         default: false
       - name: body
-        label: 听歌随感与乐评正文
-        type: rich-text
+        label: 听歌随感与乐评正文（Markdown 源码）
+        type: code
+        options:
+          format: markdown
 
   - name: games
     label: 回响 · 游戏
@@ -291,8 +306,10 @@ content:
         type: boolean
         default: false
       - name: body
-        label: 游玩体验与评论正文
-        type: rich-text
+        label: 游玩体验与评论正文（Markdown 源码）
+        type: code
+        options:
+          format: markdown
 
   - name: about
     label: 关于我页面

@@ -1,0 +1,207 @@
+---
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const sampleDraft = `假设人类面对某个数学问题 \\(P\\)，一直使用已有的概念体系：
+
+\\[
+C_H = \\{c_1, c_2, \\ldots, c_n\\}
+\\]
+
+我们尝试利用这些概念建立联系、进行推理，却始终无法解决问题。
+
+现在，AI 引入了一种新的数学表达方式：
+
+$$
+C_A = \\{c_1, c_2, \\ldots, c_n, c_{n+1}\\}
+$$
+
+通过这个新的概念 $c_{n+1}$，原本难以建立的关系变得清晰，问题最终得到解决。`;
+---
+
+<MainGridLayout title="写作与公式实时预览台" description="Markdown 与 KaTeX 数学公式实时预览工具">
+	<meta slot="head" name="robots" content="noindex, nofollow" />
+
+	<section class="card-base border-t-2 border-t-[var(--primary)] px-6 md:px-8 py-6 mb-5" data-pagefind-ignore>
+		<div class="flex flex-wrap items-baseline justify-between gap-3 pb-4 mb-5 border-b border-[var(--line-divider)]">
+			<div>
+				<div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] font-semibold">
+					WRITING STUDIO · 公式与排版预览台
+				</div>
+				<h1 class="font-serif-editorial text-2xl font-bold text-neutral-900 dark:text-neutral-100 mt-0.5">
+					Markdown &amp; LaTeX 实时预览
+				</h1>
+				<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+					由于第三方后台 <code>app.pagescms.org</code> 自身不内置 KaTeX 引擎，编辑框内仅显示源码；你可在此实时预览公式效果，或将 ChatGPT 的 <code>\(...\)</code> / <code>\[...\]</code> 一键转为标准 <code>$...$</code> / <code>$$...$$</code> 后复制回 Pages CMS 发布。
+				</p>
+			</div>
+
+			<div class="flex flex-wrap items-center gap-2">
+				<button
+					type="button"
+					id="normalize-latex-btn"
+					class="px-3 py-1.5 rounded text-xs font-medium border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-700 dark:text-neutral-200 hover:border-[var(--primary)] hover:text-[var(--primary)] transition"
+				>
+					规范化为 $ / $$
+				</button>
+				<button
+					type="button"
+					id="copy-md-btn"
+					class="px-3 py-1.5 rounded text-xs font-medium bg-[var(--primary)] text-white dark:text-[#111618] hover:opacity-90 transition"
+				>
+					复制 Markdown 源码
+				</button>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+			<div class="flex flex-col">
+				<div class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-2">
+					MARKDOWN / LATEX SOURCE · 输入源码
+				</div>
+				<textarea
+					id="md-preview-input"
+					spellcheck="false"
+					rows="18"
+					class="w-full flex-1 min-h-[24rem] rounded border border-[var(--line-divider)] bg-[var(--page-bg)] p-4 font-mono text-xs md:text-sm leading-relaxed text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-[var(--primary)] resize-y"
+				>{sampleDraft}</textarea>
+			</div>
+
+			<div class="flex flex-col min-w-0">
+				<div class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-2">
+					LIVE JOURNAL RENDER · 站点渲染效果
+				</div>
+				<div
+					id="md-preview-output"
+					class="prose dark:prose-invert prose-base !max-w-none custom-md flex-1 min-h-[24rem] rounded border border-[var(--line-divider)] bg-[var(--card-bg)] p-5 overflow-x-auto"
+				></div>
+			</div>
+		</div>
+	</section>
+</MainGridLayout>
+
+<script>
+import katex from "katex";
+import MarkdownIt from "markdown-it";
+import { convertLatexDelimitersOutsideCode } from "../plugins/remark-latex-delimiters.mjs";
+
+const md = new MarkdownIt({
+	html: true,
+	linkify: true,
+	breaks: false,
+});
+
+function renderMarkdownWithKatex(rawSource: string): string {
+	const { text: normalized } = convertLatexDelimitersOutsideCode(rawSource);
+
+	const mathBlocks: { display: boolean; tex: string }[] = [];
+	let cursor = 0;
+	let masked = "";
+	const len = normalized.length;
+
+	while (cursor < len) {
+		// Skip fenced / inline backticks
+		if (normalized[cursor] === "`") {
+			let tickEnd = cursor;
+			while (tickEnd < len && normalized[tickEnd] === "`") tickEnd++;
+			const ticks = normalized.slice(cursor, tickEnd);
+			const closeIdx = normalized.indexOf(ticks, tickEnd);
+			if (closeIdx !== -1) {
+				masked += normalized.slice(cursor, closeIdx + ticks.length);
+				cursor = closeIdx + ticks.length;
+				continue;
+			}
+		}
+
+		// Display math $$ ... $$
+		if (normalized[cursor] === "$" && normalized[cursor + 1] === "$") {
+			const closeIdx = normalized.indexOf("$$", cursor + 2);
+			if (closeIdx !== -1) {
+				const tex = normalized.slice(cursor + 2, closeIdx).trim();
+				const token = `@@MATH_TOKEN_${mathBlocks.length}@@`;
+				mathBlocks.push({ display: true, tex });
+				masked += token;
+				cursor = closeIdx + 2;
+				continue;
+			}
+		}
+
+		// Inline math $ ... $
+		if (normalized[cursor] === "$" && normalized[cursor + 1] !== "$") {
+			let closeIdx = -1;
+			let scan = cursor + 1;
+			while (scan < len && normalized[scan] !== "\n") {
+				if (normalized[scan] === "$" && normalized[scan - 1] !== "\\") {
+					closeIdx = scan;
+					break;
+				}
+				scan++;
+			}
+			if (closeIdx !== -1) {
+				const tex = normalized.slice(cursor + 1, closeIdx).trim();
+				if (tex.length > 0) {
+					const token = `@@MATH_TOKEN_${mathBlocks.length}@@`;
+					mathBlocks.push({ display: false, tex });
+					masked += token;
+					cursor = closeIdx + 1;
+					continue;
+				}
+			}
+		}
+
+		masked += normalized[cursor];
+		cursor++;
+	}
+
+	let html = md.render(masked);
+	mathBlocks.forEach((item, idx) => {
+		const rendered = katex.renderToString(item.tex, {
+			displayMode: item.display,
+			throwOnError: false,
+		});
+		html = html.replace(`@@MATH_TOKEN_${idx}@@`, () => rendered);
+	});
+	return html;
+}
+
+function initPreviewStudio() {
+	const input = document.getElementById("md-preview-input") as HTMLTextAreaElement | null;
+	const output = document.getElementById("md-preview-output");
+	const normBtn = document.getElementById("normalize-latex-btn");
+	const copyBtn = document.getElementById("copy-md-btn");
+
+	if (!input || !output || input.dataset.bound === "true") return;
+	input.dataset.bound = "true";
+
+	const update = () => {
+		output.innerHTML = renderMarkdownWithKatex(input.value);
+	};
+
+	input.addEventListener("input", update);
+	update();
+
+	normBtn?.addEventListener("click", () => {
+		const { text } = convertLatexDelimitersOutsideCode(input.value);
+		input.value = text;
+		update();
+	});
+
+	copyBtn?.addEventListener("click", async () => {
+		await navigator.clipboard.writeText(input.value);
+		const original = copyBtn.textContent;
+		copyBtn.textContent = "已复制 ✓";
+		setTimeout(() => {
+			copyBtn.textContent = original;
+		}, 1200);
+	});
+}
+
+initPreviewStudio();
+document.addEventListener("astro:page-load", initPreviewStudio);
+if (window.swup?.hooks) {
+	window.swup.hooks.on("page:view", initPreviewStudio);
+} else {
+	document.addEventListener("swup:enable", () => {
+		window.swup?.hooks?.on("page:view", initPreviewStudio);
+	});
+}
+</script>

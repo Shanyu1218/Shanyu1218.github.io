@@ -21,13 +21,10 @@ $$
 <MainGridLayout title="写作与公式实时预览台" description="Markdown 与 KaTeX 数学公式实时预览工具">
 	<meta slot="head" name="robots" content="noindex, nofollow" />
 
-	<section class="card-base border-t-2 border-t-[var(--primary)] px-6 md:px-8 py-6 mb-5" data-pagefind-ignore>
+	<section class="card-base px-6 md:px-8 py-6 mb-5" data-pagefind-ignore>
 		<div class="flex flex-wrap items-baseline justify-between gap-3 pb-4 mb-5 border-b border-[var(--line-divider)]">
 			<div>
-				<div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] font-semibold">
-					WRITING STUDIO · 公式与排版预览台
-				</div>
-				<h1 class="font-serif-editorial text-2xl font-bold text-neutral-900 dark:text-neutral-100 mt-0.5">
+				<h1 class="font-serif-editorial text-2xl font-bold text-neutral-900 dark:text-neutral-100">
 					Markdown &amp; LaTeX 实时预览
 				</h1>
 				<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
@@ -55,8 +52,8 @@ $$
 
 		<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 			<div class="flex flex-col">
-				<div class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-2">
-					MARKDOWN / LATEX SOURCE · 输入源码
+				<div class="text-xs text-neutral-400 mb-2">
+					源码输入
 				</div>
 				<textarea
 					id="md-preview-input"
@@ -67,8 +64,8 @@ $$
 			</div>
 
 			<div class="flex flex-col min-w-0">
-				<div class="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-2">
-					LIVE JOURNAL RENDER · 站点渲染效果
+				<div class="text-xs text-neutral-400 mb-2">
+					实时渲染
 				</div>
 				<div
 					id="md-preview-output"

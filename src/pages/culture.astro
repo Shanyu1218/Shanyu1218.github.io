@@ -23,13 +23,12 @@ const labels: Record<string, string> = {
 };
 ---
 <MainGridLayout title="回响" description="看过的剧、读过的书、听过的音乐和玩过的游戏。">
-  <header class="card-base border-t-2 border-t-[var(--primary)] px-6 md:px-9 py-6 mb-5">
-    <div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] mb-1.5">
-      COLLECTION · 观演与书影音档案
-    </div>
-    <h1 class="font-serif-editorial font-bold text-2xl md:text-3xl text-neutral-900 dark:text-neutral-100">回响</h1>
-    <div class="mt-3 flex gap-4 flex-wrap text-xs font-mono text-neutral-500 dark:text-neutral-400">
-      {kinds.map((k) => <span>{k} · {entries.filter((e) => e.data.module === k).length}</span>)}
+  <header class="card-base px-6 md:px-9 py-6 mb-5">
+    <div class="flex flex-wrap items-baseline justify-between gap-3">
+      <h1 class="font-serif-editorial font-bold text-2xl md:text-3xl text-neutral-900 dark:text-neutral-100">回响</h1>
+      <div class="flex gap-4 flex-wrap text-xs font-mono text-neutral-500 dark:text-neutral-400">
+        {kinds.map((k) => <span>{k} · {entries.filter((e) => e.data.module === k).length}</span>)}
+      </div>
     </div>
     {kinds.length > 1 && (
       <div id="culture-filters" class="flex gap-2 mt-4 flex-wrap">

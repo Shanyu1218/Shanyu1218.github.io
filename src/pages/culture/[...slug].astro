@@ -42,7 +42,7 @@ const { Content, headings, remarkPluginFrontmatter } = await entry.render();
     headings={headings}
 >
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
-        <div id="post-container" class="card-base border-t-2 border-t-[var(--primary)] z-10 px-6 md:px-9 pt-7 pb-6 relative w-full">
+        <div id="post-container" class="card-base z-10 px-6 md:px-9 pt-7 pb-6 relative w-full">
             <!-- Breadcrumb + Word count + Reading time + Views -->
             <div class="flex flex-wrap items-center text-xs font-mono text-neutral-500 dark:text-neutral-400 gap-x-2.5 gap-y-1 mb-2.5 onload-animation">
                 <a href={url("/culture/")} class="text-[var(--primary)] font-semibold hover:underline">
@@ -111,8 +111,7 @@ const { Content, headings, remarkPluginFrontmatter } = await entry.render();
 
     <Comments
         class="mb-4"
-        eyebrow="COMMENTS · 观演与阅读回响"
-        title="评论与交流"
+        title="评论"
         term={entry.slug === "musicals/einstein" ? "culture/musicals/notre-dame-and-les-mis" : undefined}
     />
 

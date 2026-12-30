@@ -15,7 +15,7 @@ const { id, name, isCollapsed, collapsedHeight, style } = Astro.props;
 const className = Astro.props.class;
 ---
 <widget-layout data-id={id} data-is-collapsed={String(isCollapsed)} class={className} style={style}>
-    <div class="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--primary)] font-semibold mb-2.5">
+    <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-2">
         {name}
     </div>
     <div id={id} class:list={["collapse-wrapper overflow-hidden", {"collapsed": isCollapsed}]}>

@@ -30,36 +30,28 @@ const removeTailingHash = (text: string) => {
 	return text.substring(0, lastIndexOfHash);
 };
 
-let heading1Count = 1;
-
 const maxLevel = siteConfig.toc.depth;
 const filteredHeadings = headings.filter((heading) => heading.depth < minDepth + maxLevel);
 ---
 {isArticleRoute && filteredHeadings.length > 0 &&
 <table-of-contents class:list={[className, "group block relative pl-2"]}>
-    <div class="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-400 px-2.5 mb-2">
-        CONTENTS · 目录
+    <div class="text-xs font-medium text-neutral-400 dark:text-neutral-500 px-2.5 mb-2">
+        目录
     </div>
     <div class="relative border-l border-[var(--line-divider)]">
         {filteredHeadings.map((heading) =>
-            <a href={`#${heading.slug}`} class="toc-link px-2.5 flex items-baseline gap-2 relative transition w-full rounded-r
-                hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-1.5
-            ">
-                <span class:list={["transition shrink-0 font-mono text-[11px]",
-                    {
-                        "text-[var(--primary)] font-semibold": heading.depth == minDepth,
-                        "ml-3 text-neutral-400": heading.depth == minDepth + 1,
-                        "ml-6 text-neutral-300": heading.depth == minDepth + 2,
-                    }
-                ]}>
-                    {heading.depth == minDepth && String(heading1Count++).padStart(2, "0")}
-                    {heading.depth == minDepth + 1 && "·"}
-                    {heading.depth == minDepth + 2 && "-"}
-                </span>
+            <a href={`#${heading.slug}`} class:list={[
+                "toc-link flex items-baseline relative transition w-full rounded-r hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-1.5 pr-2.5",
+                {
+                    "pl-3": heading.depth == minDepth,
+                    "pl-5": heading.depth == minDepth + 1,
+                    "pl-7": heading.depth >= minDepth + 2,
+                }
+            ]}>
                 <span class:list={["transition leading-snug line-clamp-2", {
                     "text-[0.82rem] text-neutral-700 dark:text-neutral-300 font-medium": heading.depth == minDepth,
                     "text-xs text-neutral-500 dark:text-neutral-400": heading.depth == minDepth + 1,
-                    "text-xs text-neutral-400 dark:text-neutral-500": heading.depth == minDepth + 2,
+                    "text-xs text-neutral-400 dark:text-neutral-500": heading.depth >= minDepth + 2,
                 }]}>{removeTailingHash(heading.text)}</span>
             </a>
         )}

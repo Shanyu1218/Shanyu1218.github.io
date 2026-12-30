@@ -9,46 +9,43 @@ for (const h of sections) {
 	minDepth = Math.min(minDepth, h.depth);
 }
 ---
-<div class="reading-toolbar flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-5 border-b border-[var(--line-divider)] text-xs text-neutral-500">
-    <span class="font-mono uppercase tracking-[0.14em] text-[11px] text-neutral-400">READING OPTIONS</span>
-    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="阅读偏好设置">
-        <button
-            type="button"
-            data-reading-toggle="focus"
-            aria-pressed="false"
-            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 dark:text-neutral-300 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition"
-        >
-            专注阅读
-        </button>
-        <button
-            type="button"
-            data-reading-toggle="large"
-            aria-pressed="false"
-            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 dark:text-neutral-300 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition"
-        >
-            大字号
-        </button>
-        <button
-            type="button"
-            data-reading-toggle="serif"
-            aria-pressed="false"
-            class="reading-opt-btn px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 dark:text-neutral-300 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition font-serif-editorial"
-        >
-            宋体正文
-        </button>
-        <a
-            href="#comments"
-            class="px-2.5 py-1 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 dark:text-neutral-300 hover:border-[var(--primary)]/50 hover:text-[var(--primary)] transition"
-        >
-            评论 ↓
-        </a>
-    </div>
+<div class="reading-toolbar flex flex-wrap items-center justify-end gap-x-4 gap-y-1.5 pb-3 mb-5 border-b border-[var(--line-divider)] text-xs text-neutral-400 dark:text-neutral-500" role="group" aria-label="阅读偏好设置">
+    <button
+        type="button"
+        data-reading-toggle="focus"
+        aria-pressed="false"
+        class="reading-opt-btn hover:text-[var(--primary)] transition"
+    >
+        专注阅读
+    </button>
+    <button
+        type="button"
+        data-reading-toggle="large"
+        aria-pressed="false"
+        class="reading-opt-btn hover:text-[var(--primary)] transition"
+    >
+        大字号
+    </button>
+    <button
+        type="button"
+        data-reading-toggle="serif"
+        aria-pressed="false"
+        class="reading-opt-btn hover:text-[var(--primary)] transition font-serif-editorial"
+    >
+        宋体正文
+    </button>
+    <a
+        href="#comments"
+        class="hover:text-[var(--primary)] transition"
+    >
+        评论 ↓
+    </a>
 </div>
 
 {sections.length > 1 && (
     <details class="mb-6 rounded border border-[var(--line-divider)] bg-[var(--page-bg)] px-4 py-3 reading-index 2xl:hidden">
-        <summary class="cursor-pointer text-xs font-mono tracking-wider uppercase font-semibold text-[var(--primary)] select-none">
-            目录 · {sections.length} 节
+        <summary class="cursor-pointer text-xs font-medium text-neutral-600 dark:text-neutral-300 select-none">
+            目录（{sections.length} 节）
         </summary>
         <nav aria-label="文章目录" class="pt-2.5 mt-2 border-t border-[var(--line-divider)] text-sm space-y-0.5">
             {sections.map((h) => (
@@ -72,10 +69,10 @@ for (const h of sections) {
 
 <style is:global>
     .reading-opt-btn[aria-pressed="true"] {
-        background: var(--btn-regular-bg);
-        border-color: oklch(0.45 0.085 var(--hue) / 0.45);
         color: var(--primary);
         font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
 
     html[data-reading-large="true"] #post-container .custom-md {

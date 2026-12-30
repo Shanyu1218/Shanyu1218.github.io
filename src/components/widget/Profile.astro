@@ -15,11 +15,10 @@ const config = profileConfig;
         <a href={url('/about/')} class="font-serif-editorial font-bold text-xl text-neutral-900 dark:text-neutral-100 hover:text-[var(--primary)] transition">
             {config.name}
         </a>
-        <div class="h-[2px] w-6 bg-[var(--primary)] mx-auto lg:mx-0 my-2 opacity-75"></div>
-        <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed mb-3.5">
+        <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed mt-1.5 mb-3.5">
             {config.bio}
         </p>
-        <div class="flex flex-wrap gap-2 justify-center lg:justify-start">
+        <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
             {config.links.map(item => (
                 <a
                     rel="me"
@@ -27,9 +26,9 @@ const config = profileConfig;
                     title={item.name}
                     href={item.url}
                     target="_blank"
-                    class="inline-flex items-center justify-center w-8 h-8 rounded border border-[var(--line-divider)] bg-[var(--card-bg)] text-neutral-600 dark:text-neutral-300 hover:text-[var(--primary)] hover:border-[var(--primary)]/50 transition"
+                    class="inline-flex items-center justify-center text-neutral-500 dark:text-neutral-400 hover:text-[var(--primary)] transition py-0.5"
                 >
-                    <Icon name={item.icon} class="text-[0.95rem]"></Icon>
+                    <Icon name={item.icon} class="text-[1.05rem]"></Icon>
                 </a>
             ))}
         </div>

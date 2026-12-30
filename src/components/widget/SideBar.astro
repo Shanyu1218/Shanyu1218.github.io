@@ -1,7 +1,6 @@
 ---
 import type { MarkdownHeading } from "astro";
 import Categories from "./Categories.astro";
-import MusicCorner from "./MusicCorner.astro";
 import Profile from "./Profile.astro";
 
 interface Props {
@@ -12,13 +11,10 @@ interface Props {
 const className = Astro.props.class;
 ---
 <aside id="sidebar" class:list={[className, "w-full"]}>
-    <div id="sidebar-sticky" class="lg:sticky lg:top-20 flex flex-col gap-5">
+    <div id="sidebar-sticky" class="lg:sticky lg:top-20 flex flex-col gap-6">
         <Profile />
         <div class="border-t border-[var(--line-divider)] pt-5">
             <Categories />
-        </div>
-        <div class="border-t border-[var(--line-divider)] pt-5">
-            <MusicCorner />
         </div>
     </div>
 </aside>

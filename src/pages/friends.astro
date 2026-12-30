@@ -23,24 +23,21 @@ const copyTemplate = `站点名称：${siteCardInfo.name}
 >
 	<div class="flex flex-col w-full gap-5 mb-5">
 		<!-- Header + Friend Blogs -->
-		<section class="card-base border-t-2 border-t-[var(--primary)] z-10 px-6 md:px-9 py-7 relative w-full onload-animation">
-			<div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] mb-1.5">
-				BLOGROLL &amp; LINKS · 友邻与同行者
-			</div>
+		<section class="card-base z-10 px-6 md:px-9 py-7 relative w-full onload-animation">
 			<h1 class="font-serif-editorial text-2xl md:text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
 				友链
 			</h1>
-			<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">
-				海内存知己，天涯若比邻。这里安放着相识的博主、同学与我所在的社团角落，也欢迎志同道合的朋友在文末留言交换友链。
+			<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-7">
+				海内存知己，天涯若比邻。这里收录了相识的博主、同学与我所在的社团，也欢迎在文末留言交换友链。
 			</p>
 
 			<!-- Personal Friend Blogs -->
 			<div class="flex items-baseline justify-between gap-2 pb-2.5 mb-4 border-b border-[var(--line-divider)]">
-				<span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--primary)] font-semibold">
-					FRIENDS · 友邻博客
-				</span>
+				<h2 class="font-serif-editorial text-base font-bold text-neutral-900 dark:text-neutral-100">
+					友邻博客
+				</h2>
 				<span class="text-xs font-mono text-neutral-400 dark:text-neutral-500">
-					{friendBlogLinks.length} 处停泊
+					{friendBlogLinks.length}
 				</span>
 			</div>
 
@@ -109,11 +106,11 @@ const copyTemplate = `站点名称：${siteCardInfo.name}
 
 			<!-- Clubs & Affiliations -->
 			<div class="flex items-baseline justify-between gap-2 pb-2.5 mb-4 border-b border-[var(--line-divider)]">
-				<span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--primary)] font-semibold">
-					AFFILIATIONS · 社团与组织
-				</span>
+				<h2 class="font-serif-editorial text-base font-bold text-neutral-900 dark:text-neutral-100">
+					社团与组织
+				</h2>
 				<span class="text-xs font-mono text-neutral-400 dark:text-neutral-500">
-					{clubLinks.length} 个角落
+					{clubLinks.length}
 				</span>
 			</div>
 
@@ -172,21 +169,16 @@ const copyTemplate = `站点名称：${siteCardInfo.name}
 		<!-- Site Info for Link Exchange -->
 		<section class="card-base z-10 px-6 md:px-9 py-6 relative w-full onload-animation">
 			<div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-4 border-b border-[var(--line-divider)]">
-				<div>
-					<div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] font-semibold">
-						EXCHANGE · 本站信息
-					</div>
-					<h2 class="font-serif-editorial text-lg font-bold text-neutral-900 dark:text-neutral-100 mt-0.5">
-						友链交换格式
-					</h2>
-				</div>
+				<h2 class="font-serif-editorial text-base font-bold text-neutral-900 dark:text-neutral-100">
+					本站信息
+				</h2>
 				<button
 					type="button"
 					id="copy-site-info-btn"
 					data-copy-text={copyTemplate}
-					class="px-3 py-1 rounded text-xs font-medium border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 dark:text-neutral-300 hover:border-[var(--primary)] hover:text-[var(--primary)] transition"
+					class="text-xs text-neutral-500 dark:text-neutral-400 hover:text-[var(--primary)] transition"
 				>
-					一键复制本站信息
+					复制信息
 				</button>
 			</div>
 
@@ -213,9 +205,8 @@ const copyTemplate = `站点名称：${siteCardInfo.name}
 		<!-- Apply / Comments -->
 		<Comments
 			class="mb-0"
-			eyebrow="APPLY · 申请友链"
 			title="交换友链"
-			subtitle="在下方留下你的站点名称、地址、一句话简介与头像链接即可"
+			subtitle="在下方留下你的站点名称、地址、简介与头像链接即可"
 		/>
 	</div>
 </MainGridLayout>

@@ -1,5 +1,27 @@
 {
-  "friends": [],
+  "friends": [
+    {
+      "name": "jessica998244343",
+      "tag": "友邻",
+      "url": "https://jessica998244343.github.io/blog/",
+      "logo": "https://github.com/jessica998244343.png",
+      "description": "星垂平野阔，月涌大江流。"
+    },
+    {
+      "name": "dzhes's Blog",
+      "tag": "友邻",
+      "url": "https://blog.dzhes.app/",
+      "logo": "https://blog.dzhes.app/avatar.jpg",
+      "description": "如果错过了太阳时你流泪了，那么你也要错过群星了。"
+    },
+    {
+      "name": "Jerry1031's Blog",
+      "tag": "友邻",
+      "url": "https://jerry-1031.github.io/",
+      "logo": "https://jerry-1031.github.io/images/avatar.png",
+      "description": "明月有情还顾我，清风无意不留人。"
+    }
+  ],
   "clubs": [
     {
       "name": "GeekPie_ Association",

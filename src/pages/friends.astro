@@ -1,0 +1,248 @@
+---
+import Comments from "@components/misc/Comments.astro";
+import { clubLinks, friendBlogLinks } from "@/data/friends";
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const siteCardInfo = {
+	name: "Shanyu1218 · 云梦泽",
+	url: "https://shanyu1218.github.io/",
+	avatar: "https://shanyu1218.github.io/images/avatar.jpg",
+	description: "Per aspera ad astra · 循此苦旅，以达星辰",
+};
+
+const copyTemplate = `站点名称：${siteCardInfo.name}
+站点地址：${siteCardInfo.url}
+站点简介：${siteCardInfo.description}
+头像地址：${siteCardInfo.avatar}`;
+---
+
+<MainGridLayout
+	title="友链"
+	description="云梦泽的友邻博客、同行者与所在社团角落，欢迎交换友链。"
+>
+	<div class="flex flex-col w-full gap-5 mb-5">
+		<!-- Header + Friend Blogs -->
+		<section class="card-base border-t-2 border-t-[var(--primary)] z-10 px-6 md:px-9 py-7 relative w-full onload-animation">
+			<div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] mb-1.5">
+				BLOGROLL &amp; LINKS · 友邻与同行者
+			</div>
+			<h1 class="font-serif-editorial text-2xl md:text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
+				友链
+			</h1>
+			<p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6">
+				海内存知己，天涯若比邻。这里安放着相识的博主、同学与我所在的社团角落，也欢迎志同道合的朋友在文末留言交换友链。
+			</p>
+
+			<!-- Personal Friend Blogs -->
+			<div class="flex items-baseline justify-between gap-2 pb-2.5 mb-4 border-b border-[var(--line-divider)]">
+				<span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--primary)] font-semibold">
+					FRIENDS · 友邻博客
+				</span>
+				<span class="text-xs font-mono text-neutral-400 dark:text-neutral-500">
+					{friendBlogLinks.length} 处停泊
+				</span>
+			</div>
+
+			{friendBlogLinks.length > 0 ? (
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+					{friendBlogLinks.map((item) => (
+						<a
+							href={item.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="group rounded p-4 bg-[var(--page-bg)]/70 hover:bg-white dark:hover:bg-[#21282b] border border-[var(--line-divider)] hover:border-[var(--primary)]/50 transition flex flex-col justify-between gap-3"
+						>
+							<div class="flex items-center justify-between gap-3">
+								<div class="flex items-center gap-3 min-w-0">
+									<div
+										class:list={[
+											"h-11 w-11 rounded overflow-hidden flex items-center justify-center shrink-0 border border-[var(--line-divider)]",
+											item.logoBg || "bg-white",
+										]}
+									>
+										<img
+											src={item.logo}
+											alt={`${item.name} 头像`}
+											loading="lazy"
+											class="w-full h-full object-cover"
+										/>
+									</div>
+									<div class="min-w-0">
+										<div class="font-serif-editorial text-base font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[var(--primary)] transition truncate">
+											{item.name}
+										</div>
+										<div class="text-xs font-mono text-neutral-400 dark:text-neutral-500 truncate">
+											{item.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+										</div>
+									</div>
+								</div>
+								<div class="flex items-center gap-1.5 shrink-0">
+									{item.tag && (
+										<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--btn-regular-bg)] text-[var(--btn-content)]">
+											{item.tag}
+										</span>
+									)}
+									<Icon
+										name="material-symbols:open-in-new-rounded"
+										class="text-sm text-neutral-400 group-hover:text-[var(--primary)] transition"
+									/>
+								</div>
+							</div>
+
+							<p class="text-xs md:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
+								{item.description}
+							</p>
+						</a>
+					))}
+				</div>
+			) : (
+				<div class="rounded border border-dashed border-[var(--line-color)] bg-[var(--page-bg)]/60 px-5 py-7 mb-8 text-center">
+					<p class="font-serif-editorial text-sm text-neutral-600 dark:text-neutral-300">
+						友邻席位正在陆续整理中
+					</p>
+					<p class="text-xs text-neutral-400 dark:text-neutral-500 mt-1">
+						欢迎在下方留下你的博客信息，成为云梦泽最早的邻居。
+					</p>
+				</div>
+			)}
+
+			<!-- Clubs & Affiliations -->
+			<div class="flex items-baseline justify-between gap-2 pb-2.5 mb-4 border-b border-[var(--line-divider)]">
+				<span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--primary)] font-semibold">
+					AFFILIATIONS · 社团与组织
+				</span>
+				<span class="text-xs font-mono text-neutral-400 dark:text-neutral-500">
+					{clubLinks.length} 个角落
+				</span>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+				{clubLinks.map((item) => (
+					<a
+						href={item.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="group rounded p-4 bg-[var(--page-bg)]/70 hover:bg-white dark:hover:bg-[#21282b] border border-[var(--line-divider)] hover:border-[var(--primary)]/50 transition flex flex-col justify-between gap-3"
+					>
+						<div class="flex items-center justify-between gap-3">
+							<div
+								class:list={[
+									"h-11 rounded overflow-hidden flex items-center justify-center shrink-0 border border-[var(--line-divider)]",
+									item.logoWide ? "w-24" : "w-11",
+									item.logoBg || "bg-white p-1.5",
+								]}
+							>
+								<img
+									src={item.logo}
+									alt={`${item.name} Logo`}
+									loading="lazy"
+									class="w-full h-full object-contain"
+								/>
+							</div>
+							<div class="flex items-center gap-1.5 shrink-0">
+								{item.tag && (
+									<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--btn-regular-bg)] text-[var(--btn-content)]">
+										{item.tag}
+									</span>
+								)}
+								<Icon
+									name="material-symbols:open-in-new-rounded"
+									class="text-sm text-neutral-400 group-hover:text-[var(--primary)] transition"
+								/>
+							</div>
+						</div>
+
+						<div>
+							<div class="font-serif-editorial text-base font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[var(--primary)] transition">
+								{item.name}
+							</div>
+							<div class="text-xs font-mono text-neutral-400 dark:text-neutral-500 mt-0.5 mb-2">
+								{item.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+							</div>
+							<p class="text-xs md:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+								{item.description}
+							</p>
+						</div>
+					</a>
+				))}
+			</div>
+		</section>
+
+		<!-- Site Info for Link Exchange -->
+		<section class="card-base z-10 px-6 md:px-9 py-6 relative w-full onload-animation">
+			<div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-4 border-b border-[var(--line-divider)]">
+				<div>
+					<div class="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--primary)] font-semibold">
+						EXCHANGE · 本站信息
+					</div>
+					<h2 class="font-serif-editorial text-lg font-bold text-neutral-900 dark:text-neutral-100 mt-0.5">
+						友链交换格式
+					</h2>
+				</div>
+				<button
+					type="button"
+					id="copy-site-info-btn"
+					data-copy-text={copyTemplate}
+					class="px-3 py-1 rounded text-xs font-medium border border-[var(--line-divider)] bg-[var(--page-bg)] text-neutral-600 dark:text-neutral-300 hover:border-[var(--primary)] hover:text-[var(--primary)] transition"
+				>
+					一键复制本站信息
+				</button>
+			</div>
+
+			<dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs md:text-sm">
+				<div>
+					<dt class="text-neutral-400 dark:text-neutral-500 text-xs">站点名称</dt>
+					<dd class="font-medium text-neutral-800 dark:text-neutral-200 mt-0.5">{siteCardInfo.name}</dd>
+				</div>
+				<div>
+					<dt class="text-neutral-400 dark:text-neutral-500 text-xs">站点地址</dt>
+					<dd class="font-mono text-xs text-[var(--primary)] mt-0.5 break-all">{siteCardInfo.url}</dd>
+				</div>
+				<div>
+					<dt class="text-neutral-400 dark:text-neutral-500 text-xs">站点简介</dt>
+					<dd class="text-neutral-700 dark:text-neutral-300 mt-0.5">{siteCardInfo.description}</dd>
+				</div>
+				<div>
+					<dt class="text-neutral-400 dark:text-neutral-500 text-xs">头像地址</dt>
+					<dd class="font-mono text-xs text-neutral-600 dark:text-neutral-400 mt-0.5 break-all">{siteCardInfo.avatar}</dd>
+				</div>
+			</dl>
+		</section>
+
+		<!-- Apply / Comments -->
+		<Comments
+			class="mb-0"
+			eyebrow="APPLY · 申请友链"
+			title="交换友链"
+			subtitle="在下方留下你的站点名称、地址、一句话简介与头像链接即可"
+		/>
+	</div>
+</MainGridLayout>
+
+<script>
+function bindCopySiteInfo() {
+	const btn = document.getElementById("copy-site-info-btn") as HTMLButtonElement | null;
+	if (!btn || btn.dataset.bound === "true") return;
+	btn.dataset.bound = "true";
+	btn.addEventListener("click", async () => {
+		const text = btn.dataset.copyText || "";
+		await navigator.clipboard.writeText(text);
+		const prev = btn.textContent;
+		btn.textContent = "已复制 ✓";
+		setTimeout(() => {
+			btn.textContent = prev;
+		}, 1200);
+	});
+}
+
+bindCopySiteInfo();
+document.addEventListener("astro:page-load", bindCopySiteInfo);
+if (window.swup?.hooks) {
+	window.swup.hooks.on("page:view", bindCopySiteInfo);
+} else {
+	document.addEventListener("swup:enable", () => {
+		window.swup?.hooks?.on("page:view", bindCopySiteInfo);
+	});
+}
+</script>

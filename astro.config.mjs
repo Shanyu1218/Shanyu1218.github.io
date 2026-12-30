@@ -117,7 +117,8 @@ export default defineConfig({
 		}),
         svelte(),
 		sitemap({
-			filter: (page) => !page.endsWith("/preview/"),
+			filter: (page) =>
+				!page.endsWith("/preview/") && !page.endsWith("/thoughts/"),
 		}),
 	],
 	markdown: {

@@ -59,10 +59,13 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.About,
 		LinkPreset.Archive,
 		{ name: "近况", url: "/now/" },
-		{ name: "涟漪", url: "/thoughts/" },
 		{
 			name: "回响",
 			url: "/culture/",
+		},
+		{
+			name: "友链",
+			url: "/friends/",
 		},
 		{
 			name: "留言板",

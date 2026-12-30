@@ -311,6 +311,35 @@ content:
         options:
           format: markdown
 
+  - name: friends
+    label: 友链与社团
+    type: file
+    path: src/data/friends.json
+    format: json
+    fields:
+      - name: friends
+        label: 友邻博客
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 站点 / 博主名称, type: string, required: true }
+          - { name: url, label: 站点链接, type: string, required: true }
+          - { name: logo, label: 头像链接或本地路径, type: string, required: true }
+          - { name: tag, label: 标签（可选，如 同学 / 独立博客）, type: string }
+          - { name: description, label: 一句话简介, type: text, required: true }
+      - name: clubs
+        label: 社团与组织
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 组织名称, type: string, required: true }
+          - { name: url, label: 官网链接, type: string, required: true }
+          - { name: logo, label: Logo 路径, type: string, required: true }
+          - { name: tag, label: 标签, type: string }
+          - { name: logoBg, label: Logo 背景样式（可选）, type: string }
+          - { name: logoWide, label: 宽版 Logo, type: boolean, default: false }
+          - { name: description, label: 简介, type: text, required: true }
+
   - name: about
     label: 关于我页面
     type: file

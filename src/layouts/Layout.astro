@@ -109,8 +109,11 @@ const bannerOffset =
 			/>
 		))}
 
-		<!-- Apply stored light/dark journal theme synchronously before first paint -->
+		<!-- Apply stored light/dark mode and frontend design style ('starfield' | 'journal') synchronously before first paint -->
 		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue}}>
+			const storedStyle = localStorage.getItem('site-style') || 'starfield';
+			document.documentElement.setAttribute('data-style', storedStyle === 'journal' ? 'journal' : 'starfield');
+
 			const storedTheme = localStorage.getItem('theme') || DEFAULT_THEME;
 			let useDark = false;
 			if (storedTheme === DARK_MODE) {
@@ -142,6 +145,61 @@ const bannerOffset =
 	<body class=" min-h-screen transition relative z-0 " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
 		  data-overlayscrollbars-initialize
 	>
+		<!-- Starfield NASA-Punk CAD orbital geometry & diagonal VHS/Constellation corner ribbon -->
+		<div id="starfield-vhs-backdrop" aria-hidden="true">
+			<svg class="sf-cad-svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<!-- Left margin: large Starfield throttle / orbital arc + degree graduation ticks + signal pointer -->
+				<circle cx="-30" cy="360" r="250" stroke="currentColor" stroke-width="1.35" opacity="0.85" />
+				<circle cx="-30" cy="360" r="274" stroke="currentColor" stroke-width="5" stroke-dasharray="1.6 12" opacity="0.72" />
+				<circle cx="-30" cy="360" r="294" stroke="currentColor" stroke-width="0.9" stroke-dasharray="8 6 2 6" opacity="0.58" />
+				<line x1="195" y1="360" x2="255" y2="360" stroke="currentColor" stroke-width="1.25" opacity="0.8" />
+				<polygon points="226,348 232,357 220,357" fill="#c82834" opacity="0.82" />
+				<polygon points="226,372 232,363 220,363" fill="currentColor" opacity="0.7" />
+
+				<!-- Left CAD stepped telemetry conduit & bracket -->
+				<path d="M 52 92 H 72 Q 82 92 82 102 V 178 L 106 202 V 252" stroke="currentColor" stroke-width="1.25" opacity="0.72" />
+				<path d="M 48 272 H 64 V 332 H 48" stroke="currentColor" stroke-width="1.35" opacity="0.72" />
+
+				<!-- Top technical dashed framing rail -->
+				<path d="M 280 74 H 450 M 472 74 H 510 M 528 74 H 548 M 566 74 H 790 Q 814 74 814 98 V 164" stroke="currentColor" stroke-width="1.2" opacity="0.62" />
+
+				<!-- Right margin: upper stepped RCS conduit & radar tick ring -->
+				<path d="M 1468 40 V 186 L 1438 216 Q 1430 224 1436 234 L 1456 268" stroke="currentColor" stroke-width="1.3" opacity="0.75" />
+				<circle cx="1496" cy="276" r="46" stroke="currentColor" stroke-width="3.5" stroke-dasharray="1.5 11" opacity="0.75" />
+				<circle cx="1496" cy="276" r="24" stroke="currentColor" stroke-width="1" opacity="0.55" />
+				<line x1="1496" y1="330" x2="1496" y2="418" stroke="currentColor" stroke-width="1.25" opacity="0.72" />
+				<rect x="1480" y="418" width="32" height="58" rx="16" stroke="currentColor" stroke-width="1.25" opacity="0.72" />
+				<line x1="1496" y1="476" x2="1496" y2="516" stroke="currentColor" stroke-width="1.25" opacity="0.72" />
+
+				<!-- Bottom-right large Starfield power-distribution dial & outer graduation ticks -->
+				<circle cx="1450" cy="760" r="176" stroke="currentColor" stroke-width="1.35" opacity="0.82" />
+				<circle cx="1450" cy="760" r="198" stroke="currentColor" stroke-width="6" stroke-dasharray="1.6 13" opacity="0.76" />
+				<circle cx="1450" cy="760" r="132" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 8" opacity="0.55" />
+				<line x1="1248" y1="760" x2="1288" y2="760" stroke="currentColor" stroke-width="1.2" opacity="0.75" />
+				<polygon points="1450,554 1444,543 1456,543" fill="#c82834" opacity="0.85" />
+
+				<!-- Concentric crosshairs along bottom-left telemetry grid -->
+				<circle cx="150" cy="690" r="96" stroke="currentColor" stroke-width="1.15" opacity="0.65" />
+				<circle cx="150" cy="690" r="52" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 6" opacity="0.58" />
+				<line x1="38" y1="690" x2="262" y2="690" stroke="currentColor" stroke-width="0.85" opacity="0.52" />
+				<line x1="150" y1="578" x2="150" y2="802" stroke="currentColor" stroke-width="0.85" opacity="0.52" />
+
+				<!-- Diagonal 4-band Constellation / VHS ribbon in far bottom-left & top-right corners -->
+				<g opacity="0.88">
+					<polygon points="-70,980 270,640 286,640 -54,980" fill="#1d3f72" />
+					<polygon points="-54,980 286,640 302,640 -38,980" fill="#d9a438" />
+					<polygon points="-38,980 302,640 318,640 -22,980" fill="#e06426" />
+					<polygon points="-22,980 318,640 334,640 -6,980" fill="#c82834" />
+				</g>
+				<g opacity="0.88">
+					<polygon points="1340,210 1620,-70 1620,-54 1356,210" fill="#1d3f72" />
+					<polygon points="1356,210 1620,-54 1620,-38 1372,210" fill="#d9a438" />
+					<polygon points="1372,210 1620,-38 1620,-22 1388,210" fill="#e06426" />
+					<polygon points="1388,210 1620,-22 1620,-6 1404,210" fill="#c82834" />
+				</g>
+			</svg>
+			<div class="vhs-scanlines"></div>
+		</div>
 		<div id="reading-progress" aria-hidden="true"></div>
 		<span id="vercount_value_site_pv" class="hidden" aria-hidden="true"></span>
 		<span id="vercount_value_site_uv" class="hidden" aria-hidden="true"></span>
@@ -189,12 +247,55 @@ const bannerOffset =
 		position: fixed;
 		top: 0;
 		left: 0;
-		height: 2px;
+		height: 3px;
 		width: 0%;
 		z-index: 100;
 		pointer-events: none;
-		background: var(--primary);
+		background: linear-gradient(90deg, #1d3f72 0%, #c82834 38%, #e06426 70%, #d9a438 100%);
 		transition: width 80ms linear;
+	}
+	:root[data-style="journal"] #reading-progress {
+		height: 2px;
+		background: var(--primary);
+	}
+	#starfield-vhs-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		overflow: hidden;
+		color: rgba(29, 63, 114, 0.34);
+	}
+	:root.dark #starfield-vhs-backdrop {
+		color: rgba(154, 184, 224, 0.25);
+	}
+	:root[data-style="journal"] #starfield-vhs-backdrop {
+		display: none;
+	}
+	#starfield-vhs-backdrop .sf-cad-svg {
+		width: 100%;
+		height: 100%;
+		display: block;
+	}
+	#starfield-vhs-backdrop .vhs-scanlines {
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(
+			180deg,
+			transparent 0px,
+			transparent 2px,
+			rgba(20, 22, 26, 0.018) 2px,
+			rgba(20, 22, 26, 0.018) 3px
+		);
+	}
+	:root.dark #starfield-vhs-backdrop .vhs-scanlines {
+		background: repeating-linear-gradient(
+			180deg,
+			transparent 0px,
+			transparent 2px,
+			rgba(255, 255, 255, 0.016) 2px,
+			rgba(255, 255, 255, 0.016) 3px
+		);
 	}
 }
 </style>

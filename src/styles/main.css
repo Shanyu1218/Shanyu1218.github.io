@@ -2,10 +2,96 @@
 
 @layer components {
     .card-base {
-        @apply rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)] border border-[var(--line-divider)] transition;
+        @apply relative rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)] border border-[var(--line-divider)] transition;
+        box-shadow: 0 1px 0 rgba(24, 30, 38, 0.04);
+    }
+    .card-base::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        border-top: 1.5px solid var(--cad-tick);
+        border-left: 1.5px solid var(--cad-tick);
+        pointer-events: none;
+        z-index: 20;
+    }
+    .card-base::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 7px;
+        height: 7px;
+        border-bottom: 1.5px solid var(--cad-tick);
+        border-right: 1.5px solid var(--cad-tick);
+        pointer-events: none;
+        z-index: 20;
+    }
+    :root[data-style="journal"] .card-base {
+        box-shadow: none;
+    }
+    :root[data-style="journal"] .card-base::before,
+    :root[data-style="journal"] .card-base::after {
+        display: none;
     }
     .font-serif-editorial {
+        font-family: "Roboto", "JetBrains Mono Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+        letter-spacing: -0.01em;
+    }
+    :root[data-style="journal"] .font-serif-editorial {
         font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+        letter-spacing: normal;
+    }
+    :root[data-style="journal"] .sf-only {
+        display: none !important;
+    }
+    :root:not([data-style="journal"]) .journal-only {
+        display: none !important;
+    }
+    .font-serif-literary {
+        font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+    }
+    .constellation-bar-h {
+        background: linear-gradient(
+            90deg,
+            var(--sf-navy) 0%,
+            var(--sf-navy) 25%,
+            var(--sf-red) 25%,
+            var(--sf-red) 50%,
+            var(--sf-orange) 50%,
+            var(--sf-orange) 75%,
+            var(--sf-gold) 75%,
+            var(--sf-gold) 100%
+        );
+    }
+    .constellation-bar-v {
+        background: linear-gradient(
+            90deg,
+            var(--sf-navy) 0%,
+            var(--sf-navy) 25%,
+            var(--sf-red) 25%,
+            var(--sf-red) 50%,
+            var(--sf-orange) 50%,
+            var(--sf-orange) 75%,
+            var(--sf-gold) 75%,
+            var(--sf-gold) 100%
+        );
+    }
+    .vhs-bands-h {
+        height: 16px;
+        background: linear-gradient(
+            180deg,
+            var(--sf-gold) 0%,
+            var(--sf-gold) 25%,
+            var(--sf-orange) 25%,
+            var(--sf-orange) 50%,
+            var(--sf-red) 50%,
+            var(--sf-red) 75%,
+            var(--sf-plum) 75%,
+            var(--sf-plum) 100%
+        );
     }
     h1, h2, h3, h4, h5, h6, p, a, span, li, ul, ol, blockquote, code, pre, table, th, td, strong {
         @apply transition;

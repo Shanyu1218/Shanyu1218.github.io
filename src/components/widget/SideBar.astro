@@ -11,10 +11,23 @@ interface Props {
 const className = Astro.props.class;
 ---
 <aside id="sidebar" class:list={[className, "w-full"]}>
-    <div id="sidebar-sticky" class="lg:sticky lg:top-20 flex flex-col gap-6">
+    <div id="sidebar-sticky" class="lg:sticky lg:top-20 flex flex-col gap-4">
         <Profile />
-        <div class="border-t border-[var(--line-divider)] pt-5">
+        <div class="sidebar-categories-box card-base px-4 py-3.5">
             <Categories />
         </div>
     </div>
 </aside>
+
+<style is:global>
+:root[data-style="journal"] .sidebar-categories-box {
+    background: transparent;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0;
+    padding-inline: 0;
+    padding-top: 1.25rem;
+    margin-top: 0.5rem;
+}
+</style>

@@ -21,8 +21,9 @@
     }
 
     h1, h2, h3, h4, h5, h6 {
-        font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
-        color: #162022;
+        font-family: "Roboto", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+        letter-spacing: -0.01em;
+        color: #16191d;
         .anchor {
             @apply transition -m-0.5 ml-[0.2ch] p-0.5 select-none opacity-0 no-underline !important;
 
@@ -39,11 +40,13 @@
     }
 
     h2 {
-        font-size: 1.45rem;
+        font-size: 1.42rem;
         line-height: 1.4;
         margin-top: 2.25em;
         margin-bottom: 0.85em;
         padding-bottom: 0.42em;
+        padding-left: 0.65rem;
+        border-left: 3px solid var(--sf-red);
         border-bottom: 1px solid var(--line-divider);
     }
 
@@ -64,17 +67,14 @@
 
     hr {
         border: none;
-        margin: 2.4em 0;
-        text-align: center;
-        overflow: visible;
-        height: auto;
-        &:before {
-            content: "*   *   *";
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 0.95rem;
-            letter-spacing: 0.35em;
-            color: rgba(22, 36, 40, 0.36);
-        }
+        margin: 2.2em 0;
+        height: 4px;
+        background: repeating-linear-gradient(
+            90deg,
+            var(--line-color) 0 12px,
+            transparent 12px 20px
+        );
+        opacity: 0.7;
     }
 
     a:not(.no-styling) {
@@ -200,8 +200,8 @@
     }
 
     thead {
-        background: #f5f4ef;
-        border-bottom: 1px solid rgba(22, 36, 40, 0.16);
+        background: #ebe5d8;
+        border-bottom: 1px solid rgba(24, 30, 38, 0.18);
     }
 
     th {
@@ -235,11 +235,10 @@
     }
 
     blockquote {
-        @apply not-italic relative my-5 py-2.5 pl-4 pr-3 rounded-r;
-        border-left: 2px solid oklch(0.45 0.085 var(--hue) / 0.55);
-        background: rgba(248, 247, 243, 0.88);
-        color: #3b4447;
-        font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+        @apply not-italic relative my-5 py-2.5 pl-4 pr-3;
+        border-left: 3px solid var(--sf-navy);
+        background: rgba(234, 229, 217, 0.65);
+        color: #2f353d;
         font-weight: inherit;
 
         &:before {
@@ -317,8 +316,53 @@
     }
 
     blockquote {
+        border-left-color: var(--sf-gold);
+        background: rgba(255, 255, 255, 0.035);
+        color: #c8cdd4;
+    }
+}
+
+:root[data-style="journal"] .custom-md {
+    h1, h2, h3, h4, h5, h6 {
+        font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+        letter-spacing: normal;
+    }
+    h2 {
+        padding-left: 0;
+        border-left: none;
+    }
+    hr {
+        height: auto;
+        background: none;
+        text-align: center;
+        opacity: 1;
+    }
+    hr:before {
+        content: "*   *   *";
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 0.95rem;
+        letter-spacing: 0.35em;
+        color: rgba(22, 36, 40, 0.36);
+    }
+    thead {
+        background: #f5f4ef;
+    }
+    blockquote {
+        border-left: 2px solid oklch(0.45 0.085 var(--hue) / 0.55);
+        background: rgba(248, 247, 243, 0.88);
+        font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Times New Roman", serif;
+    }
+}
+
+:root.dark[data-style="journal"] .custom-md {
+    hr:before {
+        color: rgba(232, 230, 223, 0.34);
+    }
+    thead {
+        background: #202629;
+    }
+    blockquote {
         border-left-color: oklch(0.73 0.075 var(--hue) / 0.55);
         background: rgba(255, 255, 255, 0.03);
-        color: #c6ccce;
     }
 }

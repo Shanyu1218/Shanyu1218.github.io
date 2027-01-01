@@ -9,8 +9,15 @@ rainbow-light = linear-gradient(to right, oklch(0.80 0.10 0), oklch(0.80 0.10 30
 rainbow-dark = linear-gradient(to right, oklch(0.70 0.10 0), oklch(0.70 0.10 30), oklch(0.70 0.10 60), oklch(0.70 0.10 90), oklch(0.70 0.10 120), oklch(0.70 0.10 150), oklch(0.70 0.10 180), oklch(0.70 0.10 210), oklch(0.70 0.10 240), oklch(0.70 0.10 270), oklch(0.70 0.10 300), oklch(0.70 0.10 330), oklch(0.70 0.10 360))
 
 :root
-  --radius-large 0.25rem
-  --content-delay 120ms
+  --radius-large 0.125rem
+  --content-delay 100ms
+  --sf-navy #1d3f72
+  --sf-red #c82834
+  --sf-orange #e06426
+  --sf-gold #d9a438
+  --sf-plum #5c1c3c
+  --constellation-stripe linear-gradient(90deg, #1d3f72 0% 25%, #c82834 25% 50%, #e06426 50% 75%, #d9a438 75% 100%)
+  --vhs-stripe linear-gradient(180deg, #d9a438 0% 25%, #e06426 25% 50%, #c82834 50% 75%, #5c1c3c 75% 100%)
 
 /* An util to define variables that vary with light and dark mode */
 define(vars)
@@ -23,49 +30,53 @@ define(vars)
         {key}: value[1]
 
 define({
-  --primary: oklch(0.45 0.085 var(--hue)) oklch(0.73 0.075 var(--hue))
-  --page-bg: #f8f7f3 #131617
-  --card-bg: #ffffff #1a1f21
+  --primary: #1d3f72 #7ea9e3
+  --accent-signal: #c82834 #e54d58
+  --page-bg: #eae5d9 #111317
+  --card-bg: #f7f4ec #181b21
+  --tape-surface: #1b1d21 #0c0e12
+  --tape-text: #f3efe4 #ebe6d8
 
-  --btn-content: oklch(0.40 0.075 var(--hue)) oklch(0.78 0.065 var(--hue))
+  --btn-content: #1d3f72 #9ec0ee
 
-  --btn-regular-bg: oklch(0.955 0.014 var(--hue)) #22292c
-  --btn-regular-bg-hover: oklch(0.915 0.025 var(--hue)) #2a3337
-  --btn-regular-bg-active: oklch(0.875 0.035 var(--hue)) #323d42
+  --btn-regular-bg: #e3ddd0 #222730
+  --btn-regular-bg-hover: #d8d1c2 #2b313c
+  --btn-regular-bg-active: #ccc4b3 #343c49
 
-  --btn-plain-bg-hover: oklch(0.955 0.014 var(--hue)) white(0.06)
-  --btn-plain-bg-active: oklch(0.925 0.02 var(--hue)) white(0.10)
+  --btn-plain-bg-hover: rgba(29, 63, 114, 0.07) white(0.06)
+  --btn-plain-bg-active: rgba(29, 63, 114, 0.12) white(0.10)
 
-  --btn-card-bg-hover: #f3f5f5 #21282b
-  --btn-card-bg-active: #e9efef #283135
+  --btn-card-bg-hover: #efeae0 #1f242c
+  --btn-card-bg-active: #e5dfd2 #262c36
 
   --enter-btn-bg: var(--btn-regular-bg)
   --enter-btn-bg-hover: var(--btn-regular-bg-hover)
   --enter-btn-bg-active: var(--btn-regular-bg-active)
 
-  --deep-text: oklch(0.25 0.02 var(--hue)) oklch(0.88 0.015 var(--hue))
+  --deep-text: #16191d #ece9e0
 
-  --title-active: oklch(0.6 0.1 var(--hue)) oklch(0.78 0.08 var(--hue))
+  --title-active: #c82834 #e54d58
 
-  --line-divider: rgba(22, 36, 40, 0.10) rgba(232, 230, 223, 0.10)
+  --line-divider: rgba(24, 30, 38, 0.15) rgba(235, 230, 216, 0.13)
 
-  --line-color: rgba(22, 36, 40, 0.14) rgba(232, 230, 223, 0.14)
-  --meta-divider: rgba(22, 36, 40, 0.25) rgba(232, 230, 223, 0.25)
+  --line-color: rgba(24, 30, 38, 0.24) rgba(235, 230, 216, 0.22)
+  --meta-divider: rgba(24, 30, 38, 0.30) rgba(235, 230, 216, 0.28)
+  --cad-tick: rgba(29, 63, 114, 0.38) rgba(126, 169, 227, 0.38)
 
-  --inline-code-bg: #f2f1ec #232a2d
-  --inline-code-color: oklch(0.36 0.065 var(--hue)) oklch(0.79 0.065 var(--hue))
-  --selection-bg: oklch(0.90 0.05 var(--hue)) oklch(0.34 0.055 var(--hue))
-  --codeblock-selection: oklch(0.89 0.045 var(--hue)) oklch(0.34 0.055 var(--hue))
-  --codeblock-bg: #f4f3ee #14191b
-  --codeblock-topbar-bg: #ebe9e1 #1d2427
+  --inline-code-bg: #ece7db #232831
+  --inline-code-color: #1d3f72 #9ec0ee
+  --selection-bg: rgba(217, 164, 56, 0.32) rgba(29, 63, 114, 0.55)
+  --codeblock-selection: rgba(217, 164, 56, 0.28) rgba(126, 169, 227, 0.25)
+  --codeblock-bg: #efeae0 #13161b
+  --codeblock-topbar-bg: #e4ded1 #1b2027
 
-  --license-block-bg: #f6f5f0 #151a1c
+  --license-block-bg: #efeae0 #14181e
 
-  --link-underline: oklch(0.93 0.04 var(--hue)) oklch(0.38 0.06 var(--hue))
-  --link-hover: oklch(0.95 0.025 var(--hue)) oklch(0.36 0.055 var(--hue))
-  --link-active: oklch(0.90 0.05 var(--hue)) oklch(0.32 0.05 var(--hue))
+  --link-underline: rgba(29, 63, 114, 0.35) rgba(126, 169, 227, 0.40)
+  --link-hover: rgba(200, 40, 52, 0.45) rgba(229, 77, 88, 0.50)
+  --link-active: rgba(200, 40, 52, 0.65) rgba(229, 77, 88, 0.70)
 
-  --float-panel-bg: #ffffff #1d2326
+  --float-panel-bg: #f7f4ec #1b1f26
 
   --scrollbar-bg-light: black(0.4)
   --scrollbar-bg-hover-light: black(0.5)
@@ -96,3 +107,65 @@ define({
   --toc-width: calc((100vw - var(--page-width)) / 2 - 1rem)
   --toc-item-active: oklch(0.70 0.13 var(--hue)) oklch(0.35 0.07 var(--hue))
 })
+
+/* Dual Frontend Design Style Override: "journal" (云梦青 · 素雅刊物风) */
+:root[data-style="journal"]
+  --radius-large: 0.25rem
+  --primary: oklch(0.45 0.085 var(--hue))
+  --accent-signal: oklch(0.45 0.085 var(--hue))
+  --page-bg: #f8f7f3
+  --card-bg: #ffffff
+  --btn-content: oklch(0.40 0.075 var(--hue))
+  --btn-regular-bg: oklch(0.955 0.014 var(--hue))
+  --btn-regular-bg-hover: oklch(0.915 0.025 var(--hue))
+  --btn-regular-bg-active: oklch(0.875 0.035 var(--hue))
+  --btn-plain-bg-hover: oklch(0.955 0.014 var(--hue))
+  --btn-plain-bg-active: oklch(0.925 0.02 var(--hue))
+  --btn-card-bg-hover: #f3f5f5
+  --btn-card-bg-active: #e9efef
+  --deep-text: oklch(0.25 0.02 var(--hue))
+  --title-active: oklch(0.6 0.1 var(--hue))
+  --line-divider: rgba(22, 36, 40, 0.10)
+  --line-color: rgba(22, 36, 40, 0.14)
+  --meta-divider: rgba(22, 36, 40, 0.25)
+  --inline-code-bg: #f2f1ec
+  --inline-code-color: oklch(0.36 0.065 var(--hue))
+  --selection-bg: oklch(0.90 0.05 var(--hue))
+  --codeblock-selection: oklch(0.89 0.045 var(--hue))
+  --codeblock-bg: #f4f3ee
+  --codeblock-topbar-bg: #ebe9e1
+  --license-block-bg: #f6f5f0
+  --link-underline: oklch(0.93 0.04 var(--hue))
+  --link-hover: oklch(0.95 0.025 var(--hue))
+  --link-active: oklch(0.90 0.05 var(--hue))
+  --float-panel-bg: #ffffff
+
+:root.dark[data-style="journal"]
+  --primary: oklch(0.73 0.075 var(--hue))
+  --accent-signal: oklch(0.73 0.075 var(--hue))
+  --page-bg: #131617
+  --card-bg: #1a1f21
+  --btn-content: oklch(0.78 0.065 var(--hue))
+  --btn-regular-bg: #22292c
+  --btn-regular-bg-hover: #2a3337
+  --btn-regular-bg-active: #323d42
+  --btn-plain-bg-hover: white(0.06)
+  --btn-plain-bg-active: white(0.10)
+  --btn-card-bg-hover: #21282b
+  --btn-card-bg-active: #283135
+  --deep-text: oklch(0.88 0.015 var(--hue))
+  --title-active: oklch(0.78 0.08 var(--hue))
+  --line-divider: rgba(232, 230, 223, 0.10)
+  --line-color: rgba(232, 230, 223, 0.14)
+  --meta-divider: rgba(232, 230, 223, 0.25)
+  --inline-code-bg: #232a2d
+  --inline-code-color: oklch(0.79 0.065 var(--hue))
+  --selection-bg: oklch(0.34 0.055 var(--hue))
+  --codeblock-selection: oklch(0.34 0.055 var(--hue))
+  --codeblock-bg: #14191b
+  --codeblock-topbar-bg: #1d2427
+  --license-block-bg: #151a1c
+  --link-underline: oklch(0.38 0.06 var(--hue))
+  --link-hover: oklch(0.36 0.055 var(--hue))
+  --link-active: oklch(0.32 0.05 var(--hue))
+  --float-panel-bg: #1d2326

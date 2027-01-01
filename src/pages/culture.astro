@@ -82,15 +82,23 @@ const labels: Record<string, string> = {
 .culture-card:not(.hidden){display:flex;flex-direction:column}
 .culture-card{overflow:hidden;border:1px solid var(--line-divider);background:var(--card-bg)}
 .culture-card:hover,.culture-card:focus-visible{border-color:var(--primary)}
-.art{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,#eef4f5,#e2ecee);overflow:hidden}
-:global(:root.dark) .art{background:linear-gradient(135deg,#1f282b,#171e21)}
+.art{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,#e3e5e8,#d5dadf);overflow:hidden}
+.art::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--constellation-stripe);z-index:3}
+:global(:root[data-style="journal"]) .art::after{display:none}
+:global(:root[data-style="journal"]) .art{background:linear-gradient(135deg,#eef4f5,#e2ecee)}
+:global(:root.dark[data-style="journal"]) .art{background:linear-gradient(135deg,#1f282b,#171e21)}
+:global(:root.dark) .art{background:linear-gradient(135deg,#1d2432,#141922)}
 .art img{position:absolute;width:100%;height:100%;object-fit:cover}
-.art small{position:absolute;left:.85rem;top:.85rem;font-size:.72rem;letter-spacing:.14em;color:#1b3840;background:rgba(255,255,255,.92);border:1px solid rgba(31,98,112,.18);padding:.25rem .6rem;border-radius:.2rem}
-:global(:root.dark) .art small{color:#d5e6e8;background:rgba(22,28,30,.90);border-color:rgba(138,194,204,.24)}
+.art small{position:absolute;left:.85rem;top:.95rem;z-index:4;font-family:"JetBrains Mono Variable",monospace;font-size:.7rem;letter-spacing:.1em;color:#f3efe4;background:rgba(25,28,33,.88);border:1px solid rgba(255,255,255,.15);padding:.2rem .55rem;border-radius:2px}
+:global(:root[data-style="journal"]) .art small{color:#1b3840;background:rgba(255,255,255,.92);border-color:rgba(31,98,112,.18)}
+:global(:root.dark) .art small{color:#f3efe4;background:rgba(14,16,20,.90);border-color:rgba(255,255,255,.18)}
+:global(:root.dark[data-style="journal"]) .art small{color:#d5e6e8;background:rgba(22,28,30,.90);border-color:rgba(138,194,204,.24)}
 [data-category="音乐剧"]{mask:radial-gradient(circle at 0 calc(100% - 3.25rem),transparent 8px,black 9px) intersect,radial-gradient(circle at 100% calc(100% - 3.25rem),transparent 8px,black 9px)}
 footer{height:3.25rem;border-top:1px dashed var(--line-color);background:var(--page-bg)}
-.code{height:1.15rem;width:4.8rem;background:repeating-linear-gradient(90deg,rgba(31,98,112,.45) 0 2px,transparent 2px 5px,rgba(31,98,112,.45) 5px 6px,transparent 6px 8px,rgba(31,98,112,.45) 8px 12px,transparent 12px 15px)}
-:global(:root.dark) .code{background:repeating-linear-gradient(90deg,rgba(138,194,204,.45) 0 2px,transparent 2px 5px,rgba(138,194,204,.45) 5px 6px,transparent 6px 8px,rgba(138,194,204,.45) 8px 12px,transparent 12px 15px)}
+.code{height:1.1rem;width:4.8rem;background:repeating-linear-gradient(90deg,rgba(29,63,114,.55) 0 2px,transparent 2px 5px,rgba(200,40,52,.55) 5px 6px,transparent 6px 8px,rgba(29,63,114,.55) 8px 12px,transparent 12px 15px)}
+:global(:root[data-style="journal"]) .code{background:repeating-linear-gradient(90deg,rgba(31,98,112,.45) 0 2px,transparent 2px 5px,rgba(31,98,112,.45) 5px 6px,transparent 6px 8px,rgba(31,98,112,.45) 8px 12px,transparent 12px 15px)}
+:global(:root.dark) .code{background:repeating-linear-gradient(90deg,rgba(126,169,227,.55) 0 2px,transparent 2px 5px,rgba(229,77,88,.55) 5px 6px,transparent 6px 8px,rgba(126,169,227,.55) 8px 12px,transparent 12px 15px)}
+:global(:root.dark[data-style="journal"]) .code{background:repeating-linear-gradient(90deg,rgba(138,194,204,.45) 0 2px,transparent 2px 5px,rgba(138,194,204,.45) 5px 6px,transparent 6px 8px,rgba(138,194,204,.45) 8px 12px,transparent 12px 15px)}
 [data-category="书"] img,[data-category="音乐"] img{object-fit:contain;padding:1rem}
 [data-category="音乐"] img{width:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
 [data-category="游戏"] .art{aspect-ratio:2/1}

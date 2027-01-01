@@ -6,7 +6,51 @@ import ImageWrapper from "../misc/ImageWrapper.astro";
 
 const config = profileConfig;
 ---
-<div class="flex flex-col">
+<!-- 1. Starfield × VHS Cassette Sleeve Profile (active when data-style="starfield") -->
+<div class="sf-only card-base overflow-hidden flex flex-col">
+    <!-- Upper VHS cream cassette sleeve framing the portrait -->
+    <div class="p-3 pb-2.5 bg-[var(--card-bg)]">
+        <a aria-label="关于我" href={url('/about/')}
+           class="group block mx-auto w-44 h-44 lg:w-full lg:h-[13.5rem] overflow-hidden rounded-[2px] border border-[var(--line-color)] relative">
+            <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="w-full h-full transition-transform duration-500 group-hover:scale-[1.02]"></ImageWrapper>
+        </a>
+    </div>
+
+    <!-- Iconic 4-band VHS horizontal color stripes with right diagonal tape-notch -->
+    <div class="relative w-full vhs-bands-h shrink-0" aria-hidden="true">
+        <div class="vhs-notch"></div>
+    </div>
+
+    <!-- Lower matte magnetic-tape charcoal label block -->
+    <div class="bg-[var(--tape-surface)] text-[var(--tape-text)] px-4 pt-3.5 pb-4 text-center lg:text-left relative">
+        <a href={url('/about/')} class="font-serif-editorial font-bold text-lg tracking-tight text-[#f7f4ec] hover:text-[#d9a438] transition inline-block">
+            {config.name}
+        </a>
+        <p class="text-xs text-[#c7c2b4] leading-relaxed mt-1 mb-3.5">
+            {config.bio}
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/10">
+            <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
+                {config.links.map(item => (
+                    <a
+                        rel="me"
+                        aria-label={item.name}
+                        title={item.name}
+                        href={item.url}
+                        target="_blank"
+                        class="inline-flex items-center justify-center text-[#c7c2b4] hover:text-[#d9a438] transition py-0.5"
+                    >
+                        <Icon name={item.icon} class="text-[1rem]"></Icon>
+                    </a>
+                ))}
+            </div>
+            <span class="font-mono text-[10px] tracking-widest text-white/35 select-none hidden lg:inline">E-240</span>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Minimalist Editorial Journal Profile (active when data-style="journal") -->
+<div class="journal-only flex flex-col">
     <a aria-label="关于我" href={url('/about/')}
        class="group block mx-auto lg:mx-0 mb-4 w-44 h-44 lg:w-full lg:h-60 overflow-hidden rounded border border-[var(--line-divider)]">
         <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="w-full h-full transition-transform duration-500 group-hover:scale-[1.02]"></ImageWrapper>
@@ -34,3 +78,15 @@ const config = profileConfig;
         </div>
     </div>
 </div>
+
+<style>
+.vhs-notch {
+    position: absolute;
+    right: 0;
+    top: -6px;
+    bottom: 0;
+    width: 22px;
+    background: var(--tape-surface);
+    clip-path: polygon(100% 0, 0 58%, 100% 100%);
+}
+</style>

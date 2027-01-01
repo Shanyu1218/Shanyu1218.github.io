@@ -6,19 +6,26 @@ import { url } from "../utils/url-utils";
 const currentYear = new Date().getFullYear();
 ---
 
-<!--<div class="border-t border-[var(&#45;&#45;primary)] mx-16 border-dashed py-8 max-w-[var(&#45;&#45;page-width)] flex flex-col items-center justify-center px-6">-->
-<div class="transition border-t border-black/10 dark:border-white/15 my-10 border-dashed mx-32"></div>
-<!--<div class="transition bg-[oklch(92%_0.01_var(&#45;&#45;hue))] dark:bg-black rounded-2xl py-8 mt-4 mb-8 flex flex-col items-center justify-center px-6">-->
-<div class="transition border-dashed border-[oklch(85%_0.01_var(--hue))] dark:border-white/15 rounded-2xl mb-12 flex flex-col items-center justify-center px-6">
-    <div class="transition text-50 text-sm text-center">
+<div class="my-9 flex items-center gap-3 px-4" aria-hidden="true">
+    <div class="h-[1px] flex-1 border-t border-dashed border-[var(--line-color)]"></div>
+    <div class="sf-only flex items-center gap-1.5">
+        <span class="w-2 h-2 bg-[#1d3f72] inline-block"></span>
+        <span class="w-2 h-2 bg-[#c82834] inline-block"></span>
+        <span class="w-2 h-2 bg-[#e06426] inline-block"></span>
+        <span class="w-2 h-2 bg-[#d9a438] inline-block"></span>
+    </div>
+    <div class="sf-only h-[1px] flex-1 border-t border-dashed border-[var(--line-color)]"></div>
+</div>
+<div class="mb-12 flex flex-col items-center justify-center px-6">
+    <div class="transition text-50 text-xs md:text-sm text-center leading-relaxed">
         &copy; <span id="copyright-year">{currentYear}</span> {profileConfig.name}. All Rights Reserved. /
         <a class="transition link text-[var(--primary)] font-medium" target="_blank" href={url('rss.xml')}>RSS</a> /
         <a class="transition link text-[var(--primary)] font-medium" target="_blank" href={url('sitemap-index.xml')}>Sitemap</a><br>
         Powered by
         <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://astro.build">Astro</a> &
         <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://github.com/saicaca/fuwari">Fuwari</a><br>
-        <span class="text-xs opacity-80">
-            总访问量 <span data-vercount="site_pv" class="font-mono">--</span> · 访客数 <span data-vercount="site_uv" class="font-mono">--</span>
+        <span class="text-xs opacity-80 font-mono">
+            PV <span data-vercount="site_pv">--</span> · UV <span data-vercount="site_uv">--</span>
         </span>
     </div>
 </div>

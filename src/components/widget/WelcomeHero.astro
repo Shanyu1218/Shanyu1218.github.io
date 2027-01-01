@@ -5,12 +5,39 @@ import { Icon } from "astro-icon/components";
 const initialQuote = siteQuotes[0];
 ---
 
-<section class="card-base px-6 md:px-9 py-6 mb-5 onload-animation">
-    <h1 class="font-serif-editorial text-2xl md:text-[1.65rem] font-bold text-neutral-900 dark:text-neutral-100 leading-snug mb-2">
+<section class="welcome-hero-card card-base pl-8 pr-6 md:pl-11 md:pr-9 py-6 mb-5 onload-animation relative">
+    <!-- Vertical 4-band Starfield Constellation ribbon along left edge -->
+    <div class="sf-only absolute left-0 top-0 bottom-0 w-3 constellation-bar-v" aria-hidden="true"></div>
+
+    <!-- Crisp Starfield orbital target schematic in background right (desktop) -->
+    <svg
+        class="sf-only hidden md:block absolute right-6 top-5 w-48 h-[4.5rem] text-[var(--primary)] opacity-[0.36] dark:opacity-[0.42] pointer-events-none"
+        viewBox="0 0 220 76"
+        fill="none"
+        aria-hidden="true"
+    >
+        <rect x="1" y="8" width="218" height="60" stroke="currentColor" stroke-width="1.2" />
+        <line x1="1" y1="38" x2="219" y2="38" stroke="currentColor" stroke-width="0.95" />
+        <circle cx="38" cy="38" r="14" fill="currentColor" opacity="0.9" />
+        <path d="M 68 8 A 42 42 0 0 1 68 68" stroke="currentColor" stroke-width="1.15" />
+        <circle cx="80" cy="38" r="2.8" fill="currentColor" />
+        <path d="M 104 8 A 54 54 0 0 1 104 68" stroke="currentColor" stroke-width="1.05" />
+        <circle cx="114" cy="38" r="5.2" stroke="currentColor" stroke-width="1.1" />
+        <circle cx="114" cy="38" r="2.2" fill="#c82834" />
+        <path d="M 142 8 A 66 66 0 0 1 142 68" stroke="currentColor" stroke-width="0.95" />
+        <circle cx="176" cy="38" r="4" fill="currentColor" />
+        <circle cx="176" cy="38" r="9" stroke="currentColor" stroke-width="0.85" />
+        <circle cx="176" cy="38" r="14" stroke="currentColor" stroke-width="0.8" />
+        <circle cx="176" cy="38" r="19" stroke="currentColor" stroke-width="0.75" />
+        <circle cx="176" cy="38" r="24" stroke="currentColor" stroke-width="0.7" />
+        <line x1="176" y1="8" x2="176" y2="68" stroke="currentColor" stroke-width="0.8" />
+    </svg>
+
+    <h1 class="font-serif-editorial text-2xl md:text-[1.65rem] font-bold text-neutral-900 dark:text-neutral-100 leading-snug mb-2 relative">
         你好，欢迎来到<span class="text-[var(--primary)]">云梦泽</span>
     </h1>
 
-    <p class="text-sm md:text-[0.94rem] text-neutral-600 dark:text-neutral-300 leading-relaxed">
+    <p class="text-sm md:text-[0.94rem] text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-[34rem] relative">
         这里是 <strong class="font-semibold text-neutral-900 dark:text-neutral-100">Shanyu1218</strong>（陝毓Shanyu）的个人主页与博客，记录长文随笔、近况，以及剧场与书影音的回响。
     </p>
 
@@ -18,13 +45,13 @@ const initialQuote = siteQuotes[0];
     <div
         data-random-quote
         data-quotes={JSON.stringify(siteQuotes)}
-        class="mt-4 pt-3.5 border-t border-[var(--line-divider)] flex items-start justify-between gap-4"
+        class="mt-4 pt-3.5 border-t border-dashed border-[var(--line-color)] flex items-start justify-between gap-4 relative"
     >
         <div class="min-w-0">
-            <p data-quote-text class="font-serif-editorial text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            <p data-quote-text class="font-serif-literary text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                 {initialQuote.text}
             </p>
-            <div data-quote-source class="text-xs text-neutral-400 dark:text-neutral-500 mt-0.5">
+            <div data-quote-source class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                 —— {initialQuote.source}
             </div>
         </div>
@@ -33,9 +60,20 @@ const initialQuote = siteQuotes[0];
             data-quote-next
             aria-label="换一句题记"
             title="换一句"
-            class="text-neutral-400 hover:text-[var(--primary)] transition shrink-0 p-1"
+            class="text-neutral-400 hover:text-[var(--accent-signal)] transition shrink-0 p-1"
         >
             <Icon name="material-symbols:refresh-rounded" class="text-sm" />
         </button>
     </div>
 </section>
+
+<style is:global>
+:root[data-style="journal"] .welcome-hero-card {
+    padding-left: 1.5rem;
+}
+@media (min-width: 768px) {
+    :root[data-style="journal"] .welcome-hero-card {
+        padding-left: 2.25rem;
+    }
+}
+</style>

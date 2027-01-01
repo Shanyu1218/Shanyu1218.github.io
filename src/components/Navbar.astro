@@ -36,17 +36,34 @@ function isNavLinkActive(linkUrl: string, currentPath: string): boolean {
 
 const currentPath = Astro.url.pathname;
 ---
-<header id="navbar" class="z-50 w-full bg-[var(--card-bg)]/95 border-b border-[var(--line-divider)]">
+<header id="navbar" class="z-50 w-full bg-[var(--card-bg)]/95 border-b border-[var(--line-color)] relative">
     <div class:list={[
         className,
         "max-w-[var(--page-width)] h-[3.75rem] mx-auto flex items-center justify-between px-4 md:px-5 relative"]}>
-        <a href={url('/')} class="group flex items-baseline gap-2 py-1">
-            <span class="font-serif-editorial font-bold text-lg tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:text-[var(--primary)] transition">
-                {siteConfig.title}
-            </span>
-            <span class="text-xs font-serif-editorial tracking-widest text-[var(--primary)] hidden sm:inline">
-                · {siteConfig.subtitle}
-            </span>
+        <a href={url('/')} class="group flex items-center gap-2.5 py-1 relative">
+            <!-- Minimalist Constellation 4-point star patch emblem (Starfield style only) -->
+            <svg class="sf-only w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="11" fill="#1d3f72" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" />
+                <clipPath id="sf-emblem-clip">
+                    <circle cx="12" cy="12" r="10.6" />
+                </clipPath>
+                <g clip-path="url(#sf-emblem-clip)">
+                    <path d="M1 19.2 Q12 14.2 23 19.2 L23 24 L1 24 Z" fill="#d9a438" />
+                    <path d="M1 20.6 Q12 16.0 23 20.6 L23 24 L1 24 Z" fill="#e06426" />
+                    <path d="M1 22.0 Q12 17.8 23 22.0 L23 24 L1 24 Z" fill="#c82834" />
+                    <path d="M12 4.6 L13.1 8.4 L16.9 9.5 L13.1 10.6 L12 14.4 L10.9 10.6 L7.1 9.5 L10.9 8.4 Z" fill="#f7f4ec" />
+                    <circle cx="7.2" cy="13.2" r="0.8" fill="#f7f4ec" opacity="0.85" />
+                    <circle cx="16.8" cy="13.2" r="0.8" fill="#f7f4ec" opacity="0.85" />
+                </g>
+            </svg>
+            <div class="flex items-baseline gap-2">
+                <span class="font-serif-editorial font-bold text-lg tracking-tight text-neutral-900 dark:text-neutral-100 group-hover:text-[var(--primary)] transition">
+                    {siteConfig.title}
+                </span>
+                <span class="text-xs font-medium tracking-widest text-[var(--primary)] hidden sm:inline">
+                    · {siteConfig.subtitle}
+                </span>
+            </div>
         </a>
         <nav class="hidden md:flex items-center h-full gap-0.5" aria-label="主导航">
             {links.map((l) => {
@@ -72,8 +89,24 @@ const currentPath = Astro.url.pathname;
                 );
             })}
         </nav>
-        <div class="flex items-center gap-1">
+        <div class="flex items-center gap-1.5">
             <Search client:only="svelte"></Search>
+            <button
+                type="button"
+                id="style-switch"
+                aria-label="切换网站设计风格（星空胶卷 / 素雅刊物）"
+                title="切换设计风格：星空胶卷 / 素雅刊物"
+                class="h-8 px-2.5 rounded-[var(--radius-large)] border border-[var(--line-divider)] bg-[var(--page-bg)]/85 hover:border-[var(--primary)]/55 text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:text-[var(--primary)] transition inline-flex items-center gap-1.5 shrink-0"
+            >
+                <span class="sf-only inline-flex items-center gap-1.5">
+                    <span class="inline-flex h-2.5 w-1.5 overflow-hidden rounded-[1px]" style="background:linear-gradient(180deg,#1d3f72 0 25%,#c82834 25% 50%,#e06426 50% 75%,#d9a438 75% 100%)" aria-hidden="true"></span>
+                    <span>星空</span>
+                </span>
+                <span class="journal-only inline-flex items-center gap-1.5">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-[var(--primary)]" aria-hidden="true"></span>
+                    <span>刊物</span>
+                </span>
+            </button>
             <button
                 type="button"
                 id="theme-switch"
@@ -105,7 +138,25 @@ const currentPath = Astro.url.pathname;
 }
 .nav-tab-link.is-active {
     color: var(--primary);
+    font-weight: 700;
+}
+.nav-tab-link.is-active::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 5px solid var(--accent-signal);
+}
+:root[data-style="journal"] .nav-tab-link.is-active {
     font-weight: 600;
+}
+:root[data-style="journal"] .nav-tab-link.is-active::before {
+    display: none;
 }
 .nav-tab-link.is-active::after {
     content: "";
@@ -165,6 +216,16 @@ function updateActiveNavLinks(pathname = window.location.pathname) {
 }
 
 function loadButtonScript() {
+    let styleBtn = document.getElementById("style-switch");
+    if (styleBtn) {
+        styleBtn.onclick = function () {
+            const current = document.documentElement.getAttribute("data-style") || "starfield";
+            const next = current === "journal" ? "starfield" : "journal";
+            document.documentElement.setAttribute("data-style", next);
+            localStorage.setItem("site-style", next);
+        };
+    }
+
     let themeBtn = document.getElementById("theme-switch");
     if (themeBtn) {
         themeBtn.onclick = function () {
